@@ -2013,7 +2013,7 @@ window.DATA = {
         T.clips.forEach(function (c) { if (c[0] === cm) cobj = c; });
         if (cobj) linkClip = '<div class="clink"><b>' + esc(cobj[0]) + '</b> ' + esc(cobj[1]) + '</div>';
       }
-      html += '<div class="card"><div class="lbl">' + esc(T.clips && (w.clips || []).length > fi ? 'تعليقك على لقطة ' + esc(w.clips[fi]) : f.label) + '</div>' + linkClip +
+      html += '<div class="card"><div class="lbl">' + esc(T.clips && (w.clips || []).length > fi ? 'تعليقك على لقطة ' + w.clips[fi] : f.label) + '</div>' + linkClip +
         '<textarea class="inp ta" rows="4" data-wfield="' + f.id + '" placeholder="' + esc(f.ph || '') + '">' + esc(val) + '</textarea>' +
         '<div class="hint">' + (val.length ? val.length + ' حرف' : 'اكتب براحتك — بس استخدم أرقام من الداتا فوق') + '</div></div>';
     });
@@ -2388,4 +2388,4 @@ window.DATA = {
 
 </script>
 </body>
-          </html>
+    </html>
