@@ -199,6 +199,15 @@ b{font-weight:700}
 /* skip */
 .sp.skip{margin-right:auto;background:#12251b;border-color:#2f6b4a;color:#bff0d6;font-size:11.5px}
 
+/* table */
+.thead,.trow{display:grid;grid-template-columns:22px 26px 1fr 34px 52px 34px 30px;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid rgba(29,50,40,.55);font-size:12px}
+.thead{color:var(--dim);font-size:10.5px;border-bottom:1px solid var(--line)}
+.trow.on{background:#0f2419;border-radius:8px}
+.trow b{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpos{color:var(--dim);font-weight:800;text-align:center}
+.tnum{color:#b9d6c6;text-align:center;font-variant-numeric:tabular-nums;font-size:11px}
+.tpts{color:var(--gold);font-weight:900;text-align:center}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -1155,6 +1164,29 @@ window.DATA = {
     return mine > theirs ? 'W' : (mine < theirs ? 'L' : 'D');
   }
 
+  function standings() {
+    var rows = {};
+    function row(api) {
+      if (!rows[api]) rows[api] = { api: api, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 };
+      return rows[api];
+    }
+    F.forEach(function (f) {
+      if (f.status !== 'FT' || f.hs === null || f.as === null) return;
+      var h = row(f.home), a = row(f.away);
+      h.p++; a.p++; h.gf += f.hs; h.ga += f.as; a.gf += f.as; a.ga += f.hs;
+      if (f.hs > f.as) { h.w++; a.l++; h.pts += 3; }
+      else if (f.hs < f.as) { a.w++; h.l++; a.pts += 3; }
+      else { h.d++; a.d++; h.pts++; a.pts++; }
+    });
+    var arr = [];
+    for (var k in rows) arr.push(rows[k]);
+    arr.sort(function (x, y) {
+      return (y.pts - x.pts) || ((y.gf - y.ga) - (x.gf - x.ga)) || (y.gf - x.gf);
+    });
+    arr.forEach(function (r, i) { r.pos = i + 1; });
+    return arr;
+  }
+
   /* ---------------- milestones ---------------- */
   var PREP = { coach: 'lineup', scout: 'player', perf: 'player', video: 'video' };
   var LIVEK = { coach: 'match', scout: 'video', perf: 'video', video: 'video' };
@@ -1429,6 +1461,7 @@ window.DATA = {
 
       '<div class="card"><div class="lbl">السجل</div>' + (lrLine || '<p class="fine">لسه مفيش نتايج.</p>') +
       '<button class="btn ghost" data-act="refresh">تحديث الجدول و النتايج</button>' +
+      '<button class="btn ghost" data-act="table">جدول الدوري</button>' +
       '<button class="btn ghost" data-act="report">تقرير المسيرة</button>' +
       '<button class="btn ghost danger" data-act="reset">ابدأ من جديد</button>' +
       '</div>' +
@@ -1539,6 +1572,24 @@ window.DATA = {
       '<button class="btn primary big" data-act="hub">رجوع لغرفة التحليل</button></div>';
   }
 
+  function renderTable() {
+    var rows = standings(), me = club();
+    var html = rows.map(function (r) {
+      var c = clubByApi(r.api);
+      var on = r.api === me.api;
+      return '<div class="trow' + (on ? ' on' : '') + '"><span class="tpos">' + r.pos + '</span>' +
+        badge(c, 22) + '<b>' + esc(c.name) + '</b>' +
+        '<span class="tnum">' + r.p + '</span><span class="tnum">' + r.w + '-' + r.d + '-' + r.l + '</span>' +
+        '<span class="tnum">' + (r.gf - r.ga > 0 ? '+' : '') + (r.gf - r.ga) + '</span>' +
+        '<span class="tpts">' + r.pts + '</span></div>';
+    }).join('');
+    app.innerHTML = '<div class="screen">' + head('جدول الدوري', true) +
+      '<div class="card"><div class="lbl">الدوري المصري الممتاز 2026/2027 — من النتايج الحقيقية</div>' +
+      '<div class="thead"><span class="tpos">#</span><b>النادي</b><span class="tnum">لعب</span><span class="tnum">ف-ت-خ</span><span class="tnum">+/-</span><span class="tpts">ن</span></div>' +
+      html + '</div>' +
+      '<p class="fine">الجدول محسوب من نتايج الماتشات الحقيقية اللي اللعبة عندها (TheSportsDB). لو المصدر مش متاح، الجدول بيبقى من اللقطة المحفوظة. v' + VERSION + '</p></div>';
+  }
+
   /* ---------------- report ---------------- */
   function buildReport() {
     var c = club(), r = role(), good = [], bad = [];
@@ -1590,6 +1641,7 @@ window.DATA = {
     if (S.view === 'task') return renderTask();
     if (S.view === 'result') return renderResult();
     if (S.view === 'report') return renderReport();
+    if (S.view === 'table') return renderTable();
     return renderHub();
   }
 
@@ -1679,6 +1731,7 @@ window.DATA = {
       if (S.view === 'task') { T = null; S.task = null; S.view = 'hub'; save(); render(); }
       else { S.view = 'hub'; save(); render(); }
     }
+    else if (act === 'table') { S.view = 'table'; save(); render(); }
     else if (act === 'report') { S.view = 'report'; save(); render(); }
     else if (act === 'reset') {
       if (confirm('هتبدأ من جديد و تمسح التقدم؟')) { var name = S.name, clubId = S.club, roleId = S.role; S = blank(); S.name = name; S.club = clubId; S.role = roleId; S.view = 'setup'; save(); render(); }
