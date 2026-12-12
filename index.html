@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>غرفة التحليل — مسيرتك في جهاز فني</title>
+<meta name="theme-color" content="#060d0a">
+<meta name="description" content="لعبة شغل جهاز فني كورة على جدول الدوري المصري الممتاز الحقيقي: تقارير خصم، تقييم لاعبين، تحليل ماتشات، و تشكيلات.">
+<meta property="og:title" content="غرفة التحليل">
+<meta property="og:description" content="شغل جهاز فني كورة على جدول الدوري المصري الحقيقي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060d0a; --bg2:#0a1410; --card:#0e1a15; --card2:#122019;
+  --line:#1d3228; --txt:#eaf5ee; --dim:#8fa89a;
+  --green:#25d18b; --green2:#12a06a; --gold:#f2c14e; --red:#ff6b6b;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
+body{
+  font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;
+  font-size:15px;line-height:1.65;
+  background-image:radial-gradient(900px 500px at 80% -10%,rgba(37,209,139,.14),transparent 60%),
+                   radial-gradient(700px 400px at 0% 100%,rgba(242,193,78,.08),transparent 60%);
+  background-attachment:fixed;
+  padding-bottom:40px;
+}
+.screen{max-width:560px;margin:0 auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+h1,h2{margin:0;line-height:1.3}
+b{font-weight:700}
+.fine{color:var(--dim);font-size:12px;line-height:1.6;margin:12px 2px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.lbl{font-size:12px;color:var(--dim);letter-spacing:.02em;margin-bottom:10px;font-weight:700}
+.ver-chip{font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+/* hero */
+.hero{padding:18px 4px 6px}
+.hero-k{font-size:11px;color:var(--green);letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-size:34px;font-weight:900;margin:6px 0 8px;background:linear-gradient(120deg,#fff,#8ef0c4 60%,#f2c14e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);margin:0;font-size:14px}
+.hero-tags{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hero-tags span{font-size:11px;border:1px solid var(--line);background:#0b1712;color:#b9d6c6;border-radius:999px;padding:4px 10px}
+
+/* inputs */
+.inp{width:100%;background:#0a1510;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:16px;outline:none}
+.inp:focus{border-color:var(--green2)}
+
+/* clubs */
+.clubs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.club-chip{display:flex;align-items:center;gap:8px;background:#0a1510;border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--txt);font-family:inherit;font-size:13px;text-align:right;cursor:pointer}
+.club-chip.on{border-color:var(--green);background:#0f2419;box-shadow:0 0 0 1px var(--green) inset}
+.crest{border-radius:8px;object-fit:contain;background:#0a1510;flex:0 0 auto}
+.crest-fb{display:grid;place-items:center;font-size:12px;font-weight:900;color:#04120b;border-radius:50%;flex:0 0 auto}
+
+/* roles */
+.roles{display:flex;flex-direction:column;gap:8px}
+.role-card{display:flex;gap:12px;align-items:flex-start;background:#0a1510;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--txt);font-family:inherit;text-align:right;cursor:pointer}
+.role-card.on{border-color:var(--green);background:#0f2419}
+.role-ic{font-size:22px;line-height:1}
+.role-b{display:flex;flex-direction:column;gap:2px}
+.role-b b{font-size:15px}
+.role-b i{font-style:normal;font-size:12.5px;color:#b9d6c6}
+.role-b em{font-style:normal;font-size:11px;color:var(--dim)}
+
+/* buttons */
+.btn{width:100%;border:1px solid var(--line);background:#12201a;color:var(--txt);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.primary{background:linear-gradient(180deg,var(--green),var(--green2));color:#04160e;border:none}
+.btn.big{padding:15px;font-size:16px;margin-top:14px}
+.btn.ghost{background:transparent;font-weight:600;font-size:14px;color:#cfe3d7}
+.btn.danger{color:#ffb3b3;border-color:#3a1f1f}
+.btn.sm{width:auto;padding:8px 14px;font-size:13px;margin:0;border-radius:10px;background:#14251d}
+.icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#0e1a15;color:var(--txt);font-size:18px;line-height:1;cursor:pointer}
+.icon-btn.ghost{opacity:0}
+
+/* topbar */
+.topbar{display:flex;align-items:center;gap:10px;padding:6px 0 2px}
+.topbar-t{flex:1;font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* hub */
+.hub-head{display:flex;align-items:center;gap:10px;padding:10px 0}
+.club-badge{display:flex}
+.hub-id{flex:1;display:flex;flex-direction:column}
+.hub-id b{font-size:17px}
+.hub-id i{font-style:normal;font-size:12px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat span{font-size:11px;color:var(--dim)}
+.stat b{font-size:19px;font-weight:900}
+.bar{height:6px;background:#0a1510;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green))}
+.bar.gold i{background:linear-gradient(90deg,#a8862c,var(--gold))}
+
+/* speed */
+.speed{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0b1712;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.speed-l{font-size:11px;color:var(--dim)}
+.clock{font-size:12.5px;color:#cfe3d7;flex:1;font-weight:600}
+.speed-btns{display:flex;gap:6px}
+.speed-btns.wrap{flex-wrap:wrap;margin-bottom:10px}
+.sp{border:1px solid var(--line);background:#0a1510;color:#cfe3d7;border-radius:10px;padding:6px 10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.sp.on{background:var(--green);color:#04160e;border-color:var(--green)}
+
+/* fixture */
+.fx-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.fx-round{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.04em}
+.pill{font-size:10px;border-radius:999px;padding:3px 9px;border:1px solid var(--line)}
+.pill.ok{color:var(--green);border-color:#1d5a3f;background:#0a2018}
+.pill.warn{color:var(--gold);border-color:#5a4a1d;background:#201b0a}
+.fx-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+.fx-t{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;text-align:center}
+.fx-vs{display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:17px;color:var(--gold)}
+.fx-vs i{font-style:normal;font-size:11px;color:var(--dim);font-weight:600}
+.fx-meta{text-align:center;font-size:11.5px;color:var(--dim);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+
+/* milestones */
+.ms-list{display:flex;flex-direction:column}
+.ms{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(29,50,40,.6)}
+.ms:last-child{border-bottom:none}
+.ms-dot{width:9px;height:9px;border-radius:50%;background:#2a4436;flex:0 0 auto}
+.ms.done .ms-dot{background:var(--green)}
+.ms.locked{opacity:.55}
+.ms-b{flex:1;display:flex;flex-direction:column}
+.ms-b b{font-size:13.5px}
+.ms-b i{font-style:normal;font-size:11px;color:var(--dim)}
+.mscore{font-size:12px;color:var(--gold);font-weight:800}
+.mlock{font-size:11px;color:var(--dim)}
+.ms-tick{color:var(--green);font-weight:900}
+.ms-tick.lock{opacity:.5}
+
+/* task */
+.task-head{display:flex;flex-direction:column;gap:4px}
+.task-head b{font-size:16px}
+.task-head i{font-style:normal;font-size:11.5px;color:var(--dim)}
+.brief{font-size:13px;color:#cfe3d7;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kvr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(29,50,40,.55);font-size:13px}
+.kvr:last-child{border-bottom:none}
+.kvr span{color:var(--dim)}
+.kvr b{color:var(--txt);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#cfe3d7;background:linear-gradient(180deg,#101d16,#0c1712);border-right:3px solid var(--gold)}
+.clips{display:flex;flex-direction:column;gap:6px}
+.clip{display:flex;gap:10px;font-size:12.5px;align-items:flex-start}
+.clip span{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;flex:0 0 42px}
+.q-t{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.04em;margin-bottom:6px}
+.q-q{font-size:15px;font-weight:700;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:right;background:#0a1510;border:1px solid var(--line);border-radius:13px;padding:12px;color:var(--txt);font-family:inherit;font-size:13.5px;line-height:1.6;cursor:pointer}
+.opt.picked{border-color:var(--green);background:#0f2419}
+.opt.best{border-color:#2f6b4a;background:#0c1e16}
+.opt.best::after{content:' ✓ الاختيار الأفضل';color:var(--green);font-size:11px;font-weight:800}
+.fb{margin-top:12px;border-radius:13px;padding:12px;font-size:13px;border:1px solid var(--line);background:#0b1712}
+.fb b{font-size:12px;display:block;margin-bottom:4px}
+.fb p{margin:0;color:#cfe3d7}
+.fb.good{border-color:#1d5a3f;background:#0a2018}
+.fb.good b{color:var(--green)}
+.fb.mid{border-color:#5a4a1d;background:#1a1608}
+.fb.mid b{color:var(--gold)}
+.fb.bad{border-color:#5a2b2b;background:#1d0e0e}
+.fb.bad b{color:var(--red)}
+
+/* pitch */
+.pitch{position:relative;width:100%;padding-top:132%;border-radius:16px;background:
+  repeating-linear-gradient(180deg,#0d3b26 0 8%,#0f4229 8% 16%);
+  border:2px solid #1f5c3d;overflow:hidden}
+.pitch::before{content:'';position:absolute;inset:6% 8%;border:2px solid rgba(255,255,255,.18);border-radius:6px}
+.pitch::after{content:'';position:absolute;left:50%;top:50%;width:26%;padding-top:26%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.18);border-radius:50%}
+.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;
+  width:58px;padding:5px 3px;border-radius:11px;border:1px dashed rgba(255,255,255,.35);background:rgba(4,20,13,.72);color:#fff;font-family:inherit;cursor:pointer}
+.slot.filled{border-style:solid;border-color:var(--green);background:rgba(9,40,26,.92)}
+.slot-pos{font-size:8.5px;color:#9fd9bd;font-weight:800}
+.slot b{font-size:10px;font-weight:700;line-height:1.2;text-align:center}
+.slot i{font-style:normal;font-size:9.5px;color:var(--gold);font-weight:800}
+.lineup-foot{font-size:11.5px;color:var(--dim);margin-top:10px;text-align:center}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:40;background:#0b1712;border-top:1px solid var(--line);border-radius:18px 18px 0 0;max-height:72vh;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sheet-list{overflow-y:auto;padding:8px 10px 20px}
+.prow{display:grid;grid-template-columns:46px 1fr auto 34px;gap:8px;align-items:center;width:100%;background:#0a1510;border:1px solid var(--line);border-radius:11px;padding:9px 10px;margin-bottom:6px;color:var(--txt);font-family:inherit;font-size:12.5px;text-align:right;cursor:pointer}
+.prow.taken{opacity:.45}
+.ppos{font-size:9.5px;color:var(--green);font-weight:800}
+.pmeta{font-size:10.5px;color:var(--dim)}
+.prow i{font-style:normal;font-weight:900;color:var(--gold);text-align:center}
+
+/* result */
+.res{text-align:center}
+.grade{font-size:52px;font-weight:900;line-height:1.1;background:linear-gradient(120deg,#fff,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grade.gA,.grade.gAp{background:linear-gradient(120deg,#fff,var(--green));-webkit-background-clip:text;background-clip:text}
+.grade.gB{background:linear-gradient(120deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text}
+.grade.gC,.grade.gD{background:linear-gradient(120deg,#fff,var(--red));-webkit-background-clip:text;background-clip:text}
+.res h2{font-size:16px;margin:6px 0}
+.deltas{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.deltas span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#b9d6c6}
+.deltas .up{color:var(--green)}
+
+/* report */
+.report{white-space:pre-wrap;font-family:inherit;font-size:12.5px;line-height:1.75;background:#0a1510;border:1px solid var(--line);border-radius:14px;padding:14px;color:#dcefe4;overflow-x:auto}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:20px;font-family:sans-serif">اللعبة محتاجة JavaScript.</p></noscript>
+<script>
+/* لقطة حقيقية من TheSportsDB — الدوري المصري الممتاز 2026/2027 (اتسحبت 13 ديسمبر 2026) */
+window.FIXTURE_SNAPSHOT = [{"idEvent":"2561070","strHomeTeam":"Wadi Degla","strAwayTeam":"ZED","intHomeScore":"0","intAwayScore":"0","intRound":"1","dateEvent":"2026-08-21","strTime":"14:00:00","strTimestamp":"2026-08-21T14:00:00","strStatus":"FT","strVenue":"Petrosport Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561071","strHomeTeam":"Zamalek","strAwayTeam":"Al Ittihad Alexandria","intHomeScore":"0","intAwayScore":"0","intRound":"1","dateEvent":"2026-08-21","strTime":"17:00:00","strTimestamp":"2026-08-21T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561072","strHomeTeam":"Abou Qir Fertilizers","strAwayTeam":"National Bank of Egypt","intHomeScore":"1","intAwayScore":"0","intRound":"1","dateEvent":"2026-08-21","strTime":"17:00:00","strTimestamp":"2026-08-21T17:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561073","strHomeTeam":"Tala'ea El Gaish","strAwayTeam":"Al-Mokawloon al-Arab","intHomeScore":"1","intAwayScore":"0","intRound":"1","dateEvent":"2026-08-22","strTime":"14:00:00","strTimestamp":"2026-08-22T14:00:00","strStatus":"FT","strVenue":"Gehaz El Reyada Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561074","strHomeTeam":"Asyut Petroleum","strAwayTeam":"Petrojet","intHomeScore":"1","intAwayScore":"1","intRound":"1","dateEvent":"2026-08-22","strTime":"14:00:00","strTimestamp":"2026-08-22T14:00:00","strStatus":"FT","strVenue":"Asyut Petroleum Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561075","strHomeTeam":"Al Masry","strAwayTeam":"Smouha","intHomeScore":"1","intAwayScore":"0","intRound":"1","dateEvent":"2026-08-22","strTime":"17:00:00","strTimestamp":"2026-08-22T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561076","strHomeTeam":"Ghazl El Mahalla","strAwayTeam":"Pyramids","intHomeScore":"0","intAwayScore":"3","intRound":"1","dateEvent":"2026-08-22","strTime":"17:00:00","strTimestamp":"2026-08-22T17:00:00","strStatus":"FT","strVenue":"El Mahalla Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561077","strHomeTeam":"El Gouna","strAwayTeam":"Modern Sport","intHomeScore":"1","intAwayScore":"1","intRound":"1","dateEvent":"2026-08-23","strTime":"14:00:00","strTimestamp":"2026-08-23T14:00:00","strStatus":"FT","strVenue":"Khaled Bichara Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561078","strHomeTeam":"Al Ahly","strAwayTeam":"ENPPI","intHomeScore":"3","intAwayScore":"2","intRound":"1","dateEvent":"2026-08-23","strTime":"17:00:00","strTimestamp":"2026-08-23T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561079","strHomeTeam":"Ceramica Cleopatra","strAwayTeam":"El Qanah","intHomeScore":"1","intAwayScore":"2","intRound":"1","dateEvent":"2026-08-23","strTime":"17:00:00","strTimestamp":"2026-08-23T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561080","strHomeTeam":"Smouha","strAwayTeam":"Asyut Petroleum","intHomeScore":"0","intAwayScore":"0","intRound":"2","dateEvent":"2026-08-26","strTime":"14:00:00","strTimestamp":"2026-08-26T14:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561081","strHomeTeam":"Petrojet","strAwayTeam":"Tala'ea El Gaish","intHomeScore":"2","intAwayScore":"3","intRound":"2","dateEvent":"2026-08-26","strTime":"17:00:00","strTimestamp":"2026-08-26T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561082","strHomeTeam":"National Bank of Egypt","strAwayTeam":"Zamalek","intHomeScore":"0","intAwayScore":"3","intRound":"2","dateEvent":"2026-08-26","strTime":"17:00:00","strTimestamp":"2026-08-26T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561083","strHomeTeam":"Modern Sport","strAwayTeam":"Ghazl El Mahalla","intHomeScore":"2","intAwayScore":"0","intRound":"2","dateEvent":"2026-08-27","strTime":"14:00:00","strTimestamp":"2026-08-27T14:00:00","strStatus":"FT","strVenue":"Al Salam Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561084","strHomeTeam":"Pyramids","strAwayTeam":"Abou Qir Fertilizers","intHomeScore":"2","intAwayScore":"0","intRound":"2","dateEvent":"2026-08-27","strTime":"17:00:00","strTimestamp":"2026-08-27T17:00:00","strStatus":"FT","strVenue":"30 June Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561085","strHomeTeam":"Al-Mokawloon al-Arab","strAwayTeam":"Al Masry","intHomeScore":"2","intAwayScore":"3","intRound":"2","dateEvent":"2026-08-27","strTime":"17:00:00","strTimestamp":"2026-08-27T17:00:00","strStatus":"FT","strVenue":"Al-Mokawloon al-Arab Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561086","strHomeTeam":"ENPPI","strAwayTeam":"Wadi Degla","intHomeScore":"1","intAwayScore":"3","intRound":"2","dateEvent":"2026-08-28","strTime":"14:00:00","strTimestamp":"2026-08-28T14:00:00","strStatus":"FT","strVenue":"Petrosport Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561087","strHomeTeam":"El Qanah","strAwayTeam":"El Gouna","intHomeScore":"1","intAwayScore":"1","intRound":"2","dateEvent":"2026-08-28","strTime":"14:00:00","strTimestamp":"2026-08-28T14:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561088","strHomeTeam":"Al Ittihad Alexandria","strAwayTeam":"Ceramica Cleopatra","intHomeScore":"1","intAwayScore":"3","intRound":"2","dateEvent":"2026-08-28","strTime":"17:00:00","strTimestamp":"2026-08-28T17:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561089","strHomeTeam":"ZED","strAwayTeam":"Al Ahly","intHomeScore":"0","intAwayScore":"2","intRound":"2","dateEvent":"2026-08-28","strTime":"17:00:00","strTimestamp":"2026-08-28T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561090","strHomeTeam":"Asyut Petroleum","strAwayTeam":"National Bank of Egypt","intHomeScore":"0","intAwayScore":"1","intRound":"3","dateEvent":"2026-08-31","strTime":"14:00:00","strTimestamp":"2026-08-31T14:00:00","strStatus":"FT","strVenue":"Asyut Petroleum Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561091","strHomeTeam":"Al Masry","strAwayTeam":"Pyramids","intHomeScore":"0","intAwayScore":"1","intRound":"3","dateEvent":"2026-08-31","strTime":"17:00:00","strTimestamp":"2026-08-31T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561092","strHomeTeam":"Zamalek","strAwayTeam":"Petrojet","intHomeScore":"2","intAwayScore":"1","intRound":"3","dateEvent":"2026-08-31","strTime":"17:00:00","strTimestamp":"2026-08-31T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561093","strHomeTeam":"Tala'ea El Gaish","strAwayTeam":"ZED","intHomeScore":"0","intAwayScore":"1","intRound":"3","dateEvent":"2026-09-01","strTime":"14:00:00","strTimestamp":"2026-09-01T14:00:00","strStatus":"FT","strVenue":"Gehaz El Reyada Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561094","strHomeTeam":"Ghazl El Mahalla","strAwayTeam":"ENPPI","intHomeScore":"0","intAwayScore":"0","intRound":"3","dateEvent":"2026-09-01","strTime":"14:00:00","strTimestamp":"2026-09-01T14:00:00","strStatus":"FT","strVenue":"El Mahalla Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561095","strHomeTeam":"Wadi Degla","strAwayTeam":"El Qanah","intHomeScore":"0","intAwayScore":"0","intRound":"3","dateEvent":"2026-09-01","strTime":"17:00:00","strTimestamp":"2026-09-01T17:00:00","strStatus":"FT","strVenue":"Petrosport Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561097","strHomeTeam":"El Gouna","strAwayTeam":"Al-Mokawloon al-Arab","intHomeScore":"0","intAwayScore":"1","intRound":"3","dateEvent":"2026-09-02","strTime":"14:00:00","strTimestamp":"2026-09-02T14:00:00","strStatus":"FT","strVenue":"Khaled Bichara Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561098","strHomeTeam":"Ceramica Cleopatra","strAwayTeam":"Modern Sport","intHomeScore":"2","intAwayScore":"0","intRound":"3","dateEvent":"2026-09-02","strTime":"17:00:00","strTimestamp":"2026-09-02T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561099","strHomeTeam":"Abou Qir Fertilizers","strAwayTeam":"Al Ittihad Alexandria","intHomeScore":"0","intAwayScore":"2","intRound":"3","dateEvent":"2026-09-02","strTime":"17:00:00","strTimestamp":"2026-09-02T17:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561096","strHomeTeam":"Al Ahly","strAwayTeam":"Smouha","intHomeScore":"1","intAwayScore":"0","intRound":"3","dateEvent":"2026-09-03","strTime":"17:00:00","strTimestamp":"2026-09-03T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561100","strHomeTeam":"Al Ittihad Alexandria","strAwayTeam":"Asyut Petroleum","intHomeScore":"1","intAwayScore":"0","intRound":"4","dateEvent":"2026-09-07","strTime":"14:00:00","strTimestamp":"2026-09-07T14:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561101","strHomeTeam":"El Qanah","strAwayTeam":"Tala'ea El Gaish","intHomeScore":"1","intAwayScore":"1","intRound":"4","dateEvent":"2026-09-07","strTime":"14:00:00","strTimestamp":"2026-09-07T14:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561102","strHomeTeam":"Petrojet","strAwayTeam":"Al Masry","intHomeScore":"2","intAwayScore":"1","intRound":"4","dateEvent":"2026-09-07","strTime":"17:00:00","strTimestamp":"2026-09-07T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561103","strHomeTeam":"National Bank of Egypt","strAwayTeam":"Ghazl El Mahalla","intHomeScore":"3","intAwayScore":"1","intRound":"4","dateEvent":"2026-09-07","strTime":"17:00:00","strTimestamp":"2026-09-07T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561105","strHomeTeam":"Zamalek","strAwayTeam":"Abou Qir Fertilizers","intHomeScore":"2","intAwayScore":"0","intRound":"4","dateEvent":"2026-09-08","strTime":"17:00:00","strTimestamp":"2026-09-08T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561106","strHomeTeam":"Smouha","strAwayTeam":"Ceramica Cleopatra","intHomeScore":"0","intAwayScore":"2","intRound":"4","dateEvent":"2026-09-08","strTime":"17:00:00","strTimestamp":"2026-09-08T17:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561104","strHomeTeam":"Pyramids","strAwayTeam":"El Gouna","intHomeScore":"1","intAwayScore":"0","intRound":"4","dateEvent":"2026-09-09","strTime":"14:00:00","strTimestamp":"2026-09-09T14:00:00","strStatus":"FT","strVenue":"30 June Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561107","strHomeTeam":"Modern Sport","strAwayTeam":"Wadi Degla","intHomeScore":"2","intAwayScore":"1","intRound":"4","dateEvent":"2026-09-09","strTime":"14:00:00","strTimestamp":"2026-09-09T14:00:00","strStatus":"FT","strVenue":"Al Salam Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561108","strHomeTeam":"ENPPI","strAwayTeam":"ZED","intHomeScore":"2","intAwayScore":"1","intRound":"4","dateEvent":"2026-09-09","strTime":"17:00:00","strTimestamp":"2026-09-09T17:00:00","strStatus":"FT","strVenue":"Petrosport Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561109","strHomeTeam":"Al-Mokawloon al-Arab","strAwayTeam":"Al Ahly","intHomeScore":"1","intAwayScore":"1","intRound":"4","dateEvent":"2026-09-09","strTime":"17:00:00","strTimestamp":"2026-09-09T17:00:00","strStatus":"FT","strVenue":"Al-Mokawloon al-Arab Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561110","strHomeTeam":"Tala'ea El Gaish","strAwayTeam":"Smouha","intHomeScore":"0","intAwayScore":"1","intRound":"5","dateEvent":"2026-09-14","strTime":"14:00:00","strTimestamp":"2026-09-14T14:00:00","strStatus":"FT","strVenue":"Gehaz El Reyada Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561112","strHomeTeam":"Ceramica Cleopatra","strAwayTeam":"National Bank of Egypt","intHomeScore":"2","intAwayScore":"0","intRound":"5","dateEvent":"2026-09-14","strTime":"17:00:00","strTimestamp":"2026-09-14T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561113","strHomeTeam":"Wadi Degla","strAwayTeam":"Al-Mokawloon al-Arab","intHomeScore":"0","intAwayScore":"2","intRound":"5","dateEvent":"2026-09-15","strTime":"14:00:00","strTimestamp":"2026-09-15T14:00:00","strStatus":"FT","strVenue":"Petrosport Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561114","strHomeTeam":"Asyut Petroleum","strAwayTeam":"Modern Sport","intHomeScore":"0","intAwayScore":"2","intRound":"5","dateEvent":"2026-09-15","strTime":"14:00:00","strTimestamp":"2026-09-15T14:00:00","strStatus":"FT","strVenue":"Asyut Petroleum Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561115","strHomeTeam":"Al Masry","strAwayTeam":"Al Ittihad Alexandria","intHomeScore":"0","intAwayScore":"2","intRound":"5","dateEvent":"2026-09-15","strTime":"17:00:00","strTimestamp":"2026-09-15T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561116","strHomeTeam":"Al Ahly","strAwayTeam":"Abou Qir Fertilizers","intHomeScore":"2","intAwayScore":"0","intRound":"5","dateEvent":"2026-09-15","strTime":"17:00:00","strTimestamp":"2026-09-15T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561117","strHomeTeam":"El Gouna","strAwayTeam":"Petrojet","intHomeScore":"1","intAwayScore":"2","intRound":"5","dateEvent":"2026-09-16","strTime":"14:00:00","strTimestamp":"2026-09-16T14:00:00","strStatus":"FT","strVenue":"Khaled Bichara Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561119","strHomeTeam":"Ghazl El Mahalla","strAwayTeam":"Zamalek","intHomeScore":"0","intAwayScore":"1","intRound":"5","dateEvent":"2026-09-16","strTime":"17:00:00","strTimestamp":"2026-09-16T17:00:00","strStatus":"FT","strVenue":"El Mahalla Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561111","strHomeTeam":"ZED","strAwayTeam":"El Qanah","intHomeScore":"2","intAwayScore":"1","intRound":"5","dateEvent":"2026-09-17","strTime":"14:00:00","strTimestamp":"2026-09-17T14:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561118","strHomeTeam":"ENPPI","strAwayTeam":"Pyramids","intHomeScore":"1","intAwayScore":"2","intRound":"5","dateEvent":"2026-09-17","strTime":"17:00:00","strTimestamp":"2026-09-17T17:00:00","strStatus":"FT","strVenue":"Petrosport Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561120","strHomeTeam":"El Qanah","strAwayTeam":"Al Masry","intHomeScore":"1","intAwayScore":"1","intRound":"6","dateEvent":"2026-10-11","strTime":"14:00:00","strTimestamp":"2026-10-11T14:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561121","strHomeTeam":"Zamalek","strAwayTeam":"Al Ahly","intHomeScore":"0","intAwayScore":"2","intRound":"6","dateEvent":"2026-10-11","strTime":"17:00:00","strTimestamp":"2026-10-11T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561122","strHomeTeam":"Al-Mokawloon al-Arab","strAwayTeam":"ZED","intHomeScore":"1","intAwayScore":"1","intRound":"6","dateEvent":"2026-10-12","strTime":"14:00:00","strTimestamp":"2026-10-12T14:00:00","strStatus":"FT","strVenue":"Al-Mokawloon al-Arab Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561123","strHomeTeam":"Modern Sport","strAwayTeam":"ENPPI","intHomeScore":"3","intAwayScore":"2","intRound":"6","dateEvent":"2026-10-12","strTime":"14:00:00","strTimestamp":"2026-10-12T14:00:00","strStatus":"FT","strVenue":"Al Salam Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561124","strHomeTeam":"Pyramids","strAwayTeam":"Ceramica Cleopatra","intHomeScore":"4","intAwayScore":"1","intRound":"6","dateEvent":"2026-10-12","strTime":"17:00:00","strTimestamp":"2026-10-12T17:00:00","strStatus":"FT","strVenue":"30 June Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561125","strHomeTeam":"Smouha","strAwayTeam":"Ghazl El Mahalla","intHomeScore":"1","intAwayScore":"0","intRound":"6","dateEvent":"2026-10-12","strTime":"17:00:00","strTimestamp":"2026-10-12T17:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561126","strHomeTeam":"National Bank of Egypt","strAwayTeam":"Tala'ea El Gaish","intHomeScore":"3","intAwayScore":"0","intRound":"6","dateEvent":"2026-10-13","strTime":"14:00:00","strTimestamp":"2026-10-13T14:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561127","strHomeTeam":"Abou Qir Fertilizers","strAwayTeam":"Asyut Petroleum","intHomeScore":"1","intAwayScore":"2","intRound":"6","dateEvent":"2026-10-13","strTime":"14:00:00","strTimestamp":"2026-10-13T14:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561128","strHomeTeam":"Petrojet","strAwayTeam":"Wadi Degla","intHomeScore":"2","intAwayScore":"2","intRound":"6","dateEvent":"2026-10-13","strTime":"17:00:00","strTimestamp":"2026-10-13T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561129","strHomeTeam":"Al Ittihad Alexandria","strAwayTeam":"El Gouna","intHomeScore":"2","intAwayScore":"1","intRound":"6","dateEvent":"2026-10-13","strTime":"17:00:00","strTimestamp":"2026-10-13T17:00:00","strStatus":"FT","strVenue":"Alexandria Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561130","strHomeTeam":"El Gouna","strAwayTeam":"Smouha","intHomeScore":"0","intAwayScore":"2","intRound":"7","dateEvent":"2026-10-19","strTime":"14:00:00","strTimestamp":"2026-10-19T14:00:00","strStatus":"FT","strVenue":"Khaled Bichara Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561131","strHomeTeam":"Al Masry","strAwayTeam":"Abou Qir Fertilizers","intHomeScore":"1","intAwayScore":"1","intRound":"7","dateEvent":"2026-10-19","strTime":"17:00:00","strTimestamp":"2026-10-19T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561132","strHomeTeam":"ENPPI","strAwayTeam":"Al-Mokawloon al-Arab","intHomeScore":"0","intAwayScore":"3","intRound":"7","dateEvent":"2026-10-19","strTime":"17:00:00","strTimestamp":"2026-10-19T17:00:00","strStatus":"FT","strVenue":"Petrosport Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561134","strHomeTeam":"Asyut Petroleum","strAwayTeam":"Zamalek","intHomeScore":"0","intAwayScore":"1","intRound":"7","dateEvent":"2026-10-20","strTime":"14:00:00","strTimestamp":"2026-10-20T14:00:00","strStatus":"FT","strVenue":"Asyut Petroleum Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561137","strHomeTeam":"ZED","strAwayTeam":"Modern Sport","intHomeScore":"3","intAwayScore":"2","intRound":"7","dateEvent":"2026-10-20","strTime":"14:00:00","strTimestamp":"2026-10-20T14:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561133","strHomeTeam":"Wadi Degla","strAwayTeam":"National Bank of Egypt","intHomeScore":"1","intAwayScore":"1","intRound":"7","dateEvent":"2026-10-20","strTime":"17:00:00","strTimestamp":"2026-10-20T17:00:00","strStatus":"FT","strVenue":"Petrosport Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561135","strHomeTeam":"Tala'ea El Gaish","strAwayTeam":"Pyramids","intHomeScore":"1","intAwayScore":"4","intRound":"7","dateEvent":"2026-10-20","strTime":"17:00:00","strTimestamp":"2026-10-20T17:00:00","strStatus":"FT","strVenue":"Gehaz El Reyada Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561136","strHomeTeam":"Ghazl El Mahalla","strAwayTeam":"Al Ittihad Alexandria","intHomeScore":"2","intAwayScore":"1","intRound":"7","dateEvent":"2026-10-21","strTime":"14:00:00","strTimestamp":"2026-10-21T14:00:00","strStatus":"FT","strVenue":"El Mahalla Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561138","strHomeTeam":"Al Ahly","strAwayTeam":"El Qanah","intHomeScore":"3","intAwayScore":"3","intRound":"7","dateEvent":"2026-10-21","strTime":"17:00:00","strTimestamp":"2026-10-21T17:00:00","strStatus":"FT","strVenue":"Cairo International Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null},{"idEvent":"2561139","strHomeTeam":"Ceramica Cleopatra","strAwayTeam":"Petrojet","intHomeScore":"2","intAwayScore":"0","intRound":"7","dateEvent":"2026-10-21","strTime":"17:00:00","strTimestamp":"2026-10-21T17:00:00","strStatus":"FT","strVenue":"Suez Stadium","strHomeTeamBadge":null,"strAwayTeamBadge":null,"idHomeTeam":null,"idAwayTeam":null}];
+
+</script>
+<script>
+/* غرفة التحليل — بيانات اللعبة
+   الأندية أسماؤها حقيقية (الدوري المصري). اللاعبون و الأرقام تخييلية للعبة. */
+window.DATA = {
+  version: "1.0.0",
+  build: "2026.12.13",
+
+  clubs: [
+    { id: "AHL", name: "الأهلي", api: "Al Ahly", tier: 5, stadium: "استاد القاهرة الدولي", style: "استحواذ و ضغط عالي", c1: "#d21f2b", c2: "#f5f5f5" },
+    { id: "ZAM", name: "الزمالك", api: "Zamalek", tier: 5, stadium: "استاد القاهرة الدولي", style: "بناء من الخلف", c1: "#f2f2f2", c2: "#c8102e" },
+    { id: "PYR", name: "بيراميدز", api: "Pyramids", tier: 5, stadium: "استاد الدفاع الجوي", style: "استحواذ و تحولات", c1: "#1f5fd2", c2: "#0a1f4a" },
+    { id: "MAS", name: "المصري البورسعيدي", api: "Al Masry", tier: 4, stadium: "استاد برج العرب", style: "تحولات سريعة", c1: "#0f9d58", c2: "#ffffff" },
+    { id: "CER", name: "سيراميكا كليوباترا", api: "Ceramica Cleopatra", tier: 3, stadium: "استاد المقاولون العرب", style: "كرات ثابتة و طول", c1: "#f2a71b", c2: "#1a1a1a" },
+    { id: "ITT", name: "الاتحاد السكندري", api: "Al Ittihad Alexandria", tier: 3, stadium: "استاد الإسكندرية", style: "بلوك متوسط", c1: "#1fa3c9", c2: "#0a2a35" },
+    { id: "NBE", name: "البنك الأهلي", api: "National Bank of Egypt", tier: 3, stadium: "استاد بتروسبورت", style: "استحواذ بطيء", c1: "#123f8c", c2: "#f2c200" },
+    { id: "SMH", name: "سموحة", api: "Smouha", tier: 3, stadium: "استاد الإسكندرية", style: "بناء من الأطراف", c1: "#e0561d", c2: "#ffffff" },
+    { id: "MOD", name: "مودرن سبورت", api: "Modern Sport", tier: 3, stadium: "استاد السلام", style: "ضغط عالي", c1: "#5b2fd2", c2: "#ffffff" },
+    { id: "ZED", name: "زد", api: "ZED", tier: 3, stadium: "استاد القاهرة الدولي", style: "استحواذ و عرضيات", c1: "#222222", c2: "#d4af37" },
+    { id: "ENP", name: "إنبي", api: "ENPPI", tier: 2, stadium: "استاد بتروسبورت", style: "بلوك منخفض", c1: "#1c8f4a", c2: "#ffffff" },
+    { id: "GOU", name: "الجونة", api: "El Gouna", tier: 2, stadium: "استاد الجونة", style: "تحولات", c1: "#0aa3b8", c2: "#ffffff" },
+    { id: "PET", name: "بتروجت", api: "Petrojet", tier: 2, stadium: "استاد السويس", style: "لعب مباشر", c1: "#8c6239", c2: "#ffffff" },
+    { id: "GHA", name: "غزل المحلة", api: "Ghazl El Mahalla", tier: 2, stadium: "استاد المحلة", style: "قتال في الوسط", c1: "#1f6f8f", c2: "#ffffff" },
+    { id: "TAL", name: "طلائع الجيش", api: "Tala'ea El Gaish", tier: 2, stadium: "استاد الجيش ببرج العرب", style: "بلوك متوسط", c1: "#6b7a2f", c2: "#ffffff" },
+    { id: "MOK", name: "المقاولون العرب", api: "Al-Mokawloon al-Arab", tier: 2, stadium: "استاد المقاولون العرب", style: "لعب مباشر", c1: "#c8a02a", c2: "#1a1a1a" },
+    { id: "DEG", name: "وادي دجلة", api: "Wadi Degla", tier: 2, stadium: "استاد وادي دجلة", style: "دفاع و ثابتة", c1: "#7a1f2b", c2: "#f2c200" },
+    { id: "QAN", name: "القناة", api: "El Qanah", tier: 1, stadium: "استاد القناة", style: "بلوك منخفض", c1: "#2f6b3a", c2: "#ffffff" },
+    { id: "ASY", name: "أسوط للبترول", api: "Asyut Petroleum", tier: 1, stadium: "استاد أسوط", style: "كرات طول", c1: "#4a4a8f", c2: "#ffffff" },
+    { id: "ABQ", name: "أبوقير للأسمدة", api: "Abou Qir Fertilizers", tier: 1, stadium: "استاد الإسكندرية", style: "دفاع و مرتدات", c1: "#1f8f6f", c2: "#ffffff" }
+  ],
+
+  roles: [
+    {
+      id: "scout",
+      name: "سكاوت",
+      icon: "🔎",
+      tag: "Scouting",
+      desc: "بتقرا الخصم و اللاعبين قبل ما النادي يدفع جنيه. تقريرك هو اللي بيحرّك السوق.",
+      duties: "تقرير خصم · تقييم لاعب قبل التعاقد · متابعة أهداف"
+    },
+    {
+      id: "perf",
+      name: "محلل أداء",
+      icon: "📊",
+      tag: "Performance",
+      desc: "الأرقام هي لغتك: xG، PPDA، مسافات، تحولات. بتقول للمدرب ليه النتيجة طلعت كده.",
+      duties: "تحليل بعد الماتش · تقرير خصم بالأرقام · قراءة لاعب"
+    },
+    {
+      id: "video",
+      name: "محلل فيديو",
+      icon: "🎬",
+      tag: "Video Analysis",
+      desc: "بتقطّع الـ٩٠ دقيقة كليبات و تطلع منها جملة واحدة تفهمها الدكة في ١٠ ثواني.",
+      duties: "تقطيع كليبات · وسم الأخطاء · ملاحظات للمدرب"
+    },
+    {
+      id: "coach",
+      name: "مدير فني",
+      icon: "📋",
+      tag: "Head Coach",
+      desc: "التشكيلة، الخطة، و قرار الدقيقة ٧٠. كل حاجة بتحاسب عليها في المؤتمر الصحفي.",
+      duties: "اختيار التشكيلة · قرارات الدكة · خطة الماتش"
+    }
+  ],
+
+  sequences: {
+    scout: ["opponent", "player", "player", "postmatch", "opponent"],
+    perf: ["opponent", "postmatch", "player", "postmatch", "opponent"],
+    video: ["video", "video", "opponent", "postmatch", "video"],
+    coach: ["opponent", "lineup", "match", "postmatch", "lineup"]
+  },
+
+  formations: {
+    "4-3-3": {
+      name: "4-3-3",
+      slots: [
+        { id: "gk", pos: "GK", x: 50, y: 92 },
+        { id: "rb", pos: "RB", x: 82, y: 74 },
+        { id: "cb1", pos: "CB", x: 62, y: 78 },
+        { id: "cb2", pos: "CB", x: 38, y: 78 },
+        { id: "lb", pos: "LB", x: 18, y: 74 },
+        { id: "dm", pos: "DM", x: 50, y: 60 },
+        { id: "cm1", pos: "CM", x: 72, y: 50 },
+        { id: "cm2", pos: "CM", x: 28, y: 50 },
+        { id: "rw", pos: "RW", x: 82, y: 30 },
+        { id: "st", pos: "ST", x: 50, y: 22 },
+        { id: "lw", pos: "LW", x: 18, y: 30 }
+      ]
+    },
+    "4-2-3-1": {
+      name: "4-2-3-1",
+      slots: [
+        { id: "gk", pos: "GK", x: 50, y: 92 },
+        { id: "rb", pos: "RB", x: 82, y: 74 },
+        { id: "cb1", pos: "CB", x: 62, y: 78 },
+        { id: "cb2", pos: "CB", x: 38, y: 78 },
+        { id: "lb", pos: "LB", x: 18, y: 74 },
+        { id: "dm1", pos: "DM", x: 62, y: 62 },
+        { id: "dm2", pos: "DM", x: 38, y: 62 },
+        { id: "rw", pos: "RW", x: 82, y: 40 },
+        { id: "am", pos: "AM", x: 50, y: 40 },
+        { id: "lw", pos: "LW", x: 18, y: 40 },
+        { id: "st", pos: "ST", x: 50, y: 18 }
+      ]
+    },
+    "4-4-2": {
+      name: "4-4-2",
+      slots: [
+        { id: "gk", pos: "GK", x: 50, y: 92 },
+        { id: "rb", pos: "RB", x: 82, y: 74 },
+        { id: "cb1", pos: "CB", x: 62, y: 78 },
+        { id: "cb2", pos: "CB", x: 38, y: 78 },
+        { id: "lb", pos: "LB", x: 18, y: 74 },
+        { id: "rm", pos: "RM", x: 82, y: 52 },
+        { id: "cm1", pos: "CM", x: 60, y: 56 },
+        { id: "cm2", pos: "CM", x: 40, y: 56 },
+        { id: "lm", pos: "LM", x: 18, y: 52 },
+        { id: "st1", pos: "ST", x: 60, y: 24 },
+        { id: "st2", pos: "ST", x: 40, y: 24 }
+      ]
+    },
+    "3-5-2": {
+      name: "3-5-2",
+      slots: [
+        { id: "gk", pos: "GK", x: 50, y: 92 },
+        { id: "cb1", pos: "CB", x: 70, y: 78 },
+        { id: "cb2", pos: "CB", x: 50, y: 80 },
+        { id: "cb3", pos: "CB", x: 30, y: 78 },
+        { id: "rwb", pos: "RWB", x: 85, y: 55 },
+        { id: "cm1", pos: "CM", x: 65, y: 55 },
+        { id: "dm", pos: "DM", x: 50, y: 62 },
+        { id: "cm2", pos: "CM", x: 35, y: 55 },
+        { id: "lwb", pos: "LWB", x: 15, y: 55 },
+        { id: "st1", pos: "ST", x: 60, y: 20 },
+        { id: "st2", pos: "ST", x: 40, y: 20 }
+      ]
+    }
+  },
+
+  /* ================= تقرير الخصم ================= */
+  opponent: [
+    {
+      id: "o1",
+      title: "تقرير خصم: بناء من اليمين و ظهير أيسر مكشوف",
+      sub: "الخصم: {opp} — الدوري المصري · الجولة القادمة",
+      blocks: [
+        { type: "stats", title: "بروفايل الخصم — آخر ٦ ماتشات", rows: [
+          ["الاستحواذ", "61%"], ["PPDA (ضغط)", "7.9"], ["xG / ماتش", "1.8"],
+          ["أهداف من كرات ثابتة", "7 من 22"], ["بناء من اليمين", "44%"],
+          ["أخطاء بناء / ماتش", "3.1"], ["تدخلات الظهير الأيسر", "1.1 / 90"]
+        ]},
+        { type: "note", text: "الخصم بيلعب 4-2-3-1. الـRB بتاعهم بيشارك في البناء كـ inverted، و الظهير الأيسر بيسيب مساحة وراه كل ما يطلع." }
+      ],
+      steps: [
+        {
+          topic: "تحديد المفتاح",
+          q: "إيه أول سطر في تقريرك للمدرب؟",
+          options: [
+            { t: "بناءهم بيميل ٤٤٪ على اليمين، و ظهيرهم الأيسر أضعف رجل في الاسترجاع (١.١ تدخل/٩٠). نضغط على الظهير و نجبرهم يحوّلوا للجهة التانية.", s: 3, f: "ده الشكل الصح: رقم + دليل + خطة. المدرب يقدر يبني عليه تمرينة الأسبوع." },
+            { t: "الاستحواذ ٦١٪ — لازم نستحوذ أكتر منهم و نفرض إيقاعنا.", s: 1, f: "الاستحواذ مش خطة. الرقم لوحده مش بيقول للمدرب يعمل إيه يوم الماتش." },
+            { t: "عندهم ٧ أهداف من الكرات الثابتة، فده أخطر حاجة عندهم.", s: 0, f: "٧ من ٢٢ رقم مهم بس مش أخطر ما عندهم. التقرير لازم يرتّب المخاطر مش يجمعها." }
+          ]
+        },
+        {
+          topic: "خطة الضغط",
+          q: "أعلى نقطة ضغط (Press trigger) هتكتبها فين؟",
+          options: [
+            { t: "أول ما الكورة توصل للظهير الأيسر: الجناح بتاعنا يطلعله و البيفورت يقفل باص الوسط، و الـCB يبقى لوحده.", s: 3, f: "Trigger واضح و مترجم لمسؤوليات. ده اللي بيتنفّذ في التمرين مش الكلام العام." },
+            { t: "لما الحارس بتاعهم يلعب قصير، نهجم بثلاثة و نقفل الجهتين.", s: 2, f: "منطقي و متاح، بس مش أخطر نقطة عندهم. الحارس بيلعب طويل في ٤٠٪ من الكور." },
+            { t: "نضغط عالي طول الماتش، مش محتاجين trigger محدد.", s: 0, f: "ضغط بلا trigger = فراغات في نص ملعبك. ده أسرع طريق لهدف ضدك من تحول." }
+          ]
+        },
+        {
+          topic: "الكرات الثابتة",
+          q: "خطة الدفاع عن الكرات الثابتة؟",
+          options: [
+            { t: "زون مختلط: ٣ على خط الستة، ٢ على حدود المنطقة، و واحد على القائم القريب — أهم رأسياتهم بتيجي من الركنية القصيرة.", s: 3, f: "تفصيل قابل للتنفيذ و مبني على مصدر أهدافهم. ده اللي المدرب بيكتبه على السبورة." },
+            { t: "رجل لرجل بالكامل، أسلم و أوضح للاعبين.", s: 1, f: "رجل لرجل مع فريق بيكسب ١٨ رأسية/ماتش = خسارة التحامات في منطقة الخطر." },
+            { t: "نطلّع كل الكور لهجمة مرتدة و نلعب على مرمانا.", s: 0, f: "ده مش دفاع، ده مقامرة. ضد فريق ٣٠٪ من أهدافه من ثابتة، ده هدف مضمون ضدك." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "o2",
+      title: "تقرير خصم: تحولات سريعة و خط دفاع مرتفع",
+      sub: "الخصم: {opp} — الدوري المصري · الجولة القادمة",
+      blocks: [
+        { type: "stats", title: "بروفايل الخصم — آخر ٦ ماتشات", rows: [
+          ["الاستحواذ", "44%"], ["أهداف من تحولات", "11 من 19"], ["سرعة الهجمة", "7.2 ثانية"],
+          ["خط الدفاع (متوسط)", "42 متر"], ["xG من التحولات", "0.9 / ماتش"], ["أهداف من خلف الدفاع", "9"]
+        ]},
+        { type: "note", text: "بيلعبوا 4-4-2 و بيسيبوا الكورة لك. أول ٣ ثواني بعد استرجاع الكورة هي كل ماتشهم." }
+      ],
+      steps: [
+        {
+          topic: "تحديد الخطر",
+          q: "أخطر حاجة عندهم؟",
+          options: [
+            { t: "خطهم المرتفع + سرعة التحول: ٩ أهداف من كور خلف الدفاع. المفتاح باص عميق ورا ظهيرهم الأيمن في أول ٣ ثواني بعد استرجاع.", s: 3, f: "ربطت الرقم بالمساحة و بالتوقيت. ده تقرير بيتبني عليه خطة، مش وصف." },
+            { t: "استحواذهم القليل — هنمسك الكورة و نخلص.", s: 0, f: "أخطر غلطة ضد فريق تحولات. الاستحواذ من غير تأمين = ٤ هجمات عليك في نص ساعة." },
+            { t: "الـ٤-٤-٤ بتاعتهم بتسيب مساحة بين الخطوط.", s: 1, f: "صح نظرياً بس مش خطرهم الأول. هجماتهم مش من بين الخطوط، من ورا الخط." }
+          ]
+        },
+        {
+          topic: "خطة الهجمة",
+          q: "هتهجم إزاي و إنت عارف إنهم بيستنوا الغلطة؟",
+          options: [
+            { t: "بناء صبور من غير زيادة عدد في آخر ثلث: ٢ في العمق بس، و الظهيرين مش بيطلعوا مع بعض أبداً.", s: 3, f: "توازن صح: بتحافظ على عمق دفاعي و إنت بتهاجم." },
+            { t: "نطلع بكل الفريق و نضغطهم في ملعبهم من الدقيقة الأولى.", s: 1, f: "بيخلق ماتش مفتوح، و ده بالظبط اللي هم عايزينه." },
+            { t: "كرات طول على المهاجم و نجري وراها.", s: 2, f: "منطقي ضد خط مرتفع، بس بيقلل جودة الفرص لو المهاجم مش بيكسب هوائي." }
+          ]
+        },
+        {
+          topic: "الارتداد",
+          q: "لو خسرنا الكورة في نص ملعبهم؟",
+          options: [
+            { t: "ارتداد فوري ٥ ثواني، و بعدها نرجع لبلوك 4-4-2 متوسط و نمنع الباص العميق الأول.", s: 3, f: "ده اللي بيقتل فريق تحولات: تمنعه الباص الأول." },
+            { t: "نكمل ضغط عالي و نستردها في مكانها.", s: 1, f: "لو الاسترداد فشل، بتبقى ٤ لاعبين ورا و الباقي في الهوا." },
+            { t: "نعمل خطأ تكتيكي و نوقف الهجمة.", s: 0, f: "حل بيجيب كروت. استخدمه في الدقيقة ٩٠ مش في الخطة الأساسية." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "o3",
+      title: "تقرير خصم: كرات ثابتة و رأسيات",
+      sub: "الخصم: {opp} — الدوري المصري · الجولة القادمة",
+      blocks: [
+        { type: "stats", title: "بروفايل الخصم — آخر ٦ ماتشات", rows: [
+          ["أهداف من كرات ثابتة", "11 من 24"], ["رأسيات مكتسبة / ماتش", "18"],
+          ["طول من الحارس", "62%"], ["الاستحواذ", "48%"], ["أهداف رأسية", "7"],
+          ["التحامات الهوائية", "57%"]
+        ]},
+        { type: "note", text: "٤-٣-٣ بيعتمد على الكرات الطويلة للطرف البعيد و رأسيات الـCB في الركنيات." }
+      ],
+      steps: [
+        {
+          topic: "تحديد الخطر",
+          q: "الخطر الأول في تقريرك؟",
+          options: [
+            { t: "٤٦٪ من أهدافهم من الثابتة و ٧ رأسية. ده مش جزء من اللعب، ده نص خطتهم.", s: 3, f: "قراءة صح للنسبة قبل الرقم المطلق. ١١ من ٢٤ = أولوية تكتيكية." },
+            { t: "بيطولوا الكورة من الحارس — نضغط الحارس.", s: 2, f: "صحيح و بيقلل مصدر الثابتة، بس مش الخطر الأول." },
+            { t: "استحواذهم ٤٨٪ — ماتش متكافئ.", s: 0, f: "الاستحواذ هنا مالوش علاقة بالخطر." }
+          ]
+        },
+        {
+          topic: "الدفاع عن الثابتة",
+          q: "هتدافع إزاي؟",
+          options: [
+            { t: "زون: ٢ على القائمين، ٣ على خط الستة، و مانع مارك على أطول لاعب عندهم، و الخروج للحارس على كل كرة في الـ٦ ياردات.", s: 3, f: "تفصيل واضح بالأرقام و الأدوار." },
+            { t: "نطلع الكورة لهجمة مرتدة من أول لمسة.", s: 0, f: "ضد ٧ أهداف رأسية، الخروج من المنطقة قبل ما الكورة تخرج = هدف." },
+            { t: "رجل لرجل مع تبديل المراكز.", s: 1, f: "مع فريق بيكسب ٥٧٪ من الهوائيات، رجل لرجل بيديك خسارة التحام في منطقة الخطر." }
+          ]
+        },
+        {
+          topic: "استغلال نقاط ضعفهم",
+          q: "إحنا هنستغل إيه؟",
+          options: [
+            { t: "الـCB بتاعهم بيطلع للهجمة و بيرجع متأخر ٨ متر — الهجمة المرتدة على الجهة بتاعته هي فرصتنا.", s: 3, f: "قرار مبني على سلوك متكرر. ده اللي بيتحول لهدف في الدقيقة ٣٤." },
+            { t: "نلعب على استحواذ طويل لحد ما يتعبوا.", s: 1, f: "معقول بدنياً بس مش بيستغل أي حاجة في تنظيمهم." },
+            { t: "نضغط حارسهم في كل كورة.", s: 2, f: "بيقلل الطول و بيفتح فرص، بس محتاج لياقة ٩٠ دقيقة." }
+          ]
+        }
+      ]
+    }
+  ],
+
+  /* ================= تقييم لاعب ================= */
+  player: [
+    {
+      id: "p1",
+      title: "تقييم لاعب: جناح ٢٠ سنة بأرقام كبيرة و دقايق قليلة",
+      sub: "الملف: {player} · {pos} · {club}",
+      blocks: [
+        { type: "player", title: "بطاقة اللاعب", rows: [
+          ["العمر", "20"], ["المركز", "جناح أيسر"], ["الدقايق", "1,240"],
+          ["أهداف", "6"], ["صناعة", "5"], ["xG", "4.8"], ["xA", "4.1"],
+          ["مراوغات ناجحة / 90", "3.1"], ["نجاح التحامات", "47%"], ["القيمة المطلوبة", "2.5 مليون جنيه"]
+        ]},
+        { type: "note", text: "بيلعب أساسي في آخر ٥ جولات بس. ناديه محتاج فلوس و مستعد يبيع في يناير." }
+      ],
+      steps: [
+        {
+          topic: "قراءة الأرقام",
+          q: "الأرقام بتقول إيه بالظبط؟",
+          options: [
+            { t: "xA ٤.١ و ٣.١ مراوغة/٩٠ في ١٢٤٠ دقيقة = إنتاجية عالية بالنسبة لدقايقه. القرار: نكمّل متابعة ٤ ماتشات مش تعاقد فوري.", s: 3, f: "ربطت الإنتاجية بالدقايق و حدّدت الخطوة التالية. ده الفرق بين سكاوت و مشجع." },
+            { t: "٦ أهداف و ٥ صناعة في نصف موسم = تعاقد فوراً قبل ما حد ياخده.", s: 1, f: "الأرقام المطلقة مضللة. من غير مقارنة بالدقايق و لا بالدوري، ده اندفاع." },
+            { t: "٤٧٪ تحامات = ضعيف، الملف مقفول.", s: 1, f: "رقم واحد مش بيقفل ملف لاعب ٢٠ سنة. ده بند في التقرير، مش الحكم." }
+          ]
+        },
+        {
+          topic: "السعر",
+          q: "إيه السعر العادل في تقريرك؟",
+          options: [
+            { t: "٢.٥ مليون + بند بيع ١٥٪ لناديه، و مرتبط بعدد الدقايق في أول موسم.", s: 3, f: "سعر + حماية مستقبلية. ده أسلوب أندية بتشتري رخيص و تبيع غالي." },
+            { t: "ندفع ٢.٥ مليون كاش و خلاص، سعر معقول.", s: 1, f: "معقول بس ضيّعت ١٥٪ من قيمة إعادة البيع على طبق." },
+            { t: "نطلب إعارة موسم كامل بدون أي التزام.", s: 2, f: "حل آمن بس ناديه بيرفض الإعارة لو في عرض شراء." }
+          ]
+        },
+        {
+          topic: "المخاطر",
+          q: "أكبر خطر في الملف؟",
+          options: [
+            { t: "٤٧٪ نجاح التحامات = مش جاهز بدنياً لإيقاع الدوري. محتاج خطة تقوية ٣ شهور قبل ما يبقى أساسي.", s: 3, f: "ده البند اللي بينقذ النادي من صفقة خسرانة. المخاطر بتتكتب صريحة." },
+            { t: "مفيش مخاطر، عمره ٢٠ و بيتطور.", s: 0, f: "تقرير بلا مخاطر تقرير مش محترم. الإدارة مش هتصدقه." },
+            { t: "مشكلته إنه بيلعب في نادي صغير، مش هيعرف يتأقلم مع الضغط.", s: 1, f: "كلام عام مش دليل. اكتب بند قابل للقياس." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "p2",
+      title: "تقييم لاعب: مهاجم ٢٩ سنة و xG بيقول حاجة تانية",
+      sub: "الملف: {player} · مهاجم صريح · {club}",
+      blocks: [
+        { type: "player", title: "بطاقة اللاعب", rows: [
+          ["العمر", "29"], ["الدقايق", "2,700"], ["أهداف", "14"], ["xG", "18.6"],
+          ["تسديدات", "96"], ["تحويل الفرص الكبيرة", "38%"], ["صناعة", "3"],
+          ["التحامات الهوائية", "52%"], ["القيمة المطلوبة", "6 مليون جنيه"], ["العقد", "سنة و نص"]
+        ]},
+        { type: "note", text: "بياخد أعلى عدد تسديدات في الدوري، بس بيحوّل أقل من المتوقع بفارق كبير." }
+      ],
+      steps: [
+        {
+          topic: "قراءة الأرقام",
+          q: "الـ14 هدف بيعني إيه مع xG 18.6؟",
+          options: [
+            { t: "بيسجّل أقل من المتوقع بـ٤.٦ هدف: مهاجم بياخد فرص كتير و بيحوّل قليل (٣٨٪ من الفرص الكبيرة). مش مشكلة حظ، مشكلة إنهاء.", s: 3, f: "ده التحليل الصح: الفجوة بين الأهداف و xG على ٢٧٠٠ دقيقة مش صدفة." },
+            { t: "١٤ هدف رقم كبير في الدوري المصري، الرقم بيقول إنه فعال.", s: 0, f: "ده بالظبط الغلط اللي بيوقع أندية في صفقات بـ٦ مليون." },
+            { t: "xG مالوش لازمة في الدوري المصري، الأرقام مش دقيقة.", s: 0, f: "xG مش مثالي، بس تجاهله بيديك مهاجم بيسجّل أقل من فرصه." }
+          ]
+        },
+        {
+          topic: "القرار",
+          q: "توصيتك؟",
+          options: [
+            { t: "لا للتعاقد في يناير. نوصي بمهاجم أصغر، و لو الإدارة عايزة اسم، نتفاوض على ٣.٥ مليون بشرط خصم على الأهداف.", s: 3, f: "قرار واضح مع بديل. ده اللي الإدارة بتحترمه." },
+            { t: "تعاقد فوراً، ١٤ هدف مش بتيجي كل يوم.", s: 0, f: "بتشتري ماضي مش مستقبل، و بسعر بيدفع قيمة ما بعدش موجودة." },
+            { t: "نراقبه ٣ ماتشات تانية و بعدين نقرر.", s: 1, f: "الملف واضح كفاية. التأجيل هنا تأخير مش دقة." }
+          ]
+        },
+        {
+          topic: "البديل",
+          q: "لو الإدارة مصممة على مهاجم دلوقتي، إيه شرطك؟",
+          options: [
+            { t: "عقد سنتين بحد أقصى + مرتب متغير على الأهداف، و بند إنه يقبل دور بديل في أول ٣ شهور.", s: 3, f: "بتحمي النادي من عقد طويل مع لاعب ٢٩ سنة بيتراجع." },
+            { t: "عقد ٤ سنين لتثبيت السعر.", s: 0, f: "عقد ٤ سنين لمهاجم ٢٩ مش بيحل، بيقفل باب التعديل." },
+            { t: "نفس شروط اللاعب التاني اللي جبناه السنة اللي فاتت.", s: 1, f: "الملفات مختلفة. نسخ شروط ملف على ملف تاني مش تفاوض." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "p3",
+      title: "تقييم لاعب: ظهير أيمن دفاعي في فريق بيلعب هجومي",
+      sub: "الملف: {player} · ظهير أيمن · {club}",
+      blocks: [
+        { type: "player", title: "بطاقة اللاعب", rows: [
+          ["العمر", "23"], ["الدقايق", "2,400"], ["تدخلات / 90", "3.4"], ["اعتراضات / 90", "2.1"],
+          ["نجاح التحامات", "61%"], ["دقة العرضيات", "18%"], ["xA", "0.9"],
+          ["لمسات في منطقة الجزاء", "0.4 / 90"], ["القيمة", "3.2 مليون جنيه"]
+        ]},
+        { type: "note", text: "فريقه بيلعب ببلوك منخفض و بيعتمد عليه دفاعياً. عرضياته ضعيفة و مش بيدخل آخر ثلث." }
+      ],
+      steps: [
+        {
+          topic: "الملف الفني",
+          q: "وصف اللاعب في سطر واحد؟",
+          options: [
+            { t: "ظهير دفاعي قوي في الالتحام (٦١٪) و الاعتراض، بس شبه غايب في آخر ثلث (xA ٠.٩، عرضيات ١٨٪).", s: 3, f: "وصف دقيق مبني على أرقام في الاتجاهين. ده اللي بيتقرا في ٥ ثواني." },
+            { t: "ظهير كويس، أرقامه مقبولة.", s: 0, f: "كلام مفيش فيه رقم واحد. التقرير ده مش هيفرق بين لاعب و لاعب." },
+            { t: "ظهير هجومي لأن عرضياته ١٨٪.", s: 0, f: "١٨٪ دقة عرضيات = ضعيف هجومياً، مش هجومي. القراءة معكوسة." }
+          ]
+        },
+        {
+          topic: "الملاءمة",
+          q: "يناسب خطة إيه؟",
+          options: [
+            { t: "يناسب ٤-٢-٣-١ بجناح بيفضل يبقى في العرض، أو ٣-٥-٢ كـ RWB بس لو الوسط بيغطي مكانه.", s: 3, f: "ربطت اللاعب بخطة، مش بمركز. ده اللي بيخلي التوصية قابلة للتنفيذ." },
+            { t: "يناسب أي خطة، الظهير ظهير.", s: 0, f: "الظهير مش زي الظهير. الملف ده بيفرق ٦ نقاط في موسم." },
+            { t: "يناسب خطة هجومية عشان سرعته.", s: 1, f: "مفيش في الملف أي دليل على مساهمة هجومية." }
+          ]
+        },
+        {
+          topic: "التوصية",
+          q: "توصيتك النهائية؟",
+          options: [
+            { t: "تعاقد بسعر أقل (٢ مليون) كخيار ثاني للظهير الأساسي، مع خطة تطوير عرضيات ٦ شهور. مش أساسي دلوقتي.", s: 3, f: "دور محدد و سعر مرتبط بيه. الإدارة تعرف تدفع فيه ولا لأ." },
+            { t: "تعاقد فوراً كأساسي، أرقامه الدفاعية أحسن من عندنا.", s: 1, f: "الأرقام الدفاعية فعلاً أحسن، بس هجومياً هتخسر ٦٠٪ من مساهمة الظهير في خطتك." },
+            { t: "رفض، عرضياته ١٨٪.", s: 1, f: "قرار متسرع. لاعب ٢٣ سنة بملف دفاعي قوي عنده قيمة." }
+          ]
+        }
+      ]
+    }
+  ],
+
+  /* ================= تحليل بعد الماتش ================= */
+  postmatch: [
+    {
+      id: "m1",
+      title: "تحليل بعد الماتش: خسارة 0-1 باستحواذ 68%",
+      sub: "النتيجة: {score} · {opp}",
+      blocks: [
+        { type: "stats", title: "أرقام الماتش", rows: [
+          ["الاستحواذ", "68%"], ["التسديدات", "14 (3 على الهدف)"], ["xG", "0.9"],
+          ["xG ضدنا", "1.4"], ["PPDA", "12.6"], ["عرضيات", "31 (نجحت 4)"], ["نجاح التحامات", "38%"]
+        ]},
+        { type: "note", text: "الخصم لعب بلوك منخفض ٥-٤-١ و سجل من أول هجمة حقيقية له في الدقيقة ٦٢." }
+      ],
+      steps: [
+        {
+          topic: "السبب الحقيقي",
+          q: "إيه سبب الخسارة في تقريرك؟",
+          options: [
+            { t: "٣١ عرضية بنسبة نجاح ١٣٪ + xG ٠.٩ من ١٤ تسديدة = هجوم بلا اختراق. كل التسديدات من بره المنطقة و مفيش لاعب دخل بين الخطوط.", s: 3, f: "ربطت الكم بالكيف. ده السبب اللي المدرب يقدر يغيّره في التمرين." },
+            { t: "الحظ، سجلنا ٣ على الهدف و مرماهم كان موفق.", s: 0, f: "xG ٠.٩ ضد ١.٤ = إحنا اللي كنا الأضعف في الجودة، مش الحظ." },
+            { t: "التحامات ٣٨٪ — خسرنا الوسط.", s: 2, f: "صح جزئياً. خسارة التحامات كانت في ملعبهم، و ده نتيجة إننا كنا بنهاجم بلا عدد في العمق." }
+          ]
+        },
+        {
+          topic: "التعديل",
+          q: "إيه التعديل الأول قبل الماتش الجاي؟",
+          options: [
+            { t: "نقل الكورة أسرع بين الخطوط + مهاجم بيستلم في العمق + تقليل العرضيات لـ١٥ كحد أقصى، و الضغط يبقى على استرجاع الكورة الثانية.", s: 3, f: "تعديل قابل للقياس. ده اللي بيتكتب في تقرير ما بعد الماتش." },
+            { t: "نجيب مهاجم أطول و نكمل عرضيات أكتر.", s: 0, f: "أكتر من ٣١ عرضية بنسبة ١٣٪ = تكرار الغلط بصوت أعلى." },
+            { t: "نلعب على الهجمة المرتدة و نسيب الكورة لهم.", s: 1, f: "بيحل مشكلة الاستحواذ العقيم بس بيخلق مشكلة تانية ضد فرق ضعيفة." }
+          ]
+        },
+        {
+          topic: "أفضل لاعب",
+          q: "مين أفضل لاعب في تقريرك؟",
+          options: [
+            { t: "الـDM: كسب ٩ كور و غطّى ٦٢٪ من الكور الثانية — الرقم الوحيد اللي ساعد الفريق.", s: 3, f: "اخترت بالأرقام و الدور، مش بالاسم." },
+            { t: "المهاجم لأنه سدّد ٥ مرات.", s: 0, f: "٥ تسديدات من بره المنطقة مش أداء، ده استعجال." },
+            { t: "الحارس لأنه مطلعش هدف غلطته.", s: 1, f: "الحارس مالوش ذنب، بس مالوش فضل كمان في ماتش زيه." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "m2",
+      title: "تحليل بعد الماتش: 2-2 بعد تقدم 2-0",
+      sub: "النتيجة: {score} · {opp}",
+      blocks: [
+        { type: "stats", title: "أرقام الماتش", rows: [
+          ["xG لنا", "1.9"], ["xG ضدنا", "2.2 (1.6 بعد الدقيقة 70)"], ["PPDA بعد 70'", "18.4"],
+          ["التبديلات", "78' و 84'"], ["مسافة الفريق بعد 70'", "-8%"], ["كرات ثابتة ضدنا", "9"]
+        ]},
+        { type: "note", text: "الخصم غيّر لـ٤-٢-٤ من الدقيقة ٦٥ و بقى بيضغط عالي." }
+      ],
+      steps: [
+        {
+          topic: "السبب",
+          q: "إيه اللي حصل في آخر ٢٠ دقيقة؟",
+          options: [
+            { t: "البلوك نزل ١٠ متر و PPDA طلع من ٩ لـ١٨.٤ = الفريق ساب الكورة و استقبل الموجات بدل ما يضغط. ده قرار، مش تعب.", s: 3, f: "ده التحليل الصح. التعب مش بيفسر كل حاجة، الانكماش قرار تكتيكي." },
+            { t: "الفريق تعب بدنياً، مسافة قلّت ٨٪.", s: 1, f: "الـ٨٪ مش سبب انهيار. الفرق اللي بتتعب بتحافظ على شكلها." },
+            { t: "الحكم، ٩ كرات ثابتة ضدنا.", s: 0, f: "الكرات الثابتة نتيجة إنكم بقيتوا بتدافعوا في آخر ثلث، مش سبب." }
+          ]
+        },
+        {
+          topic: "الحل",
+          q: "إيه اللي كان لازم يحصل؟",
+          options: [
+            { t: "تبديلين في ٦٠-٦٥: وسط بيكسب كرة + جناح سريع للارتداد، و رجوع البلوك ٥ متر لفوق مش لتحت.", s: 3, f: "تعديل مبني على مصدر الضغط. ده اللي بيفرق بين تعادل و فوز." },
+            { t: "ندافع بـ١١ لاعب و نحافظ على النتيجة.", s: 0, f: "ده بالظبط اللي حصل و جرّبنا نتيجته." },
+            { t: "نبدّل مهاجم بمهاجم للحفاظ على الاستحواذ.", s: 1, f: "بيحل مشكلة مش موجودة و سايب المشكلة الحقيقية في الوسط." }
+          ]
+        },
+        {
+          topic: "الدرس",
+          q: "الجملة اللي تتكتب في تقرير الإدارة؟",
+          options: [
+            { t: "الفريق بيتحول من ضغط عالي لبلوك منخفض من غير خطة بديلة؛ محتاج بروتوكول واضح لحالة التقدم بهدفين.", s: 3, f: "درس مؤسسي مش درس لاعب. ده اللي بيتنفذ في التدريب." },
+            { t: "لازم لاعبين بقلب أقوى.", s: 0, f: "مفيش حاجة قابلة للتنفيذ هنا." },
+            { t: "التبديلات اتأخرت، و المدرب مسؤول.", s: 1, f: "صح بس ده مش تقرير، ده لوم. التقرير لازم يقول إيه اللي يتعمل." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "m3",
+      title: "تحليل بعد الماتش: فوز 3-0 بس الأرقام مش مرتاحة",
+      sub: "النتيجة: {score} · {opp}",
+      blocks: [
+        { type: "stats", title: "أرقام الماتش", rows: [
+          ["xG لنا", "1.2"], ["أهداف", "3"], ["xG ضدنا", "1.8"], ["تسديدات ضدنا", "16"],
+          ["نجاح التحامات", "44%"], ["أخطاء فردية", "6"], ["استحواذ", "52%"]
+        ]},
+        { type: "note", text: "٣ أهداف من ٥ تسديدات على الهدف. الخصم سدّد ١٦ مرة و ضيّع فرصتين كبيرتين." }
+      ],
+      steps: [
+        {
+          topic: "القراءة",
+          q: "التقرير يبدأ بإيه؟",
+          options: [
+            { t: "النتيجة كدبت: ٣ أهداف من ١.٢ xG، و استقبلنا ١.٨ xG. لو كررنا الأداء ده هنخسر ٦٠٪ من الماتشات الجاية.", s: 3, f: "ده أشرف تقرير ممكن يتكتب بعد فوز. و ده اللي بيحمي الفريق من الغرور." },
+            { t: "أداء عظيم، ٣-٠ و خلاص.", s: 0, f: "التقرير اللي بيقول للفريق إنه أحسن من حقيقته هو اللي بيخسّره ٤ ماتشات بعدها." },
+            { t: "الفريق كان موفق في الهجوم و ضعيف في الدفاع.", s: 2, f: "قريب، بس من غير أرقام مش هيقنع حد." }
+          ]
+        },
+        {
+          topic: "الإصلاح",
+          q: "أول إصلاح؟",
+          options: [
+            { t: "تقليل المساحة بين الوسط و الدفاع (استقبلنا ١٦ تسديدة من العمق)، و منع الظهير من الطلوع المتزامن.", s: 3, f: "مبني على مكان التسديدات، مش كلام عام." },
+            { t: "نغيّر الحارس.", s: 0, f: "مفيش دليل إن الحارس هو المشكلة. تغيير بلا سبب بيخلق مشكلة تانية." },
+            { t: "نزود التدريب البدني.", s: 1, f: "ممكن، بس الأرقام بتقول مشكلة تمركز مش لياقة." }
+          ]
+        },
+        {
+          topic: "رسالة الفريق",
+          q: "الجملة اللي تقولها للاعبين في غرفة الملابس؟",
+          options: [
+            { t: "«كسبنا النتيجة، ما كسبناش الماتش. الـ١.٢ xG بتاعنا و ١.٨ ضدنا أرقام فريق اتعادل، و إحنا محتاجين نبقى أحسن من كده الأسبوع الجاي.»", s: 3, f: "رسالة صادقة بتحترم اللاعبين و بتحمي الفريق." },
+            { t: "«برافو، استمروا كده.»", s: 0, f: "بيثبّت الأداء الرديء." },
+            { t: "«الأرقام مش مهمة، المهم النتيجة.»", s: 1, f: "صح في كلام المؤتمرات، غلط جوه غرفة الملابس." }
+          ]
+        }
+      ]
+    }
+  ],
+
+  /* ================= محلل فيديو ================= */
+  video: [
+    {
+      id: "v1",
+      title: "كليب: هدف علينا من كورة خلف الظهير الأيسر",
+      sub: "تقطيع كليب · {opp}",
+      blocks: [
+        { type: "clips", title: "تايم لاين الكليب (40 ثانية)", rows: [
+          ["0:00", "الكورة عند الـDM بتاعنا، الفريق كله متقدم ٧ لاعبين"],
+          ["0:04", "باص في العمق ورا الظهير الأيسر — مسافة ٢٨ متر"],
+          ["0:07", "الـCB بيتأخر خطوة قبل ما يطلع، الظهير متأخر ١٢ متر"],
+          ["0:11", "الجناح بيستلم و يعرض — هدف"]
+        ]},
+        { type: "note", text: "المدرب طالب كليب ٤٠ ثانية بالكتير و جملة واحدة يفهمها." }
+      ],
+      steps: [
+        {
+          topic: "المرحلة",
+          q: "الكليب ده بيتبع أي مرحلة من اللعب؟",
+          options: [
+            { t: "مرحلة الانتقال الدفاعي (Transition دفاع) بعد فقدان الكورة في نص ملعبهم — أول ٥ ثواني.", s: 3, f: "تحديد المرحلة هو أساس أي تقرير فيديو. من غيره الكليب مجرد صورة." },
+            { t: "الدفاع المنظم في البلوك المتوسط.", s: 0, f: "الفريق كان في وضع هجومي لما الكورة ضاعت. ده مش بلوك منظم." },
+            { t: "الكرة الثابتة.", s: 0, f: "مفيش ثابتة في الكليب خالص." }
+          ]
+        },
+        {
+          topic: "الوسم",
+          q: "إيه الوسم (Tag) الصح للكليب؟",
+          options: [
+            { t: "فقدان في منطقة الخطر + تأخر خط الدفاع ٠.٥ ثانية + مسافة ١٢ متر بين الظهير و الـCB.", s: 3, f: "٣ وسوم قابلة للبحث بعدين. ده اللي بيبني مكتبة كليبات مفيدة." },
+            { t: "هدف علينا.", s: 1, f: "صح بس مش مفيد. الوسم لازم يوصف السبب مش النتيجة." },
+            { t: "خطأ الظهير الأيسر.", s: 1, f: "بتحمّل لاعب واحد مسؤولية خطأ جماعي. الوسم لازم يبقى وصفي مش حكم." }
+          ]
+        },
+        {
+          topic: "التقرير للمدرب",
+          q: "الجملة اللي بتتبعت للمدرب؟",
+          options: [
+            { t: "«خط الدفاع بيقف متأخر نص ثانية بعد الباص، و المسافة بين الظهير و الـCB بتوصل ١٢ متر في التحول. الكليب ٤٠ ثانية، متكرر ٣ مرات في الشوط الأول.»", s: 3, f: "كليب + رقم + تكرار. ده اللي بيتحول لتمرين يوم الاتنين." },
+            { t: "«شوف الكليب ده، دفاعنا سيء.»", s: 0, f: "مفيش معلومة تتحول لعمل. المدرب مش هيفتحه." },
+            { t: "«الظهير الأيسر لازم يتعوّض.»", s: 1, f: "حل فردي لمشكلة جماعية." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "v2",
+      title: "كليب: استرجاع كورة في 5 ثواني",
+      sub: "تقطيع كليب · {opp}",
+      blocks: [
+        { type: "clips", title: "تايم لاين الكليب", rows: [
+          ["0:00", "الخصم بيبني من الحارس"],
+          ["0:02", "جناحنا بيطلع على الـCB الأيسر بزاوية مقفولة"],
+          ["0:04", "الـDM بيقفل باص الوسط، الخصم بيلعب طول"],
+          ["0:06", "الـCB بتاعنا بيقطع و يبدأ هجمة — ٤ تمريرات لحد التسديد"]
+        ]},
+        { type: "note", text: "دي أحسن ٨ ثواني في الماتش. المدرب عايز يعرف إيه اللي اشتغل بالظبط." }
+      ],
+      steps: [
+        {
+          topic: "المرحلة",
+          q: "الكليب بيوضح إيه؟",
+          options: [
+            { t: "Trigger الضغط على الظهير الأيسر شغال: الزاوية المقفولة + إغلاق باص الوسط = استرجاع في ٥ ثواني.", s: 3, f: "ربطت الـtrigger بالنتيجة. ده اللي يتكرر في التمرين." },
+            { t: "دفاع قوي و التزام.", s: 1, f: "كلام عام. مفيش trigger بيتكرر." },
+            { t: "حظ، الخصم غلط في الباص.", s: 0, f: "الفريق قفل الخصم على باص واحد، ده تنفيذ مش حظ." }
+          ]
+        },
+        {
+          topic: "التوثيق",
+          q: "إيه اللي هتحفظه في مكتبة الكليبات؟",
+          options: [
+            { t: "كليب «Press trigger – جهة يسار» + وسم (زاوية مقفولة، إغلاق باص، استرجاع ٥ ثواني) عشان يبقى مرجع في التدريب.", s: 3, f: "بتبني مكتبة بتستخدمها في اجتماع الفريق، مش كليب بيتفرج عليه مرة." },
+            { t: "كليب «أحسن لحظات الماتش».", s: 0, f: "تصنيف للمشجعين مش لجهاز فني." },
+            { t: "كليب «ضغط عالي» بس.", s: 1, f: "قريب، بس مش بيوصف الـtrigger اللي عمل الفرق." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "v3",
+      title: "كليب: ركنية قصيرة بتعمل فوضى في منطقتنا",
+      sub: "تقطيع كليب · {opp}",
+      blocks: [
+        { type: "clips", title: "تايم لاين الكليب", rows: [
+          ["0:00", "ركنية — الخصم بيوقف ٣ لاعبين على حدود المنطقة"],
+          ["0:03", "بيلعبها قصيرة، مدافعنا بيطلع و يسيب مكانه"],
+          ["0:06", "الكورة بترجع للاعب على حدود المنطقة، عرضية تانية"],
+          ["0:10", "رأسية — الكورة في العارضة"]
+        ]},
+        { type: "note", text: "الفريق استقبل ٤ كور بنفس الطريقة في ٣ ماتشات." }
+      ],
+      steps: [
+        {
+          topic: "السبب",
+          q: "إيه اللي بيكسر الدفاع؟",
+          options: [
+            { t: "الركنية القصيرة بتسحب مدافع من منطقة الست ياردات، و مفيش لاعب مسؤول عن اللاعب اللي على حدود المنطقة.", s: 3, f: "حددت المسؤولية الغايبة. ده اللي يتصلح في التمرين." },
+            { t: "الحظ، الكورة جت في العارضة.", s: 0, f: "العارضة أنقذت الفريق من هدف مستحق، مش سبب." },
+            { t: "الحارس كان واقف غلط.", s: 1, f: "الحارس مش مسؤول عن لاعب حر على حدود المنطقة." }
+          ]
+        },
+        {
+          topic: "التوصية",
+          q: "إيه اللي تكتبه في التقرير؟",
+          options: [
+            { t: "لاعب ثابت على حدود المنطقة + قاعدة إن الخروج للقصيرة يبقى بلاعب واحد و الباقي يقفل زون الست ياردات.", s: 3, f: "قاعدة واضحة تتنفذ من أول تمرينة." },
+            { t: "«لازم نتحسن في الكرات الثابتة».", s: 0, f: "مفيش حاجة تتنفذ هنا." },
+            { t: "نمنع الخصم من الركنيات.", s: 0, f: "ده مش حل، ده أمنية." }
+          ]
+        }
+      ]
+    }
+  ],
+
+  /* ================= قرارات داخل الماتش ================= */
+  match: [
+    {
+      id: "g1",
+      title: "دقيقة 60: 0-0 و الخصم ببلوك منخفض",
+      sub: "مباشر · {opp} · 0-0",
+      blocks: [
+        { type: "stats", title: "حتى الدقيقة ٦٠", rows: [
+          ["الاستحواذ", "71%"], ["تسديدات", "9"], ["على الهدف", "2"],
+          ["عرضيات", "18 (2 نجحت)"], ["لمسات في منطقة الجزاء", "6"], ["xG", "0.5"]
+        ]},
+        { type: "note", text: "الخصم ٥-٤-١ و مستقر. دكة البدلاء فيها: جناح سريع، مهاجم قوي هوائياً، و لاعب وسط بيكسب كور." }
+      ],
+      steps: [
+        {
+          topic: "القرار",
+          q: "هتعمل إيه؟",
+          options: [
+            { t: "أطلع جناح سريع + المهاجم الهوائي، و أحوّل البناء للعمق بدل العرضيات، و أخلّي الظهيرين يبقوا أقل طلوع.", s: 3, f: "تعديل بيغيّر مصدر الخطر مش بس اللاعبين. ده اللي بيكسر بلوك منخفض." },
+            { t: "أزوّد العرضيات، عندنا ١٨ و ممكن ١٠ كمان يجيبوا هدف.", s: 0, f: "١٨ عرضية بنجاح ١١٪ = نفس الغلط بجرعة أكبر." },
+            { t: "أستنى لحد الدقيقة ٧٥ و بعدين أبدّل ٣ مرة واحدة.", s: 1, f: "الوقت أصل، و ٣ بدلاء مرة واحدة بتكسر الشكل." }
+          ]
+        },
+        {
+          topic: "مين يطلع",
+          q: "مين تطلّعه من الملعب؟",
+          options: [
+            { t: "الظهير اللي عمل ٩ عرضيات فاشلة، و أخلّي مكانه لجناح في نفس الجهة — استبدال بيفتح مساحة مش بيقفلها.", s: 3, f: "قرار مرتبط بالأداء و بالخطة في نفس الوقت." },
+            { t: "أي حد، المهم نغيّر.", s: 0, f: "تغيير بلا سبب = فريق بلا شكل في آخر ٣٠ دقيقة." },
+            { t: "المهاجم، لأنه مش لامس كورة.", s: 1, f: "المهاجم مش لامس كورة لأن مفيش باص في العمق. لو طلعته هتزيد المشكلة." }
+          ]
+        },
+        {
+          topic: "آخر 15 دقيقة",
+          q: "خطة الـ١٥ الأخيرة؟",
+          options: [
+            { t: "بلوك 3-2-5 في الاستحواذ: الظهيرين يبقوا في الوسط، و لاعبين في العمق بين الخطوط، و كرة ثانية على حدود المنطقة.", s: 3, f: "خطة استحواذ واضحة الأرقام. ده اللي بيفتح بلوك ٥-٤-١." },
+            { t: "نرمي كل حاجة و نطلع كل الفريق.", s: 0, f: "ده بيدّي الخصم هجمة مرتدة واحدة تكفي." },
+            { t: "نحافظ على التعادل و نجيب نقطة.", s: 0, f: "ضد فريق بيلعب ٥-٤-١ في ملعبك، النقطة دي خسارة." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "g2",
+      title: "دقيقة 70: 1-1 و إحنا بـ10 لاعبين",
+      sub: "مباشر · {opp} · 1-1",
+      blocks: [
+        { type: "stats", title: "حتى الدقيقة ٧٠", rows: [
+          ["الاستحواذ", "44%"], ["xG لنا", "1.1"], ["xG ضدنا", "1.6 (0.9 بعد الطرد)"],
+          ["تسديدات ضدنا", "13"], ["الكرات الثانية", "38%"], ["بطاقات", "4 صفراء"]
+        ]},
+        { type: "note", text: "الطرد كان لمدافع في الدقيقة ٥٨. الخصم بقى بيلعب بعرض أكبر و بيدخل بظهيريه." }
+      ],
+      steps: [
+        {
+          topic: "الشكل",
+          q: "هتلعب بأي شكل؟",
+          options: [
+            { t: "4-4-1 بـ جناحين بيدافعوا كظهيرين، و مهاجم واحد بيفضل فوق كمنفذ للكرة الطويلة.", s: 3, f: "أشهر شكل لـ١٠ لاعبين: عرض أربعة مقفول + منفذ هجمة." },
+            { t: "نفس الشكل بس بضغط أعلى.", s: 0, f: "بضغط عالي بـ١٠ لاعبين، الخصم بيلاقي مساحة وراك على طول." },
+            { t: "5-3-1 دفاع كامل.", s: 2, f: "آمن، بس بيحوّل الماتش لضغط متواصل على مرماك ٢٠ دقيقة." }
+          ]
+        },
+        {
+          topic: "التبديل",
+          q: "مين تنزّله؟",
+          options: [
+            { t: "وسط بيكسب كور مكان الجناح الأقل مشاركة دفاعية، و أسيب المهاجم السريع فوق.", s: 3, f: "بتقوّي الوسط و بتحافظ على مخرج للهجمة. توازن صح." },
+            { t: "مهاجم تاني، ممكن نجيب التاني.", s: 0, f: "بـ١٠ لاعبين، مهاجم زيادة = وسط أقل ب٢ لاعب." },
+            { t: "مدافع مكان مهاجم.", s: 1, f: "بيأمّن، بس مفيش مخرج للكورة و هتفضل تتدافع ٢٠ دقيقة." }
+          ]
+        },
+        {
+          topic: "المخاطرة",
+          q: "إيه أكبر خطر في الـ٢٠ دقيقة الجاية؟",
+          options: [
+            { t: "الكرات الثانية على حدود منطقتنا: الخصم بيكسب ٦٢٪ منها بعد الطرد. لازم لاعب ثابت على حدود المنطقة.", s: 3, f: "حددت الخطر بالأرقام و حطيته كتعليمات." },
+            { t: "الكروت الصفراء — ممكن طرد تاني.", s: 2, f: "خطر حقيقي بس أبطأ من الكرات الثانية." },
+            { t: "الحكم.", s: 0, f: "مش حاجة تتحكم فيها، و لا بتتكتب في خطة." }
+          ]
+        }
+      ]
+    }
+  ],
+
+  /* ================= اختيار التشكيلة ================= */
+  lineup: [
+    {
+      id: "l1",
+      title: "اختيار التشكيلة: ديربي و ناقص ظهير و صانع ألعاب",
+      sub: "قبل الماتش · {opp} بيلعب 4-2-3-1 و بيضغط عالي",
+      brief: "الظهير الأيمن الأساسي موقوف، و صانع الألعاب مصاب ٣ أسابيع. الخصم بيضغط عالي و بيجبرك تلعب طول. عندك ٤ اختيارات للتشكيل.",
+      best: "4-4-2",
+      idealNote: "٤-٤-٢ بجناحين بيلعبوا في العرض و مهاجمين، مع بناء مباشر — بيقلل مخاطرة البناء القصير تحت الضغط العالي.",
+      blocks: [
+        { type: "note", text: "الخصم بيسجل ٤٠٪ من أهدافه من استرجاع كورة في ثلثك الأخير. البناء القصير تحت ضغط = خطر." }
+      ],
+      seed: 21,
+      unavailable: ["RB", "AM"],
+      steps: []
+    },
+    {
+      id: "l2",
+      title: "اختيار التشكيلة: كأس ضد فريق أقوى بدنياً",
+      sub: "قبل الماتش · {opp} — أقوى بدنياً بفارق واضح",
+      brief: "الخصم بيكسب ٦٣٪ من الالتحامات و بيلعب كرات طول. فريقك أسرع بس أضعف بدنياً. محتاج شكل يقلل الالتحامات و يخليك تلعب في المساحات.",
+      best: "3-5-2",
+      idealNote: "٣-٥-٢ بثلاثة مدافعين و أظهرة بتطلع: بيعطيك تفوق عددي في الوسط (٣ ضد ٢) و مساحات للأظهرة في العرض.",
+      blocks: [
+        { type: "note", text: "أرقام الخصم: ٦٣٪ التحامات، ١٩ رأسية/ماتش، ٤٤٪ من أهدافه من الثابتة." }
+      ],
+      seed: 47,
+      unavailable: ["CB", "ST"],
+      steps: []
+    }
+  ]
+};
+
+</script>
+<script>
+/* غرفة التحليل — محرك اللعبة
+   المواعيد و النتائج من TheSportsDB (الدوري المصري الممتاز 2026/2027).
+   اللاعبون و أرقام الماتش التفصيلية تخييلية. */
+(function () {
+  'use strict';
+
+  var D = window.DATA;
+  var SNAP = window.FIXTURE_SNAPSHOT || [];
+  var VERSION = D.version, BUILD = D.build;
+  var API = 'https://www.thesportsdb.com/api/v1/json/123';
+  var LEAGUE = '4829';
+  var LS = 'tahlil-room-save-v1', LSFX = 'tr-fx-v1';
+  var app = document.getElementById('app');
+
+  /* ---------------- utils ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var FMT_DAY = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long' });
+  var FMT_TIME = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' });
+  var FMT_FULL = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  function dayStr(ms) { try { return FMT_DAY.format(new Date(ms)); } catch (e) { return ''; } }
+  function timeStr(ms) { try { return FMT_TIME.format(new Date(ms)); } catch (e) { return ''; } }
+  function fullStr(ms) { try { return FMT_FULL.format(new Date(ms)); } catch (e) { return ''; } }
+  function ago(ms) {
+    var d = Math.max(0, Date.now() - ms), m = Math.round(d / 60000);
+    if (m < 1) return 'دلوقتي';
+    if (m < 60) return 'قبل ' + m + ' دقيقة';
+    var h = Math.round(m / 60);
+    if (h < 24) return 'قبل ' + h + ' ساعة';
+    return 'قبل ' + Math.round(h / 24) + ' يوم';
+  }
+  function countdown(ms) {
+    var d = ms - now();
+    if (d <= 0) return 'فات';
+    var m = Math.floor(d / 60000), h = Math.floor(m / 60), dd = Math.floor(h / 24);
+    if (dd > 0) return 'بعد ' + dd + ' يوم و ' + (h % 24) + ' ساعة';
+    if (h > 0) return 'بعد ' + h + ' ساعة و ' + (m % 60) + ' دقيقة';
+    return 'بعد ' + m + ' دقيقة';
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function pctOf(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+
+  /* ---------------- state ---------------- */
+  var S = null;
+  var F = [];          // normalized fixtures
+  var LIVE = false;    // live API reached this session
+  var FX_AT = 0;       // when fixtures last refreshed
+  var BADGES = {};     // api name -> badge url
+  var T = null;        // live task
+
+  function blank() {
+    return {
+      ver: VERSION, name: '', club: 'AHL', role: 'scout',
+      rep: 50, trust: 50, createdAt: Date.now(),
+      clockOffset: 0, speed: 1, cycle: 0,
+      done: {}, pick: {}, log: [], liveResult: {},
+      task: null, view: 'setup', savedAt: null
+    };
+  }
+  function save() {
+    try {
+      S.savedAt = Date.now();
+      localStorage.setItem(LS, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.ver) return null;
+      var b = blank();
+      for (var k in b) if (!(k in s)) s[k] = b[k];
+      return s;
+    } catch (e) { return null; }
+  }
+  function now() { return Date.now() + (S ? S.clockOffset : 0); }
+  function club() { return D.clubs.filter(function (c) { return c.id === S.club; })[0] || D.clubs[0]; }
+  function role() { return D.roles.filter(function (r) { return r.id === S.role; })[0] || D.roles[0]; }
+  function clubByApi(api) {
+    var m = D.clubs.filter(function (c) { return c.api === api; })[0];
+    return m || { id: api, name: api, api: api, tier: 2, stadium: '', style: '', c1: '#2f6b3a', c2: '#fff' };
+  }
+
+  /* ---------------- fixtures ---------------- */
+  function norm(e) {
+    var ts;
+    if (e.strTimestamp) ts = Date.parse(e.strTimestamp + 'Z');
+    else ts = Date.parse((e.dateEvent || '2026-12-14') + 'T' + (e.strTime || '17:00:00') + 'Z');
+    if (!ts || isNaN(ts)) return null;
+    return {
+      id: String(e.idEvent), home: e.strHomeTeam, away: e.strAwayTeam,
+      hs: (e.intHomeScore === null || e.intHomeScore === undefined || e.intHomeScore === '') ? null : parseInt(e.intHomeScore, 10),
+      as: (e.intAwayScore === null || e.intAwayScore === undefined || e.intAwayScore === '') ? null : parseInt(e.intAwayScore, 10),
+      round: e.intRound ? parseInt(e.intRound, 10) : null,
+      ts: ts, status: e.strStatus || 'NS', venue: e.strVenue || '',
+      hb: e.strHomeTeamBadge || null, ab: e.strAwayTeamBadge || null
+    };
+  }
+  function merge(list) {
+    var map = {};
+    SNAP.forEach(function (e) { var n = norm(e); if (n) map[n.id] = n; });
+    (list || []).forEach(function (e) { var n = norm(e); if (n) map[n.id] = n; });
+    var arr = [];
+    for (var k in map) arr.push(map[k]);
+    arr.sort(function (a, b) { return a.ts - b.ts; });
+    arr.forEach(function (f) {
+      if (f.hb) BADGES[f.home] = f.hb;
+      if (f.ab) BADGES[f.away] = f.ab;
+    });
+    try { localStorage.setItem('tr-badges', JSON.stringify(BADGES)); } catch (e) {}
+    return arr;
+  }
+  function refreshFixtures(cb) {
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(LSFX) || 'null'); } catch (e) {}
+    F = merge(cached && cached.events ? cached.events : []);
+    try { BADGES = JSON.parse(localStorage.getItem('tr-badges') || '{}') || BADGES; } catch (e) {}
+    if (cb) cb();
+    if (cached && cached.at && Date.now() - cached.at < 8 * 60 * 1000) {
+      LIVE = true; FX_AT = cached.at;
+      return;
+    }
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; if (cb) cb(); } }, 9000);
+    Promise.all([
+      fetch(API + '/eventspastleague.php?id=' + LEAGUE).then(function (r) { return r.json(); }),
+      fetch(API + '/eventsnextleague.php?id=' + LEAGUE).then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      var ev = []
+        .concat((res[0] && res[0].events) || [])
+        .concat((res[1] && res[1].events) || []);
+      if (!ev.length) throw new Error('empty');
+      done = true; clearTimeout(timer);
+      try { localStorage.setItem(LSFX, JSON.stringify({ at: Date.now(), events: ev })); } catch (e) {}
+      F = merge(ev); LIVE = true; FX_AT = Date.now();
+      if (cb) cb();
+    }).catch(function () {
+      done = true; clearTimeout(timer);
+      LIVE = false;
+      if (cb) cb();
+    });
+  }
+
+  function clubFixtures() {
+    var c = club();
+    return F.filter(function (f) { return f.home === c.api || f.away === c.api; });
+  }
+  function nextFixture() {
+    var list = clubFixtures();
+    var t = now() - 3 * 3600 * 1000;
+    for (var i = 0; i < list.length; i++) if (list[i].ts > t) return list[i];
+    return list[list.length - 1] || null;
+  }
+  function lastResult() {
+    var list = clubFixtures().filter(function (f) { return f.status === 'FT' && f.hs !== null && f.ts < now(); });
+    return list[list.length - 1] || null;
+  }
+  function opponentOf(fx) {
+    if (!fx) return null;
+    var c = club();
+    return clubByApi(fx.home === c.api ? fx.away : fx.home);
+  }
+  function scoreLine(fx) {
+    if (!fx || fx.hs === null || fx.as === null) return null;
+    var c = club();
+    return fx.home === c.api ? (fx.hs + ' - ' + fx.as) : (fx.as + ' - ' + fx.hs);
+  }
+  function resultKind(fx) {
+    if (!fx || fx.hs === null) return null;
+    var c = club(), mine = fx.home === c.api ? fx.hs : fx.as, theirs = fx.home === c.api ? fx.as : fx.hs;
+    return mine > theirs ? 'W' : (mine < theirs ? 'L' : 'D');
+  }
+
+  /* ---------------- milestones ---------------- */
+  var PREP = { coach: 'lineup', scout: 'player', perf: 'player', video: 'video' };
+  var LIVEK = { coach: 'match', scout: 'video', perf: 'video', video: 'video' };
+  var EXTRA = { coach: 'opponent', scout: 'player', perf: 'postmatch', video: 'video' };
+
+  function milestones(fx) {
+    if (!fx) return [];
+    var ko = fx.ts;
+    return [
+      { id: 'report', at: ko - 48 * 3600e3, kind: 'opponent', label: 'تقرير الخصم', note: '٤٨ ساعة قبل ضربة البداية' },
+      { id: 'prep', at: ko - 3 * 3600e3, kind: PREP[S.role] || 'player', label: 'تحضير الماتش', note: '٣ ساعات قبل ضربة البداية' },
+      { id: 'live', at: ko, kind: LIVEK[S.role] || 'match', label: 'الماتش مباشر', note: 'من ضربة البداية' },
+      { id: 'result', at: ko + 2 * 3600e3, kind: 'result', label: 'النتيجة النهائية', note: 'بعد صافرة النهاية' },
+      { id: 'analysis', at: ko + 2.5 * 3600e3, kind: 'postmatch', label: 'تحليل بعد الماتش', note: 'بعد الماتش بساعتين و نص' }
+    ];
+  }
+  function taskKey(fx, id) { return (fx ? fx.id : 'x') + ':' + id; }
+  function isDone(fx, id) { return !!S.done[taskKey(fx, id)]; }
+
+  /* ---------------- squad ---------------- */
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var FIRST = ['محمد', 'أحمد', 'محمود', 'مصطفى', 'كريم', 'عمر', 'يوسف', 'حسين', 'إبراهيم', 'علي', 'طارق', 'سيف', 'زياد', 'مروان', 'أنس', 'عبد الرحمن', 'خالد', 'رمضان', 'ناصر', 'شادي', 'هشام', 'عمرو', 'بسام', 'فادي'];
+  var LAST = ['عبد الحميد', 'الشناوي', 'صبحي', 'فتحي', 'مرسي', 'عبد الله', 'جابر', 'الدسوقي', 'منصور', 'سليمان', 'غانم', 'الحديدي', 'شعبان', 'عادل', 'رشدي', 'البهائي', 'زكي', 'عواد', 'لطفي', 'سعيد', 'حمدي', 'القاضي', 'بدوي', 'الشرقاوي'];
+  var POSLIST = ['GK', 'GK', 'RB', 'RB', 'CB', 'CB', 'CB', 'CB', 'LB', 'LB', 'DM', 'DM', 'CM', 'CM', 'CM', 'RW', 'RW', 'LW', 'LW', 'ST', 'ST', 'ST'];
+  var POSAR = { GK: 'حارس', RB: 'ظهير أيمن', LB: 'ظهير أيسر', CB: 'مدافع', DM: 'ارتكاز', CM: 'وسط', AM: 'صانع ألعاب', RW: 'جناح أيمن', LW: 'جناح أيسر', RM: 'جناح أيمن', LM: 'جناح أيسر', RWB: 'ظهير أيمن', LWB: 'ظهير أيسر', ST: 'مهاجم' };
+
+  function squad(seedBase) {
+    var r = rng(seedBase || 7), c = club(), out = [], used = {};
+    for (var i = 0; i < POSLIST.length; i++) {
+      var pos = POSLIST[i], name;
+      do { name = FIRST[Math.floor(r() * FIRST.length)] + ' ' + LAST[Math.floor(r() * LAST.length)]; } while (used[name]);
+      used[name] = 1;
+      var base = 50 + c.tier * 4.2;
+      var rating = Math.round(base + r() * 14 - 4);
+      out.push({
+        id: 'p' + i, name: name, pos: pos, age: 18 + Math.floor(r() * 16),
+        rating: clamp(rating, 45, 88), mins: 400 + Math.floor(r() * 2200),
+        goals: pos === 'ST' ? Math.floor(r() * 12) : Math.floor(r() * 4),
+        assists: (pos === 'RW' || pos === 'LW' || pos === 'CM' || pos === 'AM') ? Math.floor(r() * 7) : Math.floor(r() * 3)
+      });
+    }
+    return out;
+  }
+  var ADJ = {
+    GK: [], RB: ['RWB', 'RM', 'CB'], RWB: ['RB', 'RW'], CB: ['DM'], LB: ['LWB', 'LM', 'CB'], LWB: ['LB', 'LW'],
+    DM: ['CM', 'CB'], CM: ['DM', 'AM'], AM: ['CM', 'RW', 'LW', 'ST'], RM: ['RW', 'RB', 'CM'], LM: ['LW', 'LB', 'CM'],
+    RW: ['LW', 'AM', 'RM', 'ST'], LW: ['RW', 'AM', 'LM', 'ST'], ST: ['RW', 'LW', 'AM']
+  };
+  function fitFor(player, slotPos) {
+    if (player.pos === slotPos) return 1;
+    if (slotPos === 'GK' || player.pos === 'GK') return 0.05;
+    if ((ADJ[slotPos] || []).indexOf(player.pos) >= 0) return 0.8;
+    return 0.35;
+  }
+
+  /* ---------------- task building ---------------- */
+  function pickScenario(kind) {
+    var pool = D[kind] || [];
+    if (!pool.length) return null;
+    var idx = S.pick[kind] || 0;
+    S.pick[kind] = (idx + 1) % pool.length;
+    return pool[idx];
+  }
+  function pickPostmatch(fx) {
+    var pool = D.postmatch;
+    var k = resultKind(fx);
+    var pref = k === 'L' ? ['m1', 'm2'] : (k === 'D' ? ['m2', 'm1'] : ['m3', 'm2']);
+    for (var i = 0; i < pref.length; i++) {
+      for (var j = 0; j < pool.length; j++) if (pool[j].id === pref[i]) return pool[j];
+    }
+    return pool[0];
+  }
+
+  function buildTask(kind, fx) {
+    var sc, opp = opponentOf(fx);
+    if (kind === 'postmatch') sc = pickPostmatch(fx);
+    else if (kind === 'lineup') sc = pickScenario('lineup');
+    else sc = pickScenario(kind);
+    if (!sc) return null;
+    var task = {
+      kind: kind, sid: sc.id, title: sc.title, sub: (sc.sub || '').replace('{opp}', opp ? opp.name : 'الخصم').replace('{score}', scoreLine(fx) || '—'),
+      blocks: sc.blocks || [], brief: sc.brief || '', best: sc.best || null, idealNote: sc.idealNote || '',
+      steps: (sc.steps || []).map(function (s) { return { topic: s.topic, q: s.q, options: s.options, chosen: null }; }),
+      idx: 0, answers: [], lineup: null, fx: fx ? fx.id : null, done: false
+    };
+    if (kind === 'lineup') {
+      var sq = squad((fx ? fx.ts : 1) % 100000 + (sc.seed || 3));
+      var out = [];
+      sq.forEach(function (p) { out.push(p); });
+      (sc.unavailable || []).forEach(function (pos) {
+        var best = null;
+        out.forEach(function (p) { if (p.pos === pos && !p.out && (!best || p.rating > best.rating)) best = p; });
+        if (best) best.out = true;
+      });
+      task.lineup = { squad: out, formation: null, picks: {}, sheet: null };
+    }
+    return task;
+  }
+
+  /* ---------------- scoring ---------------- */
+  function gradeOf(p) {
+    if (p >= 0.9) return 'A+';
+    if (p >= 0.78) return 'A';
+    if (p >= 0.65) return 'B';
+    if (p >= 0.5) return 'C';
+    return 'D';
+  }
+  function lineupScore(task) {
+    var L = task.lineup, f = D.formations[L.formation];
+    if (!f) return { ratio: 0, sum: 0, opt: 1 };
+    var byId = {};
+    L.squad.forEach(function (p) { byId[p.id] = p; });
+    var sum = 0;
+    f.slots.forEach(function (sl) {
+      var p = byId[L.picks[sl.id]];
+      if (p) sum += p.rating * fitFor(p, sl.pos);
+    });
+    // optimal greedy
+    var pairs = [];
+    f.slots.forEach(function (sl) {
+      L.squad.forEach(function (p) {
+        if (p.out) return;
+        pairs.push({ s: p.rating * fitFor(p, sl.pos), sl: sl.id, p: p.id });
+      });
+    });
+    pairs.sort(function (a, b) { return b.s - a.s; });
+    var usedS = {}, usedP = {}, opt = 0;
+    pairs.forEach(function (x) {
+      if (usedS[x.sl] || usedP[x.p]) return;
+      usedS[x.sl] = 1; usedP[x.p] = 1; opt += x.s;
+    });
+    return { ratio: opt ? sum / opt : 0, sum: Math.round(sum), opt: Math.round(opt) };
+  }
+  function taskScore(task) {
+    if (task.kind === 'lineup') {
+      var ls = lineupScore(task);
+      var bonus = (task.lineup.formation === task.best) ? 0.06 : 0;
+      var p = clamp(ls.ratio + bonus, 0, 1);
+      var pts = p >= 0.97 ? 3 : p >= 0.9 ? 2 : p >= 0.8 ? 1 : 0;
+      return { got: pts, max: 3, pct: p, lineup: ls };
+    }
+    var got = 0, max = task.steps.length * 3;
+    task.steps.forEach(function (s) { if (s.chosen != null) got += s.options[s.chosen].s; });
+    return { got: got, max: max, pct: max ? got / max : 0 };
+  }
+
+  /* ---------------- render: shared ---------------- */
+  function badge(c, size) {
+    var url = BADGES[c.api] || (c.api && c.badge) || null;
+    var s = size || 34;
+    if (url) return '<img class="crest" src="' + esc(url) + '" alt="' + esc(c.name) + '" style="width:' + s + 'px;height:' + s + 'px" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="crest crest-fb" style="display:none;width:' + s + 'px;height:' + s + 'px;background:linear-gradient(135deg,' + c.c1 + ',' + c.c2 + ')">' + esc(c.name.slice(0, 2)) + '</span>';
+    return '<span class="crest crest-fb" style="width:' + s + 'px;height:' + s + 'px;background:linear-gradient(135deg,' + c.c1 + ',' + c.c2 + ')">' + esc(c.name.slice(0, 2)) + '</span>';
+  }
+  function bar(v, max, cls) {
+    return '<div class="bar ' + (cls || '') + '"><i style="width:' + clamp(pctOf(v, max), 2, 100) + '%"></i></div>';
+  }
+  function head(title, back) {
+    return '<div class="topbar">' +
+      (back ? '<button class="icon-btn" data-act="back">‹</button>' : '<span class="icon-btn ghost">‹</span>') +
+      '<div class="topbar-t">' + esc(title) + '</div>' +
+      '<span class="ver-chip">v' + VERSION + '</span></div>';
+  }
+
+  /* ---------------- render: setup ---------------- */
+  function renderSetup() {
+    var clubCards = D.clubs.map(function (c) {
+      return '<button class="club-chip' + (c.id === S.club ? ' on' : '') + '" data-act="club" data-id="' + c.id + '">' +
+        badge(c, 30) + '<span>' + esc(c.name) + '</span></button>';
+    }).join('');
+    var roleCards = D.roles.map(function (r) {
+      return '<button class="role-card' + (r.id === S.role ? ' on' : '') + '" data-act="role" data-id="' + r.id + '">' +
+        '<span class="role-ic">' + r.icon + '</span>' +
+        '<span class="role-b"><b>' + esc(r.name) + '</b><i>' + esc(r.desc) + '</i><em>' + esc(r.duties) + '</em></span>' +
+        '</button>';
+    }).join('');
+    app.innerHTML = '<div class="screen setup">' +
+      '<div class="hero"><div class="hero-k">Instinct · ' + BUILD + '</div>' +
+      '<h1>غرفة التحليل</h1>' +
+      '<p>شغل جهاز فني حقيقي: تقارير خصم، تقييم لاعبين، تحليل ماتشات، و تشكيلات — على جدول الدوري المصري الحقيقي.</p>' +
+      '<div class="hero-tags"><span>جدول حقيقي</span><span>نتايج حقيقية</span><span>مواعيد حقيقية</span></div></div>' +
+      '<div class="card"><label class="lbl">اسمك في الجهاز</label>' +
+      '<input id="name" class="inp" placeholder="مثال: يوسف حسين" value="' + esc(S.name) + '"></div>' +
+      '<div class="card"><div class="lbl">النادي</div><div class="clubs">' + clubCards + '</div></div>' +
+      '<div class="card"><div class="lbl">الدور</div><div class="roles">' + roleCards + '</div></div>' +
+      '<button class="btn primary big" data-act="start">ابدأ المسيرة</button>' +
+      '<p class="fine">المواعيد و النتايج من TheSportsDB — الدوري المصري الممتاز 2026/2027. اللاعبون و الأرقام التفصيلية تخييلية. النسخة ' + VERSION + '</p>' +
+      '</div>';
+  }
+
+  /* ---------------- render: hub ---------------- */
+  function statusPill() {
+    if (LIVE) return '<span class="pill ok">● نتايج حقيقية متصلة</span>';
+    return '<span class="pill warn">● لقطة محفوظة (اللايف مش متاح)</span>';
+  }
+  function speedBar() {
+    var opts = [1, 60, 600];
+    return '<div class="speed">' +
+      '<span class="speed-l">وقت اللعبة</span>' +
+      '<b class="clock">' + fullStr(now()) + '</b>' +
+      '<div class="speed-btns">' + opts.map(function (o) {
+        return '<button class="sp' + (S.speed === o ? ' on' : '') + '" data-act="speed" data-v="' + o + '">×' + o + '</button>';
+      }).join('') + '</div></div>';
+  }
+
+  function renderHub() {
+    var c = club(), r = role(), fx = nextFixture(), lr = lastResult();
+    var ms = milestones(fx);
+    var items = ms.map(function (m) {
+      var unlocked = now() >= m.at;
+      var done = isDone(fx, m.id);
+      var isResult = m.kind === 'result';
+      var extra = '';
+      if (isResult) {
+        var sc = fx && fx.status === 'FT' ? scoreLine(fx) : null;
+        extra = sc ? '<span class="mscore">' + esc(sc) + '</span>' : '<span class="mlock">النتيجة بتظهر بعد صافرة النهاية الحقيقية</span>';
+      }
+      return '<div class="ms' + (done ? ' done' : '') + (unlocked ? '' : ' locked') + '">' +
+        '<span class="ms-dot"></span>' +
+        '<div class="ms-b"><b>' + esc(m.label) + '</b><i>' + esc(m.note) + ' · ' + (done ? 'خلصت' : (unlocked ? 'متاح دلوقتي' : countdown(m.at))) + '</i>' + extra + '</div>' +
+        (isResult ? '' : (done ? '<span class="ms-tick">✓</span>' : (unlocked ? '<button class="btn sm" data-act="task" data-ms="' + m.id + '">افتح</button>' : '<span class="ms-tick lock">🔒</span>'))) +
+        '</div>';
+    }).join('');
+
+    var extraKind = EXTRA[S.role];
+    var extraDone = isDone(fx, 'extra');
+    var extraLabel = { player: 'تقييم لاعب قبل التعاقد', video: 'كليب زيادة من الماتش الأخير', postmatch: 'تحليل إضافي', opponent: 'متابعة خصم الجولة الجاية' }[extraKind] || 'مهمة إضافية';
+
+    var lrLine = '';
+    if (lr) {
+      var ok = resultKind(lr);
+      lrLine = '<div class="row"><span>آخر نتيجة حقيقية</span><b>' + esc(scoreLine(lr) || '') + ' ' +
+        (ok === 'W' ? 'فوز' : ok === 'L' ? 'خسارة' : 'تعادل') + ' ضد ' + esc(opponentOf(lr).name) + '</b></div>' +
+        '<div class="row"><span>التاريخ</span><b>' + esc(dayStr(lr.ts)) + '</b></div>';
+    }
+
+    app.innerHTML = '<div class="screen hub">' +
+      '<div class="hub-head">' +
+      '<div class="club-badge">' + badge(c, 44) + '</div>' +
+      '<div class="hub-id"><b>' + esc(c.name) + '</b><i>' + esc(r.icon + ' ' + r.name) + ' · ' + esc(S.name || 'بدون اسم') + '</i></div>' +
+      '<span class="ver-chip">v' + VERSION + '</span></div>' +
+
+      '<div class="card stats">' +
+      '<div class="stat"><span>السمعة</span><b>' + S.rep + '</b>' + bar(S.rep, 100) + '</div>' +
+      '<div class="stat"><span>ثقة الإدارة</span><b>' + S.trust + '</b>' + bar(S.trust, 100, 'gold') + '</div>' +
+      '<div class="stat"><span>مهام خلصت</span><b>' + Object.keys(S.done).length + '</b></div>' +
+      '</div>' +
+
+      speedBar() +
+
+      (fx ? '<div class="card fixture">' +
+        '<div class="fx-top"><span class="fx-round">الجولة ' + (fx.round || '—') + '</span>' + statusPill() + '</div>' +
+        '<div class="fx-teams">' +
+        '<div class="fx-t">' + badge(c, 40) + '<b>' + esc(c.name) + '</b></div>' +
+        '<div class="fx-vs">' + (fx.status === 'FT' ? esc(scoreLine(fx) || '') : 'VS') + '<i>' + esc(timeStr(fx.ts)) + '</i></div>' +
+        '<div class="fx-t">' + badge(opponentOf(fx), 40) + '<b>' + esc(opponentOf(fx).name) + '</b></div>' +
+        '</div>' +
+        '<div class="fx-meta">' + esc(dayStr(fx.ts)) + ' · ' + esc(fx.venue || '') + ' · ' + countdown(fx.ts) + '</div>' +
+        '</div>' : '<div class="card"><p class="fine">مفيش ماتش جاي في الجدول. اضغط تحديث.</p></div>') +
+
+      '<div class="card"><div class="lbl">خط الزمن — الماتش الجاي</div><div class="ms-list">' + items + '</div></div>' +
+
+      '<div class="card"><div class="lbl">مهام بين الماتشات</div>' +
+      '<div class="ms' + (extraDone ? ' done' : '') + '"><span class="ms-dot"></span><div class="ms-b"><b>' + esc(extraLabel) + '</b><i>' + (extraDone ? 'خلصت' : 'مفتوحة في أي وقت') + '</i></div>' +
+      (extraDone ? '<span class="ms-tick">✓</span>' : '<button class="btn sm" data-act="extra">افتح</button>') + '</div></div>' +
+
+      '<div class="card"><div class="lbl">السجل</div>' + (lrLine || '<p class="fine">لسه مفيش نتايج.</p>') +
+      '<button class="btn ghost" data-act="refresh">تحديث الجدول و النتايج</button>' +
+      '<button class="btn ghost" data-act="report">تقرير المسيرة</button>' +
+      '<button class="btn ghost danger" data-act="reset">ابدأ من جديد</button>' +
+      '</div>' +
+
+      '<p class="fine">المصدر: TheSportsDB · الدوري المصري الممتاز 2026/2027' + (FX_AT ? ' · آخر تحديث ' + ago(FX_AT) : '') + ' · v' + VERSION + '</p>' +
+      '</div>';
+  }
+
+  /* ---------------- render: task ---------------- */
+  function renderTask() {
+    if (!T) { S.view = 'hub'; render(); return; }
+    var body = '';
+    T.blocks.forEach(function (b) {
+      if (b.type === 'stats' || b.type === 'player') {
+        body += '<div class="card"><div class="lbl">' + esc(b.title) + '</div><div class="kv">' +
+          b.rows.map(function (r) { return '<div class="kvr"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') +
+          '</div></div>';
+      } else if (b.type === 'note') {
+        body += '<div class="card note">' + esc(b.text) + '</div>';
+      } else if (b.type === 'clips') {
+        body += '<div class="card"><div class="lbl">' + esc(b.title) + '</div><div class="clips">' +
+          b.rows.map(function (r) { return '<div class="clip"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') +
+          '</div></div>';
+      }
+    });
+
+    if (T.kind === 'lineup') {
+      body += lineupUI();
+    } else {
+      var s = T.steps[T.idx];
+      if (s) {
+        body += '<div class="card q"><div class="q-t">' + esc(s.topic) + '</div><div class="q-q">' + esc(s.q) + '</div>' +
+          '<div class="opts">' + s.options.map(function (o, i) {
+            var cls = 'opt';
+            if (s.chosen != null) {
+              if (i === s.chosen) cls += ' picked';
+              else if (o.s === 3) cls += ' best';
+            }
+            return '<button class="' + cls + '" data-act="ans" data-i="' + i + '">' + esc(o.t) + '</button>';
+          }).join('') + '</div>' +
+          (s.chosen != null ? '<div class="fb ' + (s.options[s.chosen].s >= 3 ? 'good' : s.options[s.chosen].s >= 2 ? 'mid' : 'bad') + '">' +
+            '<b>تقييم: ' + s.options[s.chosen].s + '/3</b><p>' + esc(s.options[s.chosen].f) + '</p></div>' : '') +
+          '</div>';
+        if (s.chosen != null) {
+          body += '<button class="btn primary big" data-act="next">' + (T.idx < T.steps.length - 1 ? 'السؤال اللي بعده' : 'سلّم الشغل') + '</button>';
+        }
+      }
+    }
+
+    app.innerHTML = '<div class="screen">' + head(T.title, true) +
+      '<div class="card task-head"><b>' + esc(T.title) + '</b><i>' + esc(T.sub) + '</i>' +
+      (T.brief ? '<p class="brief">' + esc(T.brief) + '</p>' : '') + '</div>' + body +
+      '<p class="fine">v' + VERSION + ' · ' + (T.kind === 'lineup' ? 'اختيار تشكيلة' : 'السؤال ' + (T.idx + 1) + ' من ' + T.steps.length) + '</p></div>';
+  }
+
+  function lineupUI() {
+    var L = T.lineup;
+    var formBtns = Object.keys(D.formations).map(function (k) {
+      return '<button class="sp' + (L.formation === k ? ' on' : '') + '" data-act="formation" data-v="' + k + '">' + k + '</button>';
+    }).join('');
+    if (!L.formation) {
+      return '<div class="card"><div class="lbl">اختار التشكيل</div><div class="speed-btns wrap">' + formBtns + '</div>' +
+        '<p class="fine">الخصم: ' + esc(T.sub) + '</p></div>';
+    }
+    var f = D.formations[L.formation], byId = {};
+    L.squad.forEach(function (p) { byId[p.id] = p; });
+    var slots = f.slots.map(function (sl) {
+      var p = byId[L.picks[sl.id]];
+      return '<button class="slot' + (p ? ' filled' : '') + '" style="left:' + sl.x + '%;top:' + sl.y + '%" data-act="slot" data-slot="' + sl.id + '">' +
+        '<span class="slot-pos">' + esc(sl.pos) + '</span>' +
+        (p ? '<b>' + esc(p.name.split(' ')[0]) + '</b><i>' + p.rating + '</i>' : '<b>+</b>') + '</button>';
+    }).join('');
+    var filled = Object.keys(L.picks).length;
+    var sheet = '';
+    if (L.sheet) {
+      var sl = f.slots.filter(function (x) { return x.id === L.sheet; })[0];
+      var list = L.squad.filter(function (p) { return !p.out; }).sort(function (a, b) {
+        return (b.rating * fitFor(b, sl.pos)) - (a.rating * fitFor(a, sl.pos));
+      });
+      sheet = '<div class="sheet"><div class="sheet-h"><b>اختار لـ ' + esc(sl.pos) + '</b><button class="icon-btn" data-act="closesheet">✕</button></div>' +
+        '<div class="sheet-list">' + list.map(function (p) {
+          var taken = Object.keys(L.picks).some(function (k) { return L.picks[k] === p.id && k !== sl.id; });
+          return '<button class="prow' + (taken ? ' taken' : '') + '" data-act="pick" data-pid="' + p.id + '">' +
+            '<span class="ppos">' + esc(p.pos) + '</span><b>' + esc(p.name) + '</b>' +
+            '<span class="pmeta">' + p.age + ' سنة · ' + p.mins + ' د</span><i>' + p.rating + '</i></button>';
+        }).join('') + '</div></div>';
+    }
+    var outList = L.squad.filter(function (p) { return p.out; }).map(function (p) { return p.name + ' (' + POSAR[p.pos] + ')'; }).join(' · ');
+    return '<div class="card"><div class="speed-btns wrap">' + formBtns + '</div>' +
+      '<div class="pitch">' + slots + '</div>' +
+      '<div class="lineup-foot">مكتمل: ' + filled + '/11' + (outList ? ' · خارج القائمة: ' + esc(outList) : '') + '</div>' +
+      '</div>' + sheet +
+      (filled === 11 ? '<button class="btn primary big" data-act="submitlineup">سلّم التشكيلة</button>' : '');
+  }
+
+  /* ---------------- render: result ---------------- */
+  function renderResult() {
+    var R = S._last;
+    if (!R) { S.view = 'hub'; render(); return; }
+    var pct = Math.round(R.pct * 100);
+    app.innerHTML = '<div class="screen">' + head('تقييم الشغل', false) +
+      '<div class="card res"><div class="grade g' + R.grade.replace('+', 'p') + '">' + R.grade + '</div>' +
+      '<h2>' + esc(R.title) + '</h2>' +
+      '<p class="fine">' + R.got + ' من ' + R.max + ' نقطة · ' + pct + '%</p>' +
+      '<div class="deltas"><span class="up">السمعة ' + (R.drep >= 0 ? '+' : '') + R.drep + '</span><span class="up">الثقة ' + (R.dtrust >= 0 ? '+' : '') + R.dtrust + '</span></div>' +
+      '</div>' +
+      '<div class="card"><div class="lbl">كلام المدير الرياضي</div><p>' + esc(R.verdict) + '</p></div>' +
+      '<button class="btn primary big" data-act="hub">رجوع لغرفة التحليل</button></div>';
+  }
+
+  /* ---------------- report ---------------- */
+  function buildReport() {
+    var c = club(), r = role(), good = [], bad = [];
+    S.log.forEach(function (e) {
+      (e.good || []).forEach(function (t) { if (good.indexOf(t) < 0) good.push(t); });
+      (e.bad || []).forEach(function (t) { if (bad.indexOf(t) < 0) bad.push(t); });
+    });
+    var avg = S.log.length ? S.log.reduce(function (a, b) { return a + b.pct; }, 0) / S.log.length : 0;
+    var grade = gradeOf(avg);
+    var verdict = avg >= 0.85 ? 'يُنصح بترقيته لرئيس قسم التحليل و ضمّه لاجتماعات الفريق الأول.'
+      : avg >= 0.7 ? 'شغل ثابت و قابل للبناء عليه. يستمر مع متابعة أسبوعية.'
+        : avg >= 0.55 ? 'أساس كويس بس محتاج دقة أكتر في القراءة قبل القرار.'
+          : 'محتاج إعادة تدريب على قراءة الأرقام و بناء التوصيات.';
+    return {
+      grade: grade, avg: avg,
+      text: 'تقرير تقييم فني\n' +
+        '====================\n' +
+        'الاسم: ' + (S.name || '—') + '\n' +
+        'النادي: ' + c.name + '\n' +
+        'الدور: ' + r.name + '\n' +
+        'الموسم: 2026/2027 — الدوري المصري الممتاز\n' +
+        'عدد المهام: ' + S.log.length + '\n' +
+        'متوسط الدرجة: ' + Math.round(avg * 100) + '%  (' + grade + ')\n' +
+        'السمعة: ' + S.rep + '/100 · ثقة الإدارة: ' + S.trust + '/100\n\n' +
+        'نقاط القوة:\n' + (good.length ? good.map(function (t) { return '  - ' + t; }).join('\n') : '  - لسه مش واضحة') + '\n\n' +
+        'نقاط تحتاج شغل:\n' + (bad.length ? bad.map(function (t) { return '  - ' + t; }).join('\n') : '  - مفيش ملاحظات') + '\n\n' +
+        'سجل المهام:\n' + S.log.map(function (e) { return '  - ' + e.title + ' → ' + e.grade + ' (' + Math.round(e.pct * 100) + '%)'; }).join('\n') + '\n\n' +
+        'التوصية:\n  ' + verdict + '\n\n' +
+        'المصدر: المواعيد و النتايج من TheSportsDB. اللاعبون و الأرقام التفصيلية تخييلية.\n' +
+        'النسخة: v' + VERSION + '\n'
+    };
+  }
+  function renderReport() {
+    var R = buildReport();
+    app.innerHTML = '<div class="screen">' + head('تقرير المسيرة', true) +
+      '<div class="card res"><div class="grade g' + R.grade.replace('+', 'p') + '">' + R.grade + '</div>' +
+      '<h2>' + esc(S.name || 'بدون اسم') + ' · ' + esc(role().name) + '</h2>' +
+      '<p class="fine">' + esc(club().name) + ' · ' + S.log.length + ' مهمة · متوسط ' + Math.round(R.avg * 100) + '%</p></div>' +
+      '<pre class="report">' + esc(R.text) + '</pre>' +
+      '<button class="btn primary" data-act="copyreport">انسخ التقرير</button>' +
+      '<button class="btn ghost" data-act="dlreport">نزّل التقرير</button>' +
+      '<button class="btn ghost" data-act="hub">رجوع</button></div>';
+  }
+
+  /* ---------------- flow ---------------- */
+  function render() {
+    if (!S) S = blank();
+    if (S.view === 'setup') return renderSetup();
+    if (S.view === 'task') return renderTask();
+    if (S.view === 'result') return renderResult();
+    if (S.view === 'report') return renderReport();
+    return renderHub();
+  }
+
+  function startTask(kind, msId, fx) {
+    var t = buildTask(kind, fx);
+    if (!t) return;
+    t.msId = msId;
+    T = t; S.task = t; S.view = 'task'; save(); render();
+  }
+
+  function finishTask() {
+    var sc = taskScore(T);
+    var pct = sc.pct;
+    var grade = gradeOf(pct);
+    var good = [], bad = [];
+    T.steps.forEach(function (s) {
+      if (s.chosen == null) return;
+      var o = s.options[s.chosen];
+      if (o.s >= 3) good.push(s.topic); else if (o.s <= 1) bad.push(s.topic);
+    });
+    if (T.kind === 'lineup') {
+      if (pct >= 0.9) good.push('اختيار التشكيلة'); else bad.push('اختيار التشكيلة');
+    }
+    var drep = clamp(Math.round((pct - 0.6) * 18), -6, 8);
+    var dtrust = clamp(Math.round((pct - 0.65) * 12), -4, 5);
+    S.rep = clamp(S.rep + drep, 0, 100);
+    S.trust = clamp(S.trust + dtrust, 0, 100);
+    var fx = F.filter(function (f) { return f.id === T.fx; })[0] || nextFixture();
+    S.done[taskKey(fx, T.msId || 'extra')] = { grade: grade, pct: pct, at: Date.now() };
+    S.log.push({ kind: T.kind, title: T.title, grade: grade, pct: pct, good: good, bad: bad, at: Date.now() });
+    var verdict = pct >= 0.85 ? 'شغل نظيف. ده اللي بيمشي في اجتماع الجهاز الفني.'
+      : pct >= 0.65 ? 'قراراتك مفهومة، بس فيه نقطة كانت محتاجة دليل أقوى.'
+        : pct >= 0.45 ? 'التقرير فيه شغل كويس، بس فيه قراءات مبنية على انطباع مش على رقم.'
+          : 'الشغل ده مش هيمشي للمدرب. راجع الأرقام قبل التوصية.';
+    S._last = { grade: grade, pct: pct, got: sc.got, max: sc.max, title: T.title, drep: drep, dtrust: dtrust, verdict: verdict };
+    T = null; S.task = null; S.view = 'result'; save(); render();
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    if (act === 'club') { S.club = el.getAttribute('data-id'); save(); render(); }
+    else if (act === 'role') { S.role = el.getAttribute('data-id'); save(); render(); }
+    else if (act === 'start') {
+      var n = document.getElementById('name');
+      S.name = (n && n.value ? n.value : '').trim().slice(0, 24);
+      S.view = 'hub'; save(); refreshFixtures(render); render();
+    }
+    else if (act === 'speed') {
+      S.speed = parseInt(el.getAttribute('data-v'), 10) || 1; save(); render();
+    }
+    else if (act === 'refresh') { refreshFixtures(render); render(); }
+    else if (act === 'task') {
+      var msId = el.getAttribute('data-ms'), fx = nextFixture();
+      var m = milestones(fx).filter(function (x) { return x.id === msId; })[0];
+      if (m) startTask(m.kind, m.id, fx);
+    }
+    else if (act === 'extra') { startTask(EXTRA[S.role], 'extra', nextFixture()); }
+    else if (act === 'ans') {
+      var s = T.steps[T.idx];
+      if (s.chosen == null) { s.chosen = parseInt(el.getAttribute('data-i'), 10); S.task = T; save(); render(); }
+    }
+    else if (act === 'next') {
+      if (T.idx < T.steps.length - 1) { T.idx++; S.task = T; save(); render(); }
+      else finishTask();
+    }
+    else if (act === 'formation') { T.lineup.formation = el.getAttribute('data-v'); T.lineup.picks = {}; S.task = T; save(); render(); }
+    else if (act === 'slot') { T.lineup.sheet = el.getAttribute('data-slot'); S.task = T; save(); render(); }
+    else if (act === 'closesheet') { T.lineup.sheet = null; save(); render(); }
+    else if (act === 'pick') {
+      var pid = el.getAttribute('data-pid'), slot = T.lineup.sheet;
+      Object.keys(T.lineup.picks).forEach(function (k) { if (T.lineup.picks[k] === pid) delete T.lineup.picks[k]; });
+      T.lineup.picks[slot] = pid; T.lineup.sheet = null; S.task = T; save(); render();
+    }
+    else if (act === 'submitlineup') { if (Object.keys(T.lineup.picks).length === 11) finishTask(); }
+    else if (act === 'hub') { S.view = 'hub'; save(); render(); }
+    else if (act === 'back') {
+      if (S.view === 'task') { T = null; S.task = null; S.view = 'hub'; save(); render(); }
+      else { S.view = 'hub'; save(); render(); }
+    }
+    else if (act === 'report') { S.view = 'report'; save(); render(); }
+    else if (act === 'reset') {
+      if (confirm('هتبدأ من جديد و تمسح التقدم؟')) { var name = S.name, clubId = S.club, roleId = S.role; S = blank(); S.name = name; S.club = clubId; S.role = roleId; S.view = 'setup'; save(); render(); }
+    }
+    else if (act === 'copyreport') {
+      var txt = buildReport().text;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      el.textContent = 'اتنسخ ✓';
+    }
+    else if (act === 'dlreport') {
+      var blob = new Blob([buildReport().text], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tahlil-report-' + (S.name || 'yousef') + '.txt';
+      a.click();
+    }
+  });
+
+  document.addEventListener('input', function (ev) {
+    if (ev.target && ev.target.id === 'name') { S.name = ev.target.value; save(); }
+  });
+
+  /* clock ticker */
+  setInterval(function () {
+    if (!S || S.view !== 'hub' || !S.speed || S.speed <= 1) return;
+    S.clockOffset += (S.speed - 1) * 1000;
+    save();
+    var fx = nextFixture();
+    if (fx) {
+      var ms = milestones(fx);
+      var key = ms.map(function (m) { return (now() >= m.at ? 1 : 0); }).join('');
+      if (key !== S._msKey) { S._msKey = key; render(); }
+    }
+    var cl = document.querySelector('.clock');
+    if (cl) cl.textContent = fullStr(now());
+  }, 1000);
+
+  /* boot */
+  S = load() || blank();
+  if (S.task && S.view === 'task') { T = S.task; }
+  render();
+  if (S.view === 'hub' || S.view === 'task') refreshFixtures(function () { if (S.view === 'hub') render(); });
+  else refreshFixtures(null);
+})();
+
+</script>
+</body>
+</html>
