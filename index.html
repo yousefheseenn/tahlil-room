@@ -221,6 +221,18 @@ b{font-weight:700}
 .hint{font-size:10.5px;color:var(--dim);margin-top:6px}
 .clip-opt b{color:var(--gold);margin-left:6px;font-variant-numeric:tabular-nums}
 
+.clink{font-size:12px;color:#cfe3d7;background:#0d1c15;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.clink b{color:var(--gold);margin-left:6px}
+
+/* offer + notice */
+.offer{border-color:#3a6b52;background:linear-gradient(180deg,#12241b,#0d1a14)}
+.offer-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.offer-top b{font-size:15px}
+.offer p{font-size:13px;color:#cfe3d7;margin:0 0 10px}
+.offer-btns{display:flex;gap:8px}
+.offer-btns .btn{margin-top:0}
+.notice{font-size:12.5px;color:#bff0d6;border-color:#2f6b4a;background:#0d2018}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -1340,7 +1352,7 @@ window.DATA = {
       rep: 50, trust: 50, createdAt: Date.now(),
       clockOffset: 0, speed: 1, cycle: 0,
       done: {}, pick: {}, log: [], liveResult: {},
-      task: null, view: 'setup', savedAt: null
+      task: null, view: 'setup', savedAt: null, offer: null, notice: null
     };
   }
   function save() {
@@ -1579,6 +1591,34 @@ window.DATA = {
     return pool[0];
   }
 
+  function opponentRows(opp) {
+    if (!opp) return [];
+    var rows = [], mine = opp.api, w = 0, d = 0, l = 0, gf = 0, ga = 0, form = [];
+    var played = F.filter(function (f) {
+      return f.status === 'FT' && f.hs !== null && (f.home === mine || f.away === mine);
+    }).sort(function (a, b) { return b.ts - a.ts; });
+    played.forEach(function (f) {
+      var isHome = f.home === mine;
+      var a = isHome ? f.hs : f.as, b = isHome ? f.as : f.hs;
+      gf += a; ga += b;
+      form.push(a > b ? 'ف' : (a < b ? 'خ' : 'ت'));
+    });
+    var st = standings().filter(function (r) { return r.api === mine; })[0];
+    if (st) {
+      rows.push(['الترتيب الحالي', st.pos + ' من ' + standings().length]);
+      rows.push(['سجل الدوري', st.p + ' ماتش · ' + st.w + ' ف · ' + st.d + ' ت · ' + st.l + ' خ']);
+      rows.push(['أهداف له / عليه', st.gf + ' / ' + st.ga]);
+    }
+    if (form.length) rows.push(['آخر ' + Math.min(5, form.length) + ' ماتشات', form.slice(0, 5).join(' ')]);
+    played.slice(0, 3).forEach(function (f) {
+      var isHome = f.home === mine;
+      var oppName = clubByApi(isHome ? f.away : f.home).name;
+      var a = isHome ? f.hs : f.as, b = isHome ? f.as : f.hs;
+      rows.push([dayStr(f.ts).replace('،', ''), a + ' - ' + b + ' ضد ' + oppName]);
+    });
+    return rows;
+  }
+
   function buildTask(kind, fx) {
     var sc, opp = opponentOf(fx);
     if (isWork(kind)) {
@@ -1587,10 +1627,15 @@ window.DATA = {
       var idx = S.pick['w:' + kind] || 0;
       S.pick['w:' + kind] = (idx + 1) % pool.length;
       sc = pool[idx % pool.length];
+      var extraBlocks = [];
+      if (kind === 'wopp' && opp) {
+        var orows = opponentRows(opp);
+        if (orows.length) extraBlocks.push({ type: 'stats', title: 'سجل ' + opp.name + ' الحقيقي — من جدول الدوري', rows: orows });
+      }
       return {
         kind: kind, sid: sc.id, title: sc.title,
         sub: (sc.sub || '').replace('{opp}', opp ? opp.name : 'الخصم').replace('{player}', 'ملف لاعب').replace('{club}', club().name),
-        blocks: sc.blocks || [], fields: sc.fields || [], rating: sc.rating || null, rec: sc.rec || null,
+        blocks: extraBlocks.concat(sc.blocks || []), fields: sc.fields || [], rating: sc.rating || null, rec: sc.rec || null,
         focus: sc.focus || null, clips: sc.clips || null, keysClips: sc.keysClips || null,
         steps: [], idx: 0, work: { focus: [], clips: [] }, fx: fx ? fx.id : null
       };
@@ -1800,6 +1845,32 @@ window.DATA = {
     return '<div class="card"><div class="lbl">أجندة يوم الماتش — تسلسل العمل</div>' + html + '</div>';
   }
 
+  function maybeOffer() {
+    if (S.offer) return;
+    if (S.rep < 68) return;
+    if (S.log.length < 2) return;
+    var c = club();
+    var better = D.clubs.filter(function (x) { return x.tier > c.tier; })
+      .sort(function (a, b) { return (b.tier - a.tier) || (a.name.length - b.name.length); });
+    if (!better.length) return;
+    var pick = better[0];
+    S.offer = {
+      club: pick.id,
+      text: 'عرض من ' + pick.name + ' — محتاجين ' + role().name + ' في جهازهم. العقد أحسن، بس المنافسة على المكان أعلى و الثقة هتبدأ من الصفر.'
+    };
+  }
+
+  function offerCard() {
+    if (!S.offer) return '';
+    var cc = D.clubs.filter(function (x) { return x.id === S.offer.club; })[0];
+    if (!cc) return '';
+    return '<div class="card offer"><div class="lbl">عرض انتقال</div>' +
+      '<div class="offer-top">' + badge(cc, 40) + '<b>' + esc(cc.name) + '</b></div>' +
+      '<p>' + esc(S.offer.text) + '</p>' +
+      '<div class="offer-btns"><button class="btn primary" data-act="acceptoffer">اقبل العرض</button>' +
+      '<button class="btn ghost" data-act="declineoffer">اعتذر</button></div></div>';
+  }
+
   function renderHub() {
     var c = club(), r = role(), fx = nextFixture(), lr = lastResult();
     var ms = milestones(fx);
@@ -1838,6 +1909,8 @@ window.DATA = {
       '<div class="hub-id"><b>' + esc(c.name) + '</b><i>' + esc(r.icon + ' ' + r.name) + ' · ' + esc(rk.name) + '</i><i>' + esc(S.name || 'بدون اسم') + (rk.next ? ' · الترقية لـ' + esc(rk.next) + ' بعد ' + Math.max(0, rk.need - S.log.length) + ' مهمة' : ' · أعلى درجة') + '</i></div>' +
       '<span class="ver-chip">v' + VERSION + '</span></div>' +
 
+      (S.notice ? '<div class="card notice">' + esc(S.notice) + '</div>' : '') +
+      offerCard() +
       '<div class="card stats">' +
       '<div class="stat"><span>السمعة</span><b>' + S.rep + '</b>' + bar(S.rep, 100) + '</div>' +
       '<div class="stat"><span>ثقة الإدارة</span><b>' + S.trust + '</b>' + bar(S.trust, 100, 'gold') + '</div>' +
@@ -1933,9 +2006,16 @@ window.DATA = {
           return '<button class="opt clip-opt' + (on ? ' picked' : '') + '" data-act="clip" data-c="' + esc(c[0]) + '"><b>' + esc(c[0]) + '</b> ' + esc(c[1]) + '</button>';
         }).join('') + '</div></div>';
     }
-    (T.fields || []).forEach(function (f) {
+    (T.fields || []).forEach(function (f, fi) {
       var val = (w[f.id] || '');
-      html += '<div class="card"><div class="lbl">' + esc(f.label) + '</div>' +
+      var linkClip = '';
+      if (T.clips && (w.clips || []).length > fi) {
+        var cm = w.clips[fi];
+        var cobj = null;
+        T.clips.forEach(function (c) { if (c[0] === cm) cobj = c; });
+        if (cobj) linkClip = '<div class="clink"><b>' + esc(cobj[0]) + '</b> ' + esc(cobj[1]) + '</div>';
+      }
+      html += '<div class="card"><div class="lbl">' + esc(T.clips && (w.clips || []).length > fi ? 'تعليقك على لقطة ' + esc(w.clips[fi]) : f.label) + '</div>' + linkClip +
         '<textarea class="inp ta" rows="4" data-wfield="' + f.id + '" placeholder="' + esc(f.ph || '') + '">' + esc(val) + '</textarea>' +
         '<div class="hint">' + (val.length ? val.length + ' حرف' : 'اكتب براحتك — بس استخدم أرقام من الداتا فوق') + '</div></div>';
     });
@@ -2173,6 +2253,7 @@ window.DATA = {
           : 'الشغل ده مش هيمشي للمدرب. راجع الأرقام قبل التوصية.';
     S._last = { grade: grade, pct: pct, got: sc.got, max: sc.max, title: T.title, drep: drep, dtrust: dtrust, verdict: verdict, det: sc.det || null,
       report: deliverable(T, pct, good, bad) };
+    maybeOffer();
     T = null; S.task = null; S.view = 'result'; save(); render();
   }
 
@@ -2242,6 +2323,19 @@ window.DATA = {
       if (S.view === 'task') { T = null; S.task = null; S.view = 'hub'; save(); render(); }
       else { S.view = 'hub'; save(); render(); }
     }
+    else if (act === 'acceptoffer') {
+      var oc = S.offer && S.offer.club;
+      if (oc) {
+        var oldClub = club().name;
+        S.club = oc; S.rep = clamp(S.rep - 2, 0, 100); S.trust = 55; S.done = {};
+        S.notice = 'انتقلت من ' + oldClub + ' إلى ' + club().name + '. الثقة بتبدأ من جديد.';
+        S.offer = null; save(); render();
+      }
+    }
+    else if (act === 'declineoffer') {
+      S.offer = null; S.trust = clamp(S.trust + 2, 0, 100);
+      S.notice = 'اعتذرت عن العرض. الإدارة عندها علم بكده.'; save(); render();
+    }
     else if (act === 'table') { S.view = 'table'; save(); render(); }
     else if (act === 'report') { S.view = 'report'; save(); render(); }
     else if (act === 'reset') {
@@ -2296,4 +2390,4 @@ window.DATA = {
 
 </script>
 </body>
-    </html>
+  </html>
