@@ -1622,7 +1622,7 @@ window.DATA = {
   /* ---------------- written work tasks ---------------- */
   var WORK = { wplayer: 1, wopp: 1, wmatch: 1 };
   function isWork(k) { return !!WORK[k]; }
-  function norm(s) {
+  function normTxt(s) {
     return String(s || '').toLowerCase()
       .replace(/[\u064B-\u065F\u0670]/g, '')
       .replace(/[\u0622\u0623\u0625\u0627]/g, 'ا')
@@ -1634,10 +1634,10 @@ window.DATA = {
     var got = 0, max = 0, det = [], w = t.work || {};
     (t.fields || []).forEach(function (f) {
       max += 3;
-      var txt = norm(w[f.id] || '');
+      var txt = normTxt(w[f.id] || '');
       var groups = 0;
       (f.keys || []).forEach(function (grp) {
-        if (grp.some(function (k) { return txt.indexOf(norm(k)) >= 0; })) groups++;
+        if (grp.some(function (k) { return txt.indexOf(normTxt(k)) >= 0; })) groups++;
       });
       var p = (groups >= 3 && txt.length >= 40) ? 3 : (groups >= 2 ? 2 : (groups >= 1 ? 1 : 0));
       got += p;
@@ -2296,4 +2296,4 @@ window.DATA = {
 
 </script>
 </body>
-  </html>
+    </html>
