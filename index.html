@@ -1508,7 +1508,7 @@ window.DATA = {
     if (!fx) return [];
     var ko = fx.ts;
     return [
-      { id: 'report', at: ko - 48 * 3600e3, kind: 'opponent', label: 'تقرير الخصم', note: '٤٨ ساعة قبل ضربة البداية' },
+      { id: 'report', at: ko - 48 * 3600e3, kind: (role().seq || ['opponent'])[0], label: KIND_LABEL[(role().seq || ['opponent'])[0]] || 'تقرير الخصم', note: '٤٨ ساعة قبل ضربة البداية' },
       { id: 'prep', at: ko - 3 * 3600e3, kind: prepKind(), label: 'تحضير الماتش', note: '٣ ساعات قبل ضربة البداية' },
       { id: 'live', at: ko, kind: liveKind(), label: 'الماتش مباشر', note: 'من ضربة البداية' },
       { id: 'result', at: ko + 2 * 3600e3, kind: 'result', label: 'النتيجة النهائية', note: 'بعد صافرة النهاية' },
