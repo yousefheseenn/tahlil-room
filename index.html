@@ -196,6 +196,9 @@ b{font-weight:700}
 /* report */
 .report{white-space:pre-wrap;font-family:inherit;font-size:12.5px;line-height:1.75;background:#0a1510;border:1px solid var(--line);border-radius:14px;padding:14px;color:#dcefe4;overflow-x:auto}
 
+/* skip */
+.sp.skip{margin-right:auto;background:#12251b;border-color:#2f6b4a;color:#bff0d6;font-size:11.5px}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -215,26 +218,26 @@ window.DATA = {
   build: "2026.12.13",
 
   clubs: [
-    { id: "AHL", name: "الأهلي", api: "Al Ahly", tier: 5, stadium: "استاد القاهرة الدولي", style: "استحواذ و ضغط عالي", c1: "#d21f2b", c2: "#f5f5f5" },
-    { id: "ZAM", name: "الزمالك", api: "Zamalek", tier: 5, stadium: "استاد القاهرة الدولي", style: "بناء من الخلف", c1: "#f2f2f2", c2: "#c8102e" },
-    { id: "PYR", name: "بيراميدز", api: "Pyramids", tier: 5, stadium: "استاد الدفاع الجوي", style: "استحواذ و تحولات", c1: "#1f5fd2", c2: "#0a1f4a" },
-    { id: "MAS", name: "المصري البورسعيدي", api: "Al Masry", tier: 4, stadium: "استاد برج العرب", style: "تحولات سريعة", c1: "#0f9d58", c2: "#ffffff" },
-    { id: "CER", name: "سيراميكا كليوباترا", api: "Ceramica Cleopatra", tier: 3, stadium: "استاد المقاولون العرب", style: "كرات ثابتة و طول", c1: "#f2a71b", c2: "#1a1a1a" },
-    { id: "ITT", name: "الاتحاد السكندري", api: "Al Ittihad Alexandria", tier: 3, stadium: "استاد الإسكندرية", style: "بلوك متوسط", c1: "#1fa3c9", c2: "#0a2a35" },
-    { id: "NBE", name: "البنك الأهلي", api: "National Bank of Egypt", tier: 3, stadium: "استاد بتروسبورت", style: "استحواذ بطيء", c1: "#123f8c", c2: "#f2c200" },
-    { id: "SMH", name: "سموحة", api: "Smouha", tier: 3, stadium: "استاد الإسكندرية", style: "بناء من الأطراف", c1: "#e0561d", c2: "#ffffff" },
-    { id: "MOD", name: "مودرن سبورت", api: "Modern Sport", tier: 3, stadium: "استاد السلام", style: "ضغط عالي", c1: "#5b2fd2", c2: "#ffffff" },
-    { id: "ZED", name: "زد", api: "ZED", tier: 3, stadium: "استاد القاهرة الدولي", style: "استحواذ و عرضيات", c1: "#222222", c2: "#d4af37" },
-    { id: "ENP", name: "إنبي", api: "ENPPI", tier: 2, stadium: "استاد بتروسبورت", style: "بلوك منخفض", c1: "#1c8f4a", c2: "#ffffff" },
-    { id: "GOU", name: "الجونة", api: "El Gouna", tier: 2, stadium: "استاد الجونة", style: "تحولات", c1: "#0aa3b8", c2: "#ffffff" },
-    { id: "PET", name: "بتروجت", api: "Petrojet", tier: 2, stadium: "استاد السويس", style: "لعب مباشر", c1: "#8c6239", c2: "#ffffff" },
-    { id: "GHA", name: "غزل المحلة", api: "Ghazl El Mahalla", tier: 2, stadium: "استاد المحلة", style: "قتال في الوسط", c1: "#1f6f8f", c2: "#ffffff" },
-    { id: "TAL", name: "طلائع الجيش", api: "Tala'ea El Gaish", tier: 2, stadium: "استاد الجيش ببرج العرب", style: "بلوك متوسط", c1: "#6b7a2f", c2: "#ffffff" },
-    { id: "MOK", name: "المقاولون العرب", api: "Al-Mokawloon al-Arab", tier: 2, stadium: "استاد المقاولون العرب", style: "لعب مباشر", c1: "#c8a02a", c2: "#1a1a1a" },
-    { id: "DEG", name: "وادي دجلة", api: "Wadi Degla", tier: 2, stadium: "استاد وادي دجلة", style: "دفاع و ثابتة", c1: "#7a1f2b", c2: "#f2c200" },
-    { id: "QAN", name: "القناة", api: "El Qanah", tier: 1, stadium: "استاد القناة", style: "بلوك منخفض", c1: "#2f6b3a", c2: "#ffffff" },
-    { id: "ASY", name: "أسوط للبترول", api: "Asyut Petroleum", tier: 1, stadium: "استاد أسوط", style: "كرات طول", c1: "#4a4a8f", c2: "#ffffff" },
-    { id: "ABQ", name: "أبوقير للأسمدة", api: "Abou Qir Fertilizers", tier: 1, stadium: "استاد الإسكندرية", style: "دفاع و مرتدات", c1: "#1f8f6f", c2: "#ffffff" }
+    { id: "AHL", logo: "https://assets.football-logos.cc/logos/egypt/256x256/al-ahly.479e3cc2.png", name: "الأهلي", api: "Al Ahly", tier: 5, stadium: "استاد القاهرة الدولي", style: "استحواذ و ضغط عالي", c1: "#d21f2b", c2: "#f5f5f5" },
+    { id: "ZAM", logo: "https://assets.football-logos.cc/logos/egypt/256x256/zamalek.4c4e9c32.png", name: "الزمالك", api: "Zamalek", tier: 5, stadium: "استاد القاهرة الدولي", style: "بناء من الخلف", c1: "#f2f2f2", c2: "#c8102e" },
+    { id: "PYR", logo: "https://assets.football-logos.cc/logos/egypt/256x256/pyramids.ec103532.png", name: "بيراميدز", api: "Pyramids", tier: 5, stadium: "استاد الدفاع الجوي", style: "استحواذ و تحولات", c1: "#1f5fd2", c2: "#0a1f4a" },
+    { id: "MAS", logo: "https://assets.football-logos.cc/logos/egypt/256x256/al-masry.ff16eddc.png", name: "المصري البورسعيدي", api: "Al Masry", tier: 4, stadium: "استاد برج العرب", style: "تحولات سريعة", c1: "#0f9d58", c2: "#ffffff" },
+    { id: "CER", logo: "https://assets.football-logos.cc/logos/egypt/256x256/ceramica-cleopatra.feaed640.png", name: "سيراميكا كليوباترا", api: "Ceramica Cleopatra", tier: 3, stadium: "استاد المقاولون العرب", style: "كرات ثابتة و طول", c1: "#f2a71b", c2: "#1a1a1a" },
+    { id: "ITT", logo: "https://assets.football-logos.cc/logos/egypt/256x256/al-ittihad-alexandria.8699c914.png", name: "الاتحاد السكندري", api: "Al Ittihad Alexandria", tier: 3, stadium: "استاد الإسكندرية", style: "بلوك متوسط", c1: "#1fa3c9", c2: "#0a2a35" },
+    { id: "NBE", logo: "https://assets.football-logos.cc/logos/egypt/256x256/national-bank.e4e39d9d.png", name: "البنك الأهلي", api: "National Bank of Egypt", tier: 3, stadium: "استاد بتروسبورت", style: "استحواذ بطيء", c1: "#123f8c", c2: "#f2c200" },
+    { id: "SMH", logo: "https://assets.football-logos.cc/logos/egypt/256x256/smouha.d51dbcc5.png", name: "سموحة", api: "Smouha", tier: 3, stadium: "استاد الإسكندرية", style: "بناء من الأطراف", c1: "#e0561d", c2: "#ffffff" },
+    { id: "MOD", logo: "https://assets.football-logos.cc/logos/egypt/256x256/modern-sport.ee8ad234.png", name: "مودرن سبورت", api: "Modern Sport", tier: 3, stadium: "استاد السلام", style: "ضغط عالي", c1: "#5b2fd2", c2: "#ffffff" },
+    { id: "ZED", logo: "https://assets.football-logos.cc/logos/egypt/256x256/zed-fc.6208e99e.png", name: "زد", api: "ZED", tier: 3, stadium: "استاد القاهرة الدولي", style: "استحواذ و عرضيات", c1: "#222222", c2: "#d4af37" },
+    { id: "ENP", logo: "https://assets.football-logos.cc/logos/egypt/256x256/enppi.3db855b0.png", name: "إنبي", api: "ENPPI", tier: 2, stadium: "استاد بتروسبورت", style: "بلوك منخفض", c1: "#1c8f4a", c2: "#ffffff" },
+    { id: "GOU", logo: "https://assets.football-logos.cc/logos/egypt/256x256/el-gouna.ecc96409.png", name: "الجونة", api: "El Gouna", tier: 2, stadium: "استاد الجونة", style: "تحولات", c1: "#0aa3b8", c2: "#ffffff" },
+    { id: "PET", logo: "https://assets.football-logos.cc/logos/egypt/256x256/petrojet.b0b9d5e9.png", name: "بتروجت", api: "Petrojet", tier: 2, stadium: "استاد السويس", style: "لعب مباشر", c1: "#8c6239", c2: "#ffffff" },
+    { id: "GHA", logo: "https://assets.football-logos.cc/logos/egypt/256x256/ghazl-el-mahalla.573264db.png", name: "غزل المحلة", api: "Ghazl El Mahalla", tier: 2, stadium: "استاد المحلة", style: "قتال في الوسط", c1: "#1f6f8f", c2: "#ffffff" },
+    { id: "TAL", logo: "https://assets.football-logos.cc/logos/egypt/256x256/talaea-el-gaish.b359d4f8.png", name: "طلائع الجيش", api: "Tala'ea El Gaish", tier: 2, stadium: "استاد الجيش ببرج العرب", style: "بلوك متوسط", c1: "#6b7a2f", c2: "#ffffff" },
+    { id: "MOK", logo: "https://assets.football-logos.cc/logos/egypt/256x256/al-mokawloon-al-arab.31079fd8.png", name: "المقاولون العرب", api: "Al-Mokawloon al-Arab", tier: 2, stadium: "استاد المقاولون العرب", style: "لعب مباشر", c1: "#c8a02a", c2: "#1a1a1a" },
+    { id: "DEG", logo: "https://assets.football-logos.cc/logos/egypt/256x256/wadi-degla.a53a90a3.png", name: "وادي دجلة", api: "Wadi Degla", tier: 2, stadium: "استاد وادي دجلة", style: "دفاع و ثابتة", c1: "#7a1f2b", c2: "#f2c200" },
+    { id: "QAN", logo: "https://assets.football-logos.cc/logos/egypt/256x256/el-qanah.5aed1b1c.png", name: "القناة", api: "El Qanah", tier: 1, stadium: "استاد القناة", style: "بلوك منخفض", c1: "#2f6b3a", c2: "#ffffff" },
+    { id: "ASY", logo: "https://assets.football-logos.cc/logos/egypt/256x256/asyut-petroleum.091b404c.png", name: "أسوط للبترول", api: "Asyut Petroleum", tier: 1, stadium: "استاد أسوط", style: "كرات طول", c1: "#4a4a8f", c2: "#ffffff" },
+    { id: "ABQ", logo: "https://assets.football-logos.cc/logos/egypt/256x256/abu-qir-semad.4633c847.png", name: "أبوقير للأسمدة", api: "Abou Qir Fertilizers", tier: 1, stadium: "استاد الإسكندرية", style: "دفاع و مرتدات", c1: "#1f8f6f", c2: "#ffffff" }
   ],
 
   roles: [
@@ -1307,7 +1310,7 @@ window.DATA = {
 
   /* ---------------- render: shared ---------------- */
   function badge(c, size) {
-    var url = BADGES[c.api] || (c.api && c.badge) || null;
+    var url = c.logo || BADGES[c.api] || (c.api && c.badge) || null;
     var s = size || 34;
     if (url) return '<img class="crest" src="' + esc(url) + '" alt="' + esc(c.name) + '" style="width:' + s + 'px;height:' + s + 'px" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="crest crest-fb" style="display:none;width:' + s + 'px;height:' + s + 'px;background:linear-gradient(135deg,' + c.c1 + ',' + c.c2 + ')">' + esc(initials(c)) + '</span>';
     return '<span class="crest crest-fb" style="width:' + s + 'px;height:' + s + 'px;background:linear-gradient(135deg,' + c.c1 + ',' + c.c2 + ')">' + esc(initials(c)) + '</span>';
@@ -1360,7 +1363,7 @@ window.DATA = {
       '<b class="clock">' + fullStr(now()) + '</b>' +
       '<div class="speed-btns">' + opts.map(function (o) {
         return '<button class="sp' + (S.speed === o ? ' on' : '') + '" data-act="speed" data-v="' + o + '">×' + o + '</button>';
-      }).join('') + '</div></div>';
+      }).join('') + '<button class="sp skip" data-act="skip">قدّم للحدث الجاي ⏭</button></div></div>';
   }
 
   function renderHub() {
@@ -1640,6 +1643,13 @@ window.DATA = {
     else if (act === 'speed') {
       S.speed = parseInt(el.getAttribute('data-v'), 10) || 1; save(); render();
     }
+    else if (act === 'skip') {
+      var fx2 = nextFixture();
+      if (!fx2) return;
+      var msx = milestones(fx2).filter(function (m) { return now() < m.at; })[0];
+      if (msx) S.clockOffset += (msx.at - now()) + 60000;
+      save(); render();
+    }
     else if (act === 'refresh') { refreshFixtures(render); render(); }
     else if (act === 'task') {
       var msId = el.getAttribute('data-ms'), fx = nextFixture();
@@ -1716,4 +1726,4 @@ window.DATA = {
 
 </script>
 </body>
-</html>
+  </html>
