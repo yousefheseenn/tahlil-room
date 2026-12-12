@@ -208,6 +208,19 @@ b{font-weight:700}
 .tnum{color:#b9d6c6;text-align:center;font-variant-numeric:tabular-nums;font-size:11px}
 .tpts{color:var(--gold);font-weight:900;text-align:center}
 
+/* agenda */
+.agr{display:flex;flex-direction:column;gap:2px;padding:7px 0;border-bottom:1px solid rgba(29,50,40,.5);font-size:12.5px}
+.agr:last-child{border-bottom:none}
+.agr span{font-size:10.5px;color:var(--gold);font-weight:700}
+.agr b{font-weight:600;color:#dcefe4}
+.agr.past b{color:var(--dim)}
+.hub-id i+i{font-size:11px;color:#7f9a8c;margin-top:1px}
+
+/* work */
+.ta{width:100%;resize:vertical;line-height:1.7;font-size:14px;min-height:96px}
+.hint{font-size:10.5px;color:var(--dim);margin-top:6px}
+.clip-opt b{color:var(--gold);margin-left:6px;font-variant-numeric:tabular-nums}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -250,38 +263,56 @@ window.DATA = {
   ],
 
   roles: [
-    {
-      id: "scout",
-      name: "سكاوت",
-      icon: "🔎",
-      tag: "Scouting",
-      desc: "بتقرا الخصم و اللاعبين قبل ما النادي يدفع جنيه. تقريرك هو اللي بيحرّك السوق.",
-      duties: "تقرير خصم · تقييم لاعب قبل التعاقد · متابعة أهداف"
-    },
-    {
-      id: "perf",
-      name: "محلل أداء",
-      icon: "📊",
-      tag: "Performance",
-      desc: "الأرقام هي لغتك: xG، PPDA، مسافات، تحولات. بتقول للمدرب ليه النتيجة طلعت كده.",
-      duties: "تحليل بعد الماتش · تقرير خصم بالأرقام · قراءة لاعب"
-    },
-    {
-      id: "video",
-      name: "محلل فيديو",
-      icon: "🎬",
-      tag: "Video Analysis",
-      desc: "بتقطّع الـ٩٠ دقيقة كليبات و تطلع منها جملة واحدة تفهمها الدكة في ١٠ ثواني.",
-      duties: "تقطيع كليبات · وسم الأخطاء · ملاحظات للمدرب"
-    },
-    {
-      id: "coach",
-      name: "مدير فني",
-      icon: "📋",
-      tag: "Head Coach",
-      desc: "التشكيلة، الخطة، و قرار الدقيقة ٧٠. كل حاجة بتحاسب عليها في المؤتمر الصحفي.",
-      duties: "اختيار التشكيلة · قرارات الدكة · خطة الماتش"
-    }
+    { id: "scout", name: "سكاوت لاعبين", icon: "🔎", reports: "المدير الرياضي",
+      desc: "بتشوف اللاعب ٣ مرات قبل ما تكتب سطر واحد. تقريرك هو الفلوس اللي هتتدفع.",
+      duties: "تقييم لاعب · متابعة أهداف · تقرير تعاقد",
+      ladder: ["سكاوت متدرب", "سكاوت", "سكاوت أول", "رئيس الاستكشاف"],
+      seq: ["wplayer", "wplayer", "wopp", "postmatch", "wplayer"], prep: "wplayer", live: "video", extra: "wopp" },
+    { id: "opp", name: "محلل خصم", icon: "🧠", reports: "المدرب",
+      desc: "بتفك الفريق المنافس لخطة: تشكيل متوقع، نقطة ضعف واحدة، و trigger للضغط.",
+      duties: "تقرير خصم · خطة الماتش · اجتماع تكتيكي",
+      ladder: ["محلل خصم متدرب", "محلل خصم", "محلل خصم أول", "رئيس تحليل المنافسين"],
+      seq: ["wopp", "wopp", "video", "postmatch", "wopp"], prep: "wopp", live: "video", extra: "wopp" },
+    { id: "perf", name: "محلل أداء", icon: "📊", reports: "المدرب",
+      desc: "بتشرح النتيجة بالأرقام: xG، PPDA، الكرات الثانية، و فين الفريق بيكسب و بيخسر.",
+      duties: "تحليل بعد الماتش · تقرير أداء فردي · مراجعة الخطة",
+      ladder: ["محلل أداء متدرب", "محلل أداء", "محلل أداء أول", "رئيس قسم التحليل"],
+      seq: ["wmatch", "wopp", "postmatch", "wplayer", "wmatch"], prep: "wmatch", live: "video", extra: "wopp" },
+    { id: "video", name: "محلل فيديو", icon: "🎬", reports: "المدرب",
+      desc: "بتقطّع الـ٩٠ دقيقة كليبات، توسم الأخطاء، و توصل جملة واحدة تفهمها الدكة.",
+      duties: "تقطيع كليبات · وسم · ملاحظات للمدرب",
+      ladder: ["متدرب تحليل فيديو", "محلل فيديو", "محلل فيديو أول", "رئيس وحدة الفيديو"],
+      seq: ["wmatch", "video", "postmatch", "wmatch", "wopp"], prep: "wmatch", live: "video", extra: "postmatch" },
+    { id: "rec", name: "محلل استكاوتنج", icon: "🗂️", reports: "رئيس الاستكشاف",
+      desc: "بتبني قايمة مرشحين لمركز محدد بميزانية محددة، و بتقارن البدائل.",
+      duties: "قايمة مرشحين · مقارنة · تقرير ميزانية",
+      ladder: ["متدرب ريكروتمنت", "محلل استكاوتنج", "محلل استكاوتنج أول", "مدير الاستكشاف"],
+      seq: ["wplayer", "wplayer", "postmatch", "wplayer", "wopp"], prep: "wplayer", live: "video", extra: "wplayer" },
+    { id: "clip", name: "مدرب تقطيع كليبات", icon: "✂️", reports: "محلل الأداء",
+      desc: "بتجهز كليبات التمرين: كل تمرين له كليب، و كل كليب له هدف واضح.",
+      duties: "كليب تمرين · كليب فردي للاعب · مكتبة الكليبات",
+      ladder: ["مساعد تقطيع", "مدرب تقطيع", "مدرب تقطيع أول", "مشرف مكتبة الفيديو"],
+      seq: ["wmatch", "video", "wmatch", "postmatch", "video"], prep: "wmatch", live: "video", extra: "video" },
+    { id: "data", name: "محلل بيانات", icon: "🧮", reports: "رئيس قسم التحليل",
+      desc: "بتبني المؤشرات: أي رقم بيقول الحقيقة، و أي رقم بيضحك عليك.",
+      duties: "لوحة مؤشرات · نماذج · تقرير بيانات",
+      ladder: ["محلل بيانات متدرب", "محلل بيانات", "محلل بيانات أول", "رئيس البيانات"],
+      seq: ["data", "wopp", "postmatch", "data", "wmatch"], prep: "data", live: "video", extra: "wopp" },
+    { id: "set", name: "مدرب ركنيات", icon: "🎯", reports: "المدرب",
+      desc: "كل ركنية عندك ليها اسم و دور لكل لاعب. ٦ أهداف في الموسم من الثابتة.",
+      duties: "خطة ركنية هجومية · دفاع زون · مراجعة الخصم",
+      ladder: ["مساعد ركنيات", "مدرب ركنيات", "مدرب ركنيات أول", "مدرب ثابتة رئيسي"],
+      seq: ["setpiece", "setpiece", "postmatch", "wopp", "setpiece"], prep: "setpiece", live: "video", extra: "wopp" },
+    { id: "gk", name: "محلل حراس", icon: "🧤", reports: "مدرب الحراس",
+      desc: "بتقرا الحارس: توزيع، خروج، تصدي للمسافات، و بناء من الخلف تحت الضغط.",
+      duties: "تقرير حارس · خطة توزيع · مراجعة أهداف",
+      ladder: ["مساعد تحليل حراس", "محلل حراس", "محلل حراس أول", "رئيس وحدة الحراس"],
+      seq: ["gk", "gk", "postmatch", "video", "gk"], prep: "gk", live: "video", extra: "postmatch" },
+    { id: "coach", name: "مدير فني", icon: "📋", reports: "مجلس الإدارة",
+      desc: "التشكيلة، الخطة، قرار الدقيقة ٧٠، و كل حاجة بتحاسب عليها في المؤتمر الصحفي.",
+      duties: "اختيار التشكيلة · قرارات الدكة · خطة الماتش",
+      ladder: ["مدرب مساعد", "مدير فني", "مدير فني أول", "مدير فني كبير"],
+      seq: ["opponent", "lineup", "match", "postmatch", "lineup"], prep: "lineup", live: "match", extra: "opponent" }
   ],
 
   sequences: {
@@ -945,6 +976,276 @@ window.DATA = {
     }
   ],
 
+  /* ================= شغل مكتوب (مش اختيارات) ================= */
+  work: [
+    {
+      id: "w1", kind: "wplayer",
+      title: "تقرير سكاوتنج: جناح ٢٠ سنة — اكتب التقرير بنفسك",
+      sub: "الملف: {player} · جناح أيسر · {club} · مطلوب تقرير كامل للمدير الرياضي",
+      blocks: [
+        { type: "player", title: "داتا اللاعب (استخدم الأرقام في تقريرك)", rows: [
+          ["العمر", "20"], ["الدقايق", "1,240"], ["أهداف", "6"], ["صناعة", "5"],
+          ["xG", "4.8"], ["xA", "4.1"], ["مراوغات ناجحة / 90", "3.1"],
+          ["نجاح التحامات", "47%"], ["دقة العرضية", "29%"], ["القيمة المطلوبة", "2.5 مليون"]
+        ]},
+        { type: "note", text: "المطلوب: تقرير سكاوتنج زي اللي الأندية بتستخدمه. نقاط قوة، نقاط ضعف، خطة استخدام، توصية، و درجة من ١٠." }
+      ],
+      fields: [
+        { id: "strengths", label: "نقاط القوة (استخدم أرقام من الداتا)", ph: "مثال: xA 4.1 في 1240 دقيقة = إنتاجية عالية…", keys: [["xa","صناعة","إنتاجية","مفتاح"],["مراوغة","مراوغات","3.1","فردي"],["شباب","عمر","20","تطور","مستقبل"]] },
+        { id: "weak", label: "نقاط الضعف", ph: "مثال: نجاح التحامات 47% = ضعيف بدنياً…", keys: [["تحامات","47","بدني","قوة"],["دقة العرضية","29","عرضيات","عرضية"],["دقايق","1240","عينة","قليل"]] },
+        { id: "usage", label: "خطة استخدامه في الفريق", ph: "مثال: جناح أيسر في 4-3-3، بيدخل من العمق…", keys: [["جناح","طرف","يسار"],["خطة","4-3-3","4-2-3-1","تشكيل"],["تمرين","تقوية","بدني","برنامج","٣ شهور","3 شهور"]] }
+      ],
+      rating: { label: "درجة اللاعب من ١٠", truth: 7 },
+      rec: { label: "التوصية", truth: "monitor", options: [["sign", "تعاقد فوراً"], ["monitor", "مراقبة ٤ ماتشات"], ["reject", "رفض الملف"]] }
+    },
+    {
+      id: "w2", kind: "wplayer",
+      title: "تقرير سكاوتنج: مهاجم ٢٩ سنة — اكتب التقرير بنفسك",
+      sub: "الملف: {player} · مهاجم صريح · {club}",
+      blocks: [
+        { type: "player", title: "داتا اللاعب", rows: [
+          ["العمر", "29"], ["الدقايق", "2,700"], ["أهداف", "14"], ["xG", "18.6"],
+          ["تسديدات", "96"], ["تحويل الفرص الكبيرة", "38%"], ["صناعة", "3"],
+          ["التحامات الهوائية", "52%"], ["القيمة المطلوبة", "6 مليون"], ["العقد", "سنة و نص"]
+        ]},
+        { type: "note", text: "الأرقام مش دايمًا بتحكي نفس الحكاية. تقريرك هو اللي هيوقف الصفقة أو يمشيها." }
+      ],
+      fields: [
+        { id: "strengths", label: "نقاط القوة", ph: "…", keys: [["تسديد","96","فرص"],["14 هدف","أهداف","هدفه"],["هوائي","52","رأسيات","طول"]] },
+        { id: "weak", label: "نقاط الضعف", ph: "…", keys: [["xg","18.6","فرق","متوقع"],["38","فرصة كبيرة","تحويل","إنهاء"],["عمر","29","سن","تراجع"]] },
+        { id: "usage", label: "لو اشتريته، هتستخدمه إزاي؟", ph: "…", keys: [["بديل","دور","خطة"],["عقد","سنتين","مرتب","متغير"],["ضغط","كرات","طول"]] }
+      ],
+      rating: { label: "درجة اللاعب من ١٠", truth: 5 },
+      rec: { label: "التوصية", truth: "reject", options: [["sign", "تعاقد فوراً"], ["monitor", "مراقبة ٤ ماتشات"], ["reject", "رفض الملف"]] }
+    },
+    {
+      id: "w3", kind: "wopp",
+      title: "تقرير خصم: اكتب الخطة بنفسك و اختار اللاعبين",
+      sub: "الخصم: {opp} — الجولة القادمة",
+      blocks: [
+        { type: "stats", title: "داتا الخصم — آخر ٦ ماتشات", rows: [
+          ["الاستحواذ", "61%"], ["PPDA", "7.9"], ["xG / ماتش", "1.8"],
+          ["بناء من اليمين", "44%"], ["أهداف من ثابتة", "7 من 22"],
+          ["أخطاء بناء / ماتش", "3.1"], ["تدخلات الظهير الأيسر", "1.1 / 90"]
+        ]},
+        { type: "note", text: "المطلوب: أخطر نقطة عندهم، خطة الضغط، خطة الثابتة، و اختار ٢–٣ لاعبين تركز عليهم." }
+      ],
+      fields: [
+        { id: "threat", label: "أخطر نقطة عندهم (برقم)", ph: "…", keys: [["44","اليمين","بناء"],["ظهير أيسر","1.1","تدخل"],["ppda","7.9","ضغط"]] },
+        { id: "press", label: "خطة الضغط (trigger واضح)", ph: "…", keys: [["trigger","تريجر","أول ما"],["جناح","بيفورت","باص"],["ظهير","الظهير الأيسر"]] },
+        { id: "set", label: "خطة الكرات الثابتة", ph: "…", keys: [["زون","زوني","رجل لرجل"],["قائم","ستة","6"],["كرة ثانية","حدود المنطقة","ارتداد"]] }
+      ],
+      focus: { label: "اللاعبين اللي هتركز عليهم (٢–٣)", options: [
+        ["rb", "الظهير الأيمن — بيشارك في البناء"], ["lb", "الظهير الأيسر — أضعف رجل في الاسترجاع"],
+        ["cb", "قلب الدفاع — بطيء في التحول"], ["dm", "الارتكاز — بيمسك الكورة أطول من اللازم"],
+        ["gk", "الحارس — بيلعب قصير تحت ضغط"], ["st", "المهاجم — كل أهدافهم من العمق"]
+      ], truth: ["lb", "gk", "dm"] }
+    },
+    {
+      id: "w4", kind: "wmatch",
+      title: "تحليل بعد الماتش: اختار اللقطات و اكتب التعليق",
+      sub: "بعد الماتش · {opp}",
+      blocks: [
+        { type: "stats", title: "أرقام الماتش", rows: [
+          ["الاستحواذ", "68%"], ["تسديدات", "14 (3 على الهدف)"], ["xG", "0.9"],
+          ["xG ضدنا", "1.4"], ["عرضيات", "31 (نجحت 4)"], ["PPDA", "12.6"]
+        ]},
+        { type: "note", text: "المطلوب: اختار اللقطتين اللي تشرحوا المشكلة، و اكتب تعليق لكل لقطة برقم أو دقيقة." }
+      ],
+      clips: [
+        ["23'", "عرضية رقم 9 من اليمين — مفيش لاعب في منطقة الست ياردات"],
+        ["41'", "الخصم بيسترد كورة في نص ملعبنا و يطلع ٣ ضد ٢"],
+        ["58'", "أطول سلسلة تمرير في الماتش: ١١ تمريرة كلها عرضية بين الظهير و الجناح"],
+        ["62'", "هدف الخصم: كورة خلف الظهير الأيسر و مسافة ١٢ متر للـCB"],
+        ["74'", "تسديدة من ٢٥ متر — أول لمسة لنا في منطقة الجزاء كانت في الدقيقة ٧٤"]
+      ],
+      keysClips: ["41'", "74'"],
+      fields: [
+        { id: "c1", label: "تعليقك على اللقطة الأولى", ph: "دقيقة + رقم + السبب…", keys: [["ضغط","استرد","تحول","نص ملعب"],["عدد","3","ثلاثة","2","اثنين"],["دقيقة","رقم","'"]] },
+        { id: "c2", label: "تعليقك على اللقطة التانية", ph: "…", keys: [["74","لمسة","منطقة الجزاء"],["بره","25","من بعيد"],["عرضية","31","اختراق"]] }
+      ]
+    }
+  ],
+
+  /* ================= كرات ثابتة ================= */
+  setpiece: [
+    {
+      id: "s1",
+      title: "خطة ركنية هجومية: الخصم بيدافع رجل لرجل",
+      sub: "قبل الماتش · {opp} بيدافع رجل لرجل على الكرات الثابتة",
+      blocks: [
+        { type: "stats", title: "ملف الخصم في الثابتة", rows: [
+          ["الدفاع", "رجل لرجل"], ["استقبلوا أهداف من الثابتة", "6 من 18"],
+          ["أطول لاعب عندهم", "193 سم — بيمنع مارك"], ["الحارس", "بيخرج على ٣٥٪ من الكور"],
+          ["الركنيات القصيرة ضدهم", "نجحت ٤ مرات"]
+        ]},
+        { type: "note", text: "رجل لرجل = كل مدافع مربوط بلاعب. أي بلوك (screen) بيفك الربط و بيسيب لاعب حر." }
+      ],
+      steps: [
+        { topic: "التصميم", q: "أول حاجة تحطها في الخطة؟",
+          options: [
+            { t: "بلوكين ثابتين على القائم القريب + لاعب بيبدأ من بعيد و يجري على المنطقة (late run) — رجل لرجل بيفشل مع الحركة المتأخرة.", s: 3, f: "ده الرد الصح على المارك الفردي: حركة بتحرر اللاعب من رقيبه." },
+            { t: "نرفع كل الطوال و نلعب كورة عالية على الـ١٩٣.", s: 0, f: "بتحط الكورة في أضعف نقطة عندهم — أطول لاعب عندهم بيمنع مارك و بيكسبها." },
+            { t: "نلعب كل الركنيات قصيرة.", s: 1, f: "القصيرة بتنفع مرة أو مرتين، مش خطة أساسية." }
+          ] },
+        { topic: "توزيع الأدوار", q: "مين بيعمل إيه؟",
+          options: [
+            { t: "٣ في الـ٦ ياردات (واحد بيعمل بلوك)، ٢ على حدود المنطقة للكرة الثانية، و واحد على القائم البعيد — و كل دور مكتوب بالاسم.", s: 3, f: "أدوار بالأسماء مش مراكز. ده الفرق بين خطة على ورق و خطة بتتنفذ." },
+            { t: "الكل يدخل المنطقة و الباقي يغطي.", s: 1, f: "كورة ثانية مفتوحة = هجمة مرتدة عليك." },
+            { t: "نسيب ٤ لاعبين بره للارتداد.", s: 0, f: "ضد دفاع رجل لرجل، قلة العدد في المنطقة بتخلي الخطة بلا معنى." }
+          ] },
+        { topic: "التمرين", q: "هتجهزها في التمرين إزاي؟",
+          options: [
+            { t: "١٢ دقيقة في آخر تمرينة، ٦ تكرارات بنفس التوقيت و نفس الحركة، و كليب واحد للمراجعة بعدها.", s: 3, f: "التكرار بتوقيت ثابت هو اللي بيخلي الحركة تلقائية يوم الماتش." },
+            { t: "نشرحها في اجتماع الفيديو و خلاص.", s: 0, f: "شرح بدون تكرار = صفر تنفيذ." },
+            { t: "نجربها ٣ مرات في تمرينة الماتش.", s: 1, f: "قليل جداً. الثابتة محتاجة تكرار أكتر من أي حاجة." }
+          ] }
+      ]
+    },
+    {
+      id: "s2",
+      title: "الدفاع عن ركنية الخصم: ٤ لاعبين على حدود المنطقة",
+      sub: "قبل الماتش · {opp} بيسجل ٤٦٪ من أهدافه من الثابتة",
+      blocks: [
+        { type: "stats", title: "أرقام الخصم", rows: [
+          ["أهداف من ثابتة", "11 من 24"], ["ركنية قصيرة", "٣١٪ من ركنياتهم"],
+          ["أهداف رأسية", "7"], ["الكرات الثانية", "بيسجلوا منها ٣"]
+        ]},
+        { type: "note", text: "٣ لاعبين على حدود المنطقة معناها كورة ثانية مفتوحة كل مرة." }
+      ],
+      steps: [
+        { topic: "الشكل", q: "هتدافع إزاي؟",
+          options: [
+            { t: "زون ٦-٢: ٦ في المنطقة على خطين، ٢ على حدود المنطقة للكرة الثانية، و الحارس بيتحكم في الـ٦ ياردات.", s: 3, f: "بيغطي الكورة الثانية و بيمنع الرأسية في نفس الوقت." },
+            { t: "رجل لرجل مع مانع مارك على أطول لاعب.", s: 1, f: "مقبول بس بيسيب الكورة الثانية مفتوحة ضد فريق بيسجل منها." },
+            { t: "كل اللاعبين في المنطقة.", s: 0, f: "كورة ثانية على حدود المنطقة = تسديدة مباشرة." }
+          ] },
+        { topic: "الركنية القصيرة", q: "لو لعبوا قصيرة؟",
+          options: [
+            { t: "لاعب واحد بس بيطلع للقصيرة، و اللي على حدود المنطقة يقفل الباص بتاعها.", s: 3, f: "بتمنع الخروج الجماعي اللي بيكسر الزون." },
+            { t: "اتنين يطلعوا مع بعض.", s: 0, f: "ده اللي بيسحب مدافعين و بيسيب المنطقة فاضية." },
+            { t: "منعملش حاجة و نستنى العرضية.", s: 1, f: "بتخلي القصيرة تتحول لعرضية من زاوية أحسن." }
+          ] }
+      ]
+    }
+  ],
+
+  /* ================= تحليل حراس ================= */
+  gk: [
+    {
+      id: "g1",
+      title: "تقرير حارس: توزيع تحت ضغط عالي",
+      sub: "ملف: {player} · حارس · {club}",
+      blocks: [
+        { type: "stats", title: "بطاقة الحارس", rows: [
+          ["دقة التمرير القصير", "78%"], ["تمريرات طويلة ناجحة", "41%"],
+          ["أهداف استقبلها من أخطاء بناء", "3"], ["خروج على العرضيات", "1.4 / 90"],
+          ["تصديات داخل المنطقة", "72%"], ["متوسط طول التمريرة", "31 متر"]
+        ]},
+        { type: "note", text: "الخصم بيلعب ضغط عالي بـ٤ لاعبين و بيسيب ظهير واحد حر." }
+      ],
+      steps: [
+        { topic: "القراءة", q: "إيه أخطر حاجة في ملفه ضد خصم بيضغط؟",
+          options: [
+            { t: "دقة التمرير القصير ٧٨٪ مع ٣ أهداف من أخطاء بناء = البناء القصير تحت ضغط خطر مباشر على المرمى.", s: 3, f: "ربطت مؤشر بحدث حصل فعلاً. ده اللي المدرب بيقراه." },
+            { t: "متوسط التمريرة ٣١ متر — لازم يلعب أطول.", s: 1, f: "الرقم صح بس مش بيقول إيه اللي بيحصل لما يلعب قصير تحت ضغط." },
+            { t: "خروجه ١.٤ على العرضيات قليل.", s: 1, f: "ملاحظة صحيحة بس مش أولوية الماتش ده." }
+          ] },
+        { topic: "خطة التوزيع", q: "هتعمل إيه يوم الماتش؟",
+          options: [
+            { t: "قاعدة واضحة: لو الضغط ٤ لاعبين، أول خيار كرة طويلة على الجناح البعيد، و البناء القصير يبقى بعد ما نستدرجهم مرة واحدة.", s: 3, f: "قاعدة قرار بسيطة تحت ضغط — اللاعب يقدر ينفذها في نص ثانية." },
+            { t: "نمنع البناء القصير تماماً طول الماتش.", s: 1, f: "بيحل الخطر بس بيضيّع أفضلية عددية في الوسط." },
+            { t: "نسيبه يقرر بنفسه.", s: 0, f: "قرار حر في أخطر منطقة = أخطاء متكررة." }
+          ] }
+      ]
+    },
+    {
+      id: "g2",
+      title: "مراجعة هدفين استقبلهم الحارس من نفس الجهة",
+      sub: "مراجعة فيديو · {player}",
+      blocks: [
+        { type: "clips", title: "الكليبات", rows: [
+          ["12'", "تسديدة من ١٨ متر — الحارس واقف متأخر ١.٥ متر عن خط المرمى"],
+          ["58'", "نفس المكان، نفس التسديدة — نفس الوقفة"],
+          ["71'", "عرضية من الجهة البعيدة، خروج متأخر و كورة في الشبكة"]
+        ]},
+        { type: "note", text: "الموضوع مش رد فعل — الموضوع تمركز أولي." }
+      ],
+      steps: [
+        { topic: "التشخيص", q: "إيه المشكلة الحقيقية؟",
+          options: [
+            { t: "تمركز أولي متأخر على التسديدات من بره المنطقة، و خروج متأخر على العرضيات البعيدة — مشكلة قرار و تمركز مش رد فعل.", s: 3, f: "فصلت بين الرد و التمركز. ده اللي بيتصلح في تدريب مخصص." },
+            { t: "رد فعله بطيء، محتاج تدريب سرعة.", s: 0, f: "الرد مش بطيء، هو واقف في المكان الغلط من الأصل." },
+            { t: "الدفاع سايبه يتعرض لتسديدات كتير.", s: 1, f: "صحيح كسياق بس مش بيحل مشكلة الحارس." }
+          ] },
+        { topic: "التمرين", q: "تمرين الأسبوع؟",
+          options: [
+            { t: "تمرين تمركز: تسديدات من ١٦–٢٠ متر مع خط مرجعي على الأرض، ٣ جلسات × ١٠ دقايق، و كليب أسبوعي للمقارنة.", s: 3, f: "تدريب بمرجع قابل للقياس، مش كلام." },
+            { t: "زيادة تدريب التصدي العام.", s: 1, f: "مش بيستهدف المشكلة." },
+            { t: "تغيير الحارس.", s: 0, f: "قرار إداري قبل ما تجرب إصلاح تكتيكي — و بيدمّر ثقة الحراس." }
+          ] }
+      ]
+    }
+  ],
+
+  /* ================= تحليل بيانات ================= */
+  data: [
+    {
+      id: "d1",
+      title: "لوحة مؤشرات: أي رقم يفسر تراجع النتائج؟",
+      sub: "تقرير بيانات · {club} — آخر ٦ ماتشات",
+      blocks: [
+        { type: "stats", title: "مؤشرات آخر ٦ ماتشات", rows: [
+          ["النقاط", "7 من 18"], ["xG لنا", "1.4 / ماتش"], ["xG ضدنا", "1.1 / ماتش"],
+          ["الكرات الثانية", "38%"], ["PPDA", "13.2"], ["أهداف من ثابتة ضدنا", "4"],
+          ["معدل التمرير في الثلث الأخير", "47%"]
+        ]},
+        { type: "note", text: "النتايج نزلت و xG شبه ثابت. المهم تعرف أي مؤشر بيتحرك قبل النتيجة." }
+      ],
+      steps: [
+        { topic: "المؤشر", q: "أي رقم تفسر بيه التراجع؟",
+          options: [
+            { t: "الكرات الثانية ٣٨٪ + ٤ أهداف من ثابتة = الفريق بيخسر الماتشات في الكرات الثانية و الثابتة، مش في اللعب المفتوح (xG شبه ثابت).", s: 3, f: "عزلت السبب عن الضوضاء. ده اللي بيوجّه التمرين مش بس التقرير." },
+            { t: "xG لنا ١.٤ — لازم نزود الهجوم.", s: 1, f: "الـxG مش بيشرح التراجع. الهجوم مش المشكلة." },
+            { t: "PPDA ١٣.٢ — الضغط ضعيف.", s: 1, f: "رقم متوسط، مش بيفسر ٧ نقاط من ١٨." }
+          ] },
+        { topic: "التحقق", q: "قبل ما تسلّم الرقم ده، تعمل إيه؟",
+          options: [
+            { t: "أقارن بنفس المؤشر في أول ٦ جولات، و أشوف لو الفرق معنوي مش صدفة، و أرفق الكليب المرتبط.", s: 3, f: "المقارنة الزمنية هي اللي بتخلي الرقم دليل مش رأي." },
+            { t: "أسلمه زي ما هو، الرقم واضح.", s: 0, f: "رقم بدون مقارنة ممكن يكون طبيعي بالنسبة للفريق." },
+            { t: "أشيل الأرقام و أكتب انطباعي.", s: 0, f: "ده مش تحليل بيانات." }
+          ] }
+      ]
+    },
+    {
+      id: "d2",
+      title: "مقارنة بديلين بميزانية واحدة",
+      sub: "قرار ريكروتمنت · مركز: ارتكاز",
+      blocks: [
+        { type: "stats", title: "البديلان", rows: [
+          ["أ — عمر ٢٤ · ١٤٥٠ دقيقة", "اعتراضات ٢.٦ · تمرير ٨٩٪ · قيمة ٤ مليون"],
+          ["ب — عمر ٢٩ · ٢٤٠٠ دقيقة", "اعتراضات ٣.١ · تمرير ٨٢٪ · قيمة ٢.٥ مليون"],
+          ["ميزانية الشتاء", "٤ مليون جنيه"]
+        ]},
+        { type: "note", text: "الأرقام لكل ٩٠ دقيقة، و الفريق محتاج ارتكاز بيلعب تحت ضغط عالي." }
+      ],
+      steps: [
+        { topic: "المقارنة", q: "مين الأنسب؟",
+          options: [
+            { t: "أ: ٨٩٪ تمرير تحت ضغط أهم من ٠.٥ اعتراض زيادة، و عمره ٢٤ = قيمة إعادة بيع. ب يبقى خيار لو الميزانية ضاقت.", s: 3, f: "ربطت المؤشر بخطة الفريق و بالقيمة السوقية في نفس القرار." },
+            { t: "ب: اعتراضات أكتر و أرخص.", s: 1, f: "الاعتراضات الأعلى مش بتعني ملاءمة للضغط العالي و لا قيمة مستقبلية." },
+            { t: "نجيب الاتنين و نلعب بيهم.", s: 0, f: "الميزانية ٤ مليون. ده مش قرار، ده أمنية." }
+          ] },
+        { topic: "التوصية", q: "إيه شكل التوصية اللي تسلمها؟",
+          options: [
+            { t: "توصية واحدة + بديل + ميزانية + شرط تفاوضي (بند بيع ١٥٪) + مخاطرة لو الصفقة فشلت.", s: 3, f: "تقرير ريكروتمنت محترم = قرار قابل للتنفيذ بمخاطرة مكتوبة." },
+            { t: "قايمة ١٠ أسماء و سيب الإدارة تختار.", s: 0, f: "ده تفريغ مسؤولية مش تحليل." },
+            { t: "توصية واحدة بدون بديل.", s: 1, f: "لو الصفقة فشلت، مفيش خطة ب." }
+          ] }
+      ]
+    }
+  ],
+
   /* ================= اختيار التشكيلة ================= */
   lineup: [
     {
@@ -1188,17 +1489,28 @@ window.DATA = {
   }
 
   /* ---------------- milestones ---------------- */
-  var PREP = { coach: 'lineup', scout: 'player', perf: 'player', video: 'video' };
-  var LIVEK = { coach: 'match', scout: 'video', perf: 'video', video: 'video' };
-  var EXTRA = { coach: 'opponent', scout: 'player', perf: 'postmatch', video: 'video' };
+  function prepKind() { return role().prep || 'player'; }
+  function liveKind() { return role().live || 'video'; }
+  function extraKind() { return role().extra || 'player'; }
+  function rankOf() {
+    var r = role(), n = S.log.length;
+    var idx = Math.min((r.ladder || ['—']).length - 1, Math.floor(n / 3) + (S.rep >= 75 ? 1 : 0));
+    return { name: (r.ladder || ['—'])[idx], idx: idx, next: (r.ladder || [])[idx + 1] || null, need: (idx + 1) * 3 };
+  }
+  var KIND_LABEL = {
+    player: 'تقييم لاعب قبل التعاقد', video: 'كليب زيادة من الماتش الأخير', postmatch: 'تحليل إضافي',
+    opponent: 'متابعة خصم الجولة الجاية', lineup: 'اختيار تشكيلة', match: 'قرارات الماتش',
+    setpiece: 'خطة كرات ثابتة', gk: 'تقرير حارس', data: 'تقرير بيانات',
+    wplayer: 'تقرير سكاوتنج مكتوب', wopp: 'تقرير خصم مكتوب', wmatch: 'تحليل ماتش بلقطات'
+  };
 
   function milestones(fx) {
     if (!fx) return [];
     var ko = fx.ts;
     return [
       { id: 'report', at: ko - 48 * 3600e3, kind: 'opponent', label: 'تقرير الخصم', note: '٤٨ ساعة قبل ضربة البداية' },
-      { id: 'prep', at: ko - 3 * 3600e3, kind: PREP[S.role] || 'player', label: 'تحضير الماتش', note: '٣ ساعات قبل ضربة البداية' },
-      { id: 'live', at: ko, kind: LIVEK[S.role] || 'match', label: 'الماتش مباشر', note: 'من ضربة البداية' },
+      { id: 'prep', at: ko - 3 * 3600e3, kind: prepKind(), label: 'تحضير الماتش', note: '٣ ساعات قبل ضربة البداية' },
+      { id: 'live', at: ko, kind: liveKind(), label: 'الماتش مباشر', note: 'من ضربة البداية' },
       { id: 'result', at: ko + 2 * 3600e3, kind: 'result', label: 'النتيجة النهائية', note: 'بعد صافرة النهاية' },
       { id: 'analysis', at: ko + 2.5 * 3600e3, kind: 'postmatch', label: 'تحليل بعد الماتش', note: 'بعد الماتش بساعتين و نص' }
     ];
@@ -1269,6 +1581,20 @@ window.DATA = {
 
   function buildTask(kind, fx) {
     var sc, opp = opponentOf(fx);
+    if (isWork(kind)) {
+      var pool = (D.work || []).filter(function (x) { return x.kind === kind; });
+      if (!pool.length) pool = D.work || [];
+      var idx = S.pick['w:' + kind] || 0;
+      S.pick['w:' + kind] = (idx + 1) % pool.length;
+      sc = pool[idx % pool.length];
+      return {
+        kind: kind, sid: sc.id, title: sc.title,
+        sub: (sc.sub || '').replace('{opp}', opp ? opp.name : 'الخصم').replace('{player}', 'ملف لاعب').replace('{club}', club().name),
+        blocks: sc.blocks || [], fields: sc.fields || [], rating: sc.rating || null, rec: sc.rec || null,
+        focus: sc.focus || null, clips: sc.clips || null, keysClips: sc.keysClips || null,
+        steps: [], idx: 0, work: { focus: [], clips: [] }, fx: fx ? fx.id : null
+      };
+    }
     if (kind === 'postmatch') sc = pickPostmatch(fx);
     else if (kind === 'lineup') sc = pickScenario('lineup');
     else sc = pickScenario(kind);
@@ -1291,6 +1617,63 @@ window.DATA = {
       task.lineup = { squad: out, formation: null, picks: {}, sheet: null };
     }
     return task;
+  }
+
+  /* ---------------- written work tasks ---------------- */
+  var WORK = { wplayer: 1, wopp: 1, wmatch: 1 };
+  function isWork(k) { return !!WORK[k]; }
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\u064B-\u065F\u0670]/g, '')
+      .replace(/[\u0622\u0623\u0625\u0627]/g, 'ا')
+      .replace(/\u0649/g, 'ي').replace(/\u0629/g, 'ه').replace(/\u0640/g, '')
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+  }
+  function scoreWork(t) {
+    var got = 0, max = 0, det = [], w = t.work || {};
+    (t.fields || []).forEach(function (f) {
+      max += 3;
+      var txt = norm(w[f.id] || '');
+      var groups = 0;
+      (f.keys || []).forEach(function (grp) {
+        if (grp.some(function (k) { return txt.indexOf(norm(k)) >= 0; })) groups++;
+      });
+      var p = (groups >= 3 && txt.length >= 40) ? 3 : (groups >= 2 ? 2 : (groups >= 1 ? 1 : 0));
+      got += p;
+      det.push({ label: f.label, p: p, note: groups >= 3 ? 'مبني على ٣ عناصر من الداتا' : (groups ? 'ذكر ' + groups + ' عنصر من الداتا' : 'مفيش أي رقم أو دليل من الداتا') });
+    });
+    if (t.rating) {
+      max += 2;
+      var v = parseInt(w.rating, 10);
+      var d = isNaN(v) ? 99 : Math.abs(v - t.rating.truth);
+      var p2 = d <= 1 ? 2 : (d <= 2 ? 1 : 0);
+      got += p2;
+      det.push({ label: t.rating.label, p: p2, note: isNaN(v) ? 'مفيش درجة' : 'درجتك ' + v + ' · التقييم الفني ' + t.rating.truth });
+    }
+    if (t.rec) {
+      max += 2;
+      var ok = w.rec === t.rec.truth;
+      got += ok ? 2 : 0;
+      det.push({ label: t.rec.label, p: ok ? 2 : 0, note: ok ? 'متسقة مع الداتا' : 'مش متسقة مع اللي الأرقام بتقوله' });
+    }
+    if (t.focus) {
+      max += 3;
+      var sel = w.focus || [], hits = 0;
+      sel.forEach(function (x) { if (t.focus.truth.indexOf(x) >= 0) hits++; });
+      var p3 = hits >= 2 ? 3 : (hits === 1 ? 1 : 0);
+      got += p3;
+      det.push({ label: t.focus.label, p: p3, note: hits + ' من ' + sel.length + ' في مكانهم' });
+    }
+    if (t.keysClips) {
+      max += 3;
+      var cs = w.clips || [], ch = 0;
+      t.keysClips.forEach(function (x) { if (cs.indexOf(x) >= 0) ch++; });
+      var p4 = ch >= 2 ? 3 : (ch === 1 ? 1 : 0);
+      got += p4;
+      det.push({ label: 'اختيار اللقطات', p: p4, note: ch + ' من ٢ لقطة صح' });
+    }
+    return { got: got, max: max, pct: max ? got / max : 0, det: det };
   }
 
   /* ---------------- scoring ---------------- */
@@ -1328,6 +1711,7 @@ window.DATA = {
     return { ratio: opt ? sum / opt : 0, sum: Math.round(sum), opt: Math.round(opt) };
   }
   function taskScore(task) {
+    if (isWork(task.kind)) return scoreWork(task);
     if (task.kind === 'lineup') {
       var ls = lineupScore(task);
       var bonus = (task.lineup.formation === task.best) ? 0.06 : 0;
@@ -1398,6 +1782,24 @@ window.DATA = {
       }).join('') + '<button class="sp skip" data-act="skip">قدّم للحدث الجاي ⏭</button></div></div>';
   }
 
+  function agenda(fx) {
+    if (!fx) return '';
+    var ko = fx.ts, r = role();
+    var rows = [
+      { at: ko - 48 * 3600e3, t: 'تسليم ' + (KIND_LABEL[r.seq[0]] || 'التقرير') + ' لـ' + r.reports },
+      { at: ko - 24 * 3600e3, t: 'اجتماع الجهاز الفني — مراجعة خطة الماتش' },
+      { at: ko - 3 * 3600e3, t: 'تسليم تشكيلة الماتش و الخطة النهائية' },
+      { at: ko - 75 * 60e3, t: 'وصول الملعب + اجتماع غرفة الملابس' },
+      { at: ko, t: 'ضربة البداية' },
+      { at: ko + 2 * 3600e3, t: 'صافرة النهاية — تسليم تقرير الأداء' }
+    ];
+    var html = rows.map(function (x) {
+      var past = now() >= x.at;
+      return '<div class="agr' + (past ? ' past' : '') + '"><span>' + esc(dayStr(x.at).replace('،', '')) + ' · ' + esc(timeStr(x.at)) + '</span><b>' + esc(x.t) + '</b></div>';
+    }).join('');
+    return '<div class="card"><div class="lbl">أجندة يوم الماتش — تسلسل العمل</div>' + html + '</div>';
+  }
+
   function renderHub() {
     var c = club(), r = role(), fx = nextFixture(), lr = lastResult();
     var ms = milestones(fx);
@@ -1417,9 +1819,10 @@ window.DATA = {
         '</div>';
     }).join('');
 
-    var extraKind = EXTRA[S.role];
+    var exKind = extraKind();
     var extraDone = isDone(fx, 'extra');
-    var extraLabel = { player: 'تقييم لاعب قبل التعاقد', video: 'كليب زيادة من الماتش الأخير', postmatch: 'تحليل إضافي', opponent: 'متابعة خصم الجولة الجاية' }[extraKind] || 'مهمة إضافية';
+    var extraLabel = KIND_LABEL[exKind] || 'مهمة إضافية';
+    var rk = rankOf();
 
     var lrLine = '';
     if (lr) {
@@ -1432,7 +1835,7 @@ window.DATA = {
     app.innerHTML = '<div class="screen hub">' +
       '<div class="hub-head">' +
       '<div class="club-badge">' + badge(c, 44) + '</div>' +
-      '<div class="hub-id"><b>' + esc(c.name) + '</b><i>' + esc(r.icon + ' ' + r.name) + ' · ' + esc(S.name || 'بدون اسم') + '</i></div>' +
+      '<div class="hub-id"><b>' + esc(c.name) + '</b><i>' + esc(r.icon + ' ' + r.name) + ' · ' + esc(rk.name) + '</i><i>' + esc(S.name || 'بدون اسم') + (rk.next ? ' · الترقية لـ' + esc(rk.next) + ' بعد ' + Math.max(0, rk.need - S.log.length) + ' مهمة' : ' · أعلى درجة') + '</i></div>' +
       '<span class="ver-chip">v' + VERSION + '</span></div>' +
 
       '<div class="card stats">' +
@@ -1453,6 +1856,7 @@ window.DATA = {
         '<div class="fx-meta">' + esc(dayStr(fx.ts)) + ' · ' + esc(fx.venue || '') + ' · ' + countdown(fx.ts) + '</div>' +
         '</div>' : '<div class="card"><p class="fine">مفيش ماتش جاي في الجدول. اضغط تحديث.</p></div>') +
 
+      agenda(fx) +
       '<div class="card"><div class="lbl">خط الزمن — الماتش الجاي</div><div class="ms-list">' + items + '</div></div>' +
 
       '<div class="card"><div class="lbl">مهام بين الماتشات</div>' +
@@ -1488,7 +1892,9 @@ window.DATA = {
       }
     });
 
-    if (T.kind === 'lineup') {
+    if (isWork(T.kind)) {
+      body += workUI();
+    } else if (T.kind === 'lineup') {
       body += lineupUI();
     } else {
       var s = T.steps[T.idx];
@@ -1515,6 +1921,45 @@ window.DATA = {
       '<div class="card task-head"><b>' + esc(T.title) + '</b><i>' + esc(T.sub) + '</i>' +
       (T.brief ? '<p class="brief">' + esc(T.brief) + '</p>' : '') + '</div>' + body +
       '<p class="fine">v' + VERSION + ' · ' + (T.kind === 'lineup' ? 'اختيار تشكيلة' : 'السؤال ' + (T.idx + 1) + ' من ' + T.steps.length) + '</p></div>';
+  }
+
+  function workUI() {
+    var w = T.work || (T.work = { focus: [], clips: [] });
+    var html = '';
+    if (T.clips) {
+      html += '<div class="card"><div class="lbl">اللقطات — اختار اتنين</div><div class="opts">' +
+        T.clips.map(function (c) {
+          var on = (w.clips || []).indexOf(c[0]) >= 0;
+          return '<button class="opt clip-opt' + (on ? ' picked' : '') + '" data-act="clip" data-c="' + esc(c[0]) + '"><b>' + esc(c[0]) + '</b> ' + esc(c[1]) + '</button>';
+        }).join('') + '</div></div>';
+    }
+    (T.fields || []).forEach(function (f) {
+      var val = (w[f.id] || '');
+      html += '<div class="card"><div class="lbl">' + esc(f.label) + '</div>' +
+        '<textarea class="inp ta" rows="4" data-wfield="' + f.id + '" placeholder="' + esc(f.ph || '') + '">' + esc(val) + '</textarea>' +
+        '<div class="hint">' + (val.length ? val.length + ' حرف' : 'اكتب براحتك — بس استخدم أرقام من الداتا فوق') + '</div></div>';
+    });
+    if (T.rating) {
+      html += '<div class="card"><div class="lbl">' + esc(T.rating.label) + '</div><div class="speed-btns wrap">' +
+        [1,2,3,4,5,6,7,8,9,10].map(function (n) {
+          return '<button class="sp' + (String(w.rating) === String(n) ? ' on' : '') + '" data-act="rate" data-v="' + n + '">' + n + '</button>';
+        }).join('') + '</div></div>';
+    }
+    if (T.rec) {
+      html += '<div class="card"><div class="lbl">' + esc(T.rec.label) + '</div><div class="opts">' +
+        T.rec.options.map(function (o) {
+          return '<button class="opt' + (w.rec === o[0] ? ' picked' : '') + '" data-act="recrec" data-v="' + o[0] + '">' + esc(o[1]) + '</button>';
+        }).join('') + '</div></div>';
+    }
+    if (T.focus) {
+      html += '<div class="card"><div class="lbl">' + esc(T.focus.label) + '</div><div class="opts">' +
+        T.focus.options.map(function (o) {
+          var on = (w.focus || []).indexOf(o[0]) >= 0;
+          return '<button class="opt' + (on ? ' picked' : '') + '" data-act="focus" data-v="' + o[0] + '">' + esc(o[1]) + '</button>';
+        }).join('') + '</div></div>';
+    }
+    html += '<button class="btn primary big" data-act="submitwork">سلّم الشغل</button>';
+    return html;
   }
 
   function lineupUI() {
@@ -1558,6 +2003,48 @@ window.DATA = {
   }
 
   /* ---------------- render: result ---------------- */
+  function deliverable(task, pct, good, bad) {
+    var r = role(), c = club(), fx = nextFixture(), opp = opponentOf(fx);
+    var L = ['تقرير فني — ' + task.title,
+      '================================',
+      'من: ' + (S.name || '—') + '  |  ' + r.name + '  (' + rankOf().name + ')',
+      'إلى: ' + r.reports,
+      'النادي: ' + c.name + '  |  الموسم: 2026/2027',
+      'التاريخ: ' + fullStr(now()),
+      (fx ? 'الماتش: ' + c.name + ' × ' + (opp ? opp.name : '—') + ' — ' + dayStr(fx.ts) + ' ' + timeStr(fx.ts) : ''),
+      '', 'المحتوى:'];
+    if (isWork(task.kind)) {
+      (task.fields || []).forEach(function (f) {
+        L.push('• ' + f.label + ': ' + (((task.work || {})[f.id]) || '—'));
+      });
+      if (task.rating) L.push('• ' + task.rating.label + ': ' + (((task.work || {}).rating) || '—'));
+      if (task.rec) {
+        var rl = '';
+        (task.rec.options || []).forEach(function (o) { if (o[0] === (task.work || {}).rec) rl = o[1]; });
+        L.push('• ' + task.rec.label + ': ' + (rl || '—'));
+      }
+      if (task.focus) L.push('• ' + task.focus.label + ': ' + (((task.work || {}).focus) || []).join(' · '));
+      if (task.keysClips) L.push('• اللقطات: ' + (((task.work || {}).clips) || []).join(' · '));
+    } else {
+      task.steps.forEach(function (s, i) {
+        var o = s.chosen != null ? s.options[s.chosen] : null;
+        L.push((i + 1) + '. ' + s.topic + ': ' + (o ? o.t.slice(0, 150) : '—'));
+      });
+    }
+    L.push('');
+    L.push('نقاط القوة: ' + (good.length ? good.join(' · ') : '—'));
+    L.push('نقاط تحتاج شغل: ' + (bad.length ? bad.join(' · ') : '—'));
+    L.push('');
+    L.push('التوصية: ' + (pct >= 0.85 ? 'الخطة جاهزة للتنفيذ و التوصية معتمدة.' :
+      pct >= 0.65 ? 'التوصية مقبولة مع تعديل واحد قبل التنفيذ.' :
+        pct >= 0.45 ? 'التوصية محتاجة دليل أقوى قبل ما تطلع للمدرب.' :
+          'غير معتمدة — إعادة العمل على الأرقام و الخطة.'));
+    L.push('درجة التقييم: ' + gradeOf(pct) + ' (' + Math.round(pct * 100) + '%)');
+    L.push('');
+    L.push('المصدر: المواعيد و النتايج و الشعارات حقيقية (TheSportsDB / football-logos.cc). اللاعبون و أرقام الماتش التفصيلية تخييلية.');
+    return L.join('\n');
+  }
+
   function renderResult() {
     var R = S._last;
     if (!R) { S.view = 'hub'; render(); return; }
@@ -1569,6 +2056,11 @@ window.DATA = {
       '<div class="deltas"><span class="up">السمعة ' + (R.drep >= 0 ? '+' : '') + R.drep + '</span><span class="up">الثقة ' + (R.dtrust >= 0 ? '+' : '') + R.dtrust + '</span></div>' +
       '</div>' +
       '<div class="card"><div class="lbl">كلام المدير الرياضي</div><p>' + esc(R.verdict) + '</p></div>' +
+      (R.det && R.det.length ? '<div class="card"><div class="lbl">تقييم شغلك بند بند</div>' + R.det.map(function (d) {
+        return '<div class="kvr"><span>' + esc(d.label) + (d.note ? ' — ' + esc(d.note) : '') + '</span><b>' + d.p + '/3</b></div>';
+      }).join('') + '</div>' : '') +
+      (R.report ? '<div class="card"><div class="lbl">التقرير اللي هيتسلّم — ' + esc(role().reports) + '</div><pre class="report">' + esc(R.report) + '</pre>' +
+        '<button class="btn ghost" data-act="copyrep">انسخ التقرير</button></div>' : '') +
       '<button class="btn primary big" data-act="hub">رجوع لغرفة التحليل</button></div>';
   }
 
@@ -1657,6 +2149,9 @@ window.DATA = {
     var pct = sc.pct;
     var grade = gradeOf(pct);
     var good = [], bad = [];
+    if (isWork(T.kind)) {
+      (sc.det || []).forEach(function (d) { if (d.p >= 2) good.push(d.label); else if (d.p <= 1) bad.push(d.label); });
+    }
     T.steps.forEach(function (s) {
       if (s.chosen == null) return;
       var o = s.options[s.chosen];
@@ -1676,7 +2171,8 @@ window.DATA = {
       : pct >= 0.65 ? 'قراراتك مفهومة، بس فيه نقطة كانت محتاجة دليل أقوى.'
         : pct >= 0.45 ? 'التقرير فيه شغل كويس، بس فيه قراءات مبنية على انطباع مش على رقم.'
           : 'الشغل ده مش هيمشي للمدرب. راجع الأرقام قبل التوصية.';
-    S._last = { grade: grade, pct: pct, got: sc.got, max: sc.max, title: T.title, drep: drep, dtrust: dtrust, verdict: verdict };
+    S._last = { grade: grade, pct: pct, got: sc.got, max: sc.max, title: T.title, drep: drep, dtrust: dtrust, verdict: verdict, det: sc.det || null,
+      report: deliverable(T, pct, good, bad) };
     T = null; S.task = null; S.view = 'result'; save(); render();
   }
 
@@ -1708,7 +2204,7 @@ window.DATA = {
       var m = milestones(fx).filter(function (x) { return x.id === msId; })[0];
       if (m) startTask(m.kind, m.id, fx);
     }
-    else if (act === 'extra') { startTask(EXTRA[S.role], 'extra', nextFixture()); }
+    else if (act === 'extra') { startTask(extraKind(), 'extra', nextFixture()); }
     else if (act === 'ans') {
       var s = T.steps[T.idx];
       if (s.chosen == null) { s.chosen = parseInt(el.getAttribute('data-i'), 10); S.task = T; save(); render(); }
@@ -1726,6 +2222,21 @@ window.DATA = {
       T.lineup.picks[slot] = pid; T.lineup.sheet = null; S.task = T; save(); render();
     }
     else if (act === 'submitlineup') { if (Object.keys(T.lineup.picks).length === 11) finishTask(); }
+    else if (act === 'submitwork') { S.task = T; finishTask(); }
+    else if (act === 'rate') { T.work.rating = parseInt(el.getAttribute('data-v'), 10); S.task = T; save(); render(); }
+    else if (act === 'recrec') { T.work.rec = el.getAttribute('data-v'); S.task = T; save(); render(); }
+    else if (act === 'focus') {
+      var fv = el.getAttribute('data-v'), arr = T.work.focus || (T.work.focus = []);
+      var ix = arr.indexOf(fv);
+      if (ix >= 0) arr.splice(ix, 1); else if (arr.length < 3) arr.push(fv);
+      S.task = T; save(); render();
+    }
+    else if (act === 'clip') {
+      var cv = el.getAttribute('data-c'), carr = T.work.clips || (T.work.clips = []);
+      var ci = carr.indexOf(cv);
+      if (ci >= 0) carr.splice(ci, 1); else { if (carr.length >= 2) carr.shift(); carr.push(cv); }
+      S.task = T; save(); render();
+    }
     else if (act === 'hub') { S.view = 'hub'; save(); render(); }
     else if (act === 'back') {
       if (S.view === 'task') { T = null; S.task = null; S.view = 'hub'; save(); render(); }
@@ -1735,6 +2246,10 @@ window.DATA = {
     else if (act === 'report') { S.view = 'report'; save(); render(); }
     else if (act === 'reset') {
       if (confirm('هتبدأ من جديد و تمسح التقدم؟')) { var name = S.name, clubId = S.club, roleId = S.role; S = blank(); S.name = name; S.club = clubId; S.role = roleId; S.view = 'setup'; save(); render(); }
+    }
+    else if (act === 'copyrep') {
+      if (S._last && S._last.report && navigator.clipboard) navigator.clipboard.writeText(S._last.report);
+      el.textContent = 'اتنسخ ✓';
     }
     else if (act === 'copyreport') {
       var txt = buildReport().text;
@@ -1752,6 +2267,8 @@ window.DATA = {
 
   document.addEventListener('input', function (ev) {
     if (ev.target && ev.target.id === 'name') { S.name = ev.target.value; save(); }
+    var wf = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-wfield');
+    if (wf && T) { T.work = T.work || {}; T.work[wf] = ev.target.value; S.task = T; save(); }
   });
 
   /* clock ticker */
