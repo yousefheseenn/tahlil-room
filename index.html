@@ -233,6 +233,29 @@ b{font-weight:700}
 .offer-btns .btn{margin-top:0}
 .notice{font-size:12.5px;color:#bff0d6;border-color:#2f6b4a;background:#0d2018}
 
+/* pretty report */
+.rep{background:#0a1510;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:4px}
+.rep-t{font-size:15px;font-weight:900;color:var(--gold);margin-bottom:10px;line-height:1.4}
+.rep-meta{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;background:#0c1712}
+.rm{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0}
+.rm span{color:var(--dim)}
+.rm b{font-weight:700;color:#e2f2e9;text-align:left}
+.rep-grade{display:inline-block;font-size:11.5px;font-weight:800;color:#04160e;background:var(--green);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.rep-sec{margin-bottom:10px}
+.rep-h{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.03em;margin-bottom:4px}
+.rep-li{font-size:13px;color:#dcefe4;line-height:1.75;padding:2px 0}
+.rep-li.dim{color:var(--dim)}
+.rep-rec{border-right:3px solid var(--gold);background:#121a0d;border-radius:10px;padding:10px 12px}
+.rep-rec span{display:block;font-size:10.5px;color:var(--dim);margin-bottom:2px}
+.rep-rec b{font-size:13px;color:#f6e6b8}
+/* archive */
+.arc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#0b1712}
+.arc-h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.arc-h b{font-size:13px;font-weight:700}
+.arc-g{font-size:11px;font-weight:900;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.arc i{font-style:normal;font-size:10.5px;color:var(--dim)}
+.arc-b{margin-top:8px}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -1547,7 +1570,7 @@ window.DATA = {
       rep: 50, trust: 50, createdAt: Date.now(),
       clockOffset: 0, speed: 1, cycle: 0,
       done: {}, pick: {}, log: [], liveResult: {},
-      task: null, view: 'setup', savedAt: null, offer: null, notice: null
+      task: null, view: 'setup', savedAt: null, offer: null, notice: null, reports: []
     };
   }
   function save() {
@@ -2138,6 +2161,7 @@ window.DATA = {
       '<div class="card"><div class="lbl">السجل</div>' + (lrLine || '<p class="fine">لسه مفيش نتايج.</p>') +
       '<button class="btn ghost" data-act="refresh">تحديث الجدول و النتايج</button>' +
       '<button class="btn ghost" data-act="table">جدول الدوري</button>' +
+      '<button class="btn ghost" data-act="archive">تقاريري (' + ((S.reports || []).length) + ')</button>' +
       '<button class="btn ghost" data-act="report">تقرير المسيرة</button>' +
       '<button class="btn ghost danger" data-act="reset">ابدأ من جديد</button>' +
       '</div>' +
@@ -2324,6 +2348,42 @@ window.DATA = {
     return L.join('\n');
   }
 
+  function reportHTML(text) {
+    var lines = String(text || '').split('\n');
+    var title = lines[0] || 'تقرير';
+    var meta = [], secs = [], cur = null, rec = '', grade = '', bullets = [];
+    lines.slice(1).forEach(function (ln) {
+      var t = ln.trim();
+      if (!t || /^=+$/.test(t)) return;
+      if (/^(من|إلى|النادي|التاريخ|الماتش):/.test(t)) { meta.push(t); return; }
+      if (t.indexOf('• ') === 0) { bullets.push(t.slice(2)); return; }
+      if (/^التوصية:/.test(t)) { rec = t.replace(/^التوصية:\s*/, ''); return; }
+      if (/^درجة التقييم:/.test(t)) { grade = t.replace(/^درجة التقييم:\s*/, ''); return; }
+      if (/^(نقاط القوة|نقاط تحتاج شغل|المحتوى):/.test(t)) {
+        cur = { h: t.replace(':', ''), items: [] }; secs.push(cur); return;
+      }
+      if (cur) cur.items.push(t); else bullets.push(t);
+    });
+    var h = '<div class="rep">';
+    h += '<div class="rep-t">' + esc(title.replace(/^تقرير فني — /, '')) + '</div>';
+    if (meta.length) h += '<div class="rep-meta">' + meta.map(function (m) {
+      var i = m.indexOf(':');
+      return '<div class="rm"><span>' + esc(m.slice(0, i)) + '</span><b>' + esc(m.slice(i + 1).trim()) + '</b></div>';
+    }).join('') + '</div>';
+    if (grade) h += '<div class="rep-grade">' + esc(grade) + '</div>';
+    secs.forEach(function (s) {
+      h += '<div class="rep-sec"><div class="rep-h">' + esc(s.h) + '</div>' +
+        (s.items.length ? s.items.map(function (x) { return '<div class="rep-li">' + esc(x) + '</div>'; }).join('') : '<div class="rep-li dim">—</div>') +
+        '</div>';
+    });
+    if (bullets.length) h += '<div class="rep-sec"><div class="rep-h">التفاصيل</div>' + bullets.map(function (b) {
+      return '<div class="rep-li">' + esc(b) + '</div>';
+    }).join('') + '</div>';
+    if (rec) h += '<div class="rep-rec"><span>التوصية</span><b>' + esc(rec) + '</b></div>';
+    h += '</div>';
+    return h;
+  }
+
   function renderResult() {
     var R = S._last;
     if (!R) { S.view = 'hub'; render(); return; }
@@ -2339,7 +2399,7 @@ window.DATA = {
       (R.det && R.det.length ? '<div class="card"><div class="lbl">تقييم شغلك بند بند</div>' + R.det.map(function (d) {
         return '<div class="kvr"><span>' + esc(d.label) + (d.note ? ' — ' + esc(d.note) : '') + '</span><b>' + d.p + '/3</b></div>';
       }).join('') + '</div>' : '') +
-      (R.report ? '<div class="card"><div class="lbl">التقرير اللي هيتسلّم — ' + esc(role().reports) + '</div><pre class="report">' + esc(R.report) + '</pre>' +
+      (R.report ? '<div class="card"><div class="lbl">التقرير اللي هيتسلّم — ' + esc(role().reports) + '</div>' + reportHTML(R.report) +
         '<button class="btn ghost" data-act="copyrep">انسخ التقرير</button>' +
         '<button class="btn ghost" data-act="imgrep">حمّله كصورة PNG</button>' +
         '<button class="btn ghost" data-act="sharerep">شارك</button></div>' : '') +
@@ -2450,6 +2510,30 @@ window.DATA = {
     return false;
   }
 
+  function renderArchive() {
+    var list = S.reports || [];
+    var body = list.length ? list.map(function (r, i) {
+      return '<div class="arc"><div class="arc-h"><b>' + esc(r.title) + '</b><span class="arc-g">' + esc(r.grade) + '</span></div>' +
+        '<i>' + esc(dayStr(r.at)) + ' · ' + esc(timeStr(r.at)) + '</i>' +
+        '<div class="arc-b"><button class="btn sm" data-act="openrep" data-i="' + i + '">افتح</button></div></div>';
+    }).join('') : '<p class="fine">لسه مفيش تقارير. خلّص مهمة و التقرير هيظهر هنا.</p>';
+    app.innerHTML = '<div class="screen">' + head('تقاريري', true) +
+      '<div class="card"><div class="lbl">أرشيف التقارير — ' + list.length + '</div>' + body + '</div>' +
+      '<p class="fine">كل تقرير بيتحفظ هنا بعد ما تسلّمه، و تقدر تفتحه و تنسخه أو تنزّله كصورة في أي وقت. v' + VERSION + '</p></div>';
+  }
+
+  function renderOneReport(i) {
+    var r = (S.reports || [])[i];
+    if (!r) { S.view = 'archive'; render(); return; }
+    S._last = { report: r.text, title: r.title, grade: r.grade };
+    app.innerHTML = '<div class="screen">' + head('تقرير محفوظ', true) +
+      '<div class="card">' + reportHTML(r.text) +
+      '<button class="btn ghost" data-act="copyrep">انسخ التقرير</button>' +
+      '<button class="btn ghost" data-act="imgrep">حمّله كصورة PNG</button>' +
+      '<button class="btn ghost" data-act="sharerep">شارك</button></div>' +
+      '<button class="btn primary big" data-act="back">رجوع</button></div>';
+  }
+
   function renderReport() {
     var R = buildReport();
     app.innerHTML = '<div class="screen">' + head('تقرير المسيرة', true) +
@@ -2472,6 +2556,8 @@ window.DATA = {
     if (S.view === 'result') return renderResult();
     if (S.view === 'report') return renderReport();
     if (S.view === 'table') return renderTable();
+    if (S.view === 'archive') return renderArchive();
+    if (S.view === 'onerep') return renderOneReport(S.repIdx || 0);
     return renderHub();
   }
 
@@ -2512,6 +2598,9 @@ window.DATA = {
           : 'الشغل ده مش هيمشي للمدرب. راجع الأرقام قبل التوصية.';
     S._last = { grade: grade, pct: pct, got: sc.got, max: sc.max, title: T.title, drep: drep, dtrust: dtrust, verdict: verdict, det: sc.det || null,
       report: deliverable(T, pct, good, bad) };
+    S.reports = S.reports || [];
+    S.reports.unshift({ title: T.title, text: S._last.report, at: Date.now(), grade: grade });
+    if (S.reports.length > 25) S.reports.length = 25;
     var rankAfter = rankOf().idx;
     S._last.rankUp = rankAfter > rankBefore ? role().ladder[rankAfter] : null;
     if (S._last.rankUp) S.notice = 'اترقيت لـ ' + S._last.rankUp + ' في ' + club().name + '.';
@@ -2583,6 +2672,7 @@ window.DATA = {
     else if (act === 'hub') { S.view = 'hub'; save(); render(); }
     else if (act === 'back') {
       if (S.view === 'task') { T = null; S.task = null; S.view = 'hub'; save(); render(); }
+      else if (S.view === 'onerep') { S.view = 'archive'; save(); render(); }
       else { S.view = 'hub'; save(); render(); }
     }
     else if (act === 'acceptoffer') {
@@ -2599,6 +2689,8 @@ window.DATA = {
       S.notice = 'اعتذرت عن العرض. الإدارة عندها علم بكده.'; save(); render();
     }
     else if (act === 'table') { S.view = 'table'; save(); render(); }
+    else if (act === 'archive') { S.view = 'archive'; save(); render(); }
+    else if (act === 'openrep') { S.repIdx = parseInt(el.getAttribute('data-i'), 10) || 0; S.view = 'onerep'; save(); render(); }
     else if (act === 'report') { S.view = 'report'; save(); render(); }
     else if (act === 'reset') {
       if (confirm('هتبدأ من جديد و تمسح التقدم؟')) { var name = S.name, clubId = S.club, roleId = S.role; S = blank(); S.name = name; S.club = clubId; S.role = roleId; S.view = 'setup'; save(); render(); }
@@ -2662,4 +2754,4 @@ window.DATA = {
 
 </script>
 </body>
-            </html>
+  </html>
