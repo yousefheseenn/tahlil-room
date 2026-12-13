@@ -298,12 +298,12 @@ window.DATA = {
       desc: "بتبني قايمة مرشحين لمركز محدد بميزانية محددة، و بتقارن البدائل.",
       duties: "قايمة مرشحين · مقارنة · تقرير ميزانية",
       ladder: ["متدرب ريكروتمنت", "محلل استكاوتنج", "محلل استكاوتنج أول", "مدير الاستكشاف"],
-      seq: ["wplayer", "wplayer", "postmatch", "wplayer", "wopp"], prep: "wplayer", live: "video", extra: "wplayer" },
+      seq: ["wrec", "wrec", "postmatch", "wplayer", "wopp"], prep: "wrec", live: "video", extra: "wplayer" },
     { id: "clip", name: "مدرب تقطيع كليبات", icon: "✂️", reports: "محلل الأداء",
       desc: "بتجهز كليبات التمرين: كل تمرين له كليب، و كل كليب له هدف واضح.",
       duties: "كليب تمرين · كليب فردي للاعب · مكتبة الكليبات",
       ladder: ["مساعد تقطيع", "مدرب تقطيع", "مدرب تقطيع أول", "مشرف مكتبة الفيديو"],
-      seq: ["wmatch", "video", "wmatch", "postmatch", "video"], prep: "wmatch", live: "video", extra: "video" },
+      seq: ["wclip", "wclip", "wmatch", "postmatch", "wclip"], prep: "wclip", live: "video", extra: "video" },
     { id: "data", name: "محلل بيانات", icon: "🧮", reports: "رئيس قسم التحليل",
       desc: "بتبني المؤشرات: أي رقم بيقول الحقيقة، و أي رقم بيضحك عليك.",
       duties: "لوحة مؤشرات · نماذج · تقرير بيانات",
@@ -1190,6 +1190,87 @@ window.DATA = {
         { id: "action", label: "التوصية التنفيذية", ph: "…", keys: [["تمرين","تدريب","أسبوع"],["أولوية","خطة","تعديل"],["لاعب","مركز","تبديل"]] }
       ],
       rec: { label: "التوصية", truth: "present", options: [["present", "تعرض على المدرب فوراً"], ["more", "محتاج تحقق أكتر"], ["drop", "مش مهم دلوقتي"]] }
+    },
+    {
+      id: "w11", kind: "wclip",
+      title: "كليب تمرين: جهّز كليب لوحدة تدريبية",
+      sub: "وحدة تدريب الأسبوع · {club} · بيستلمها محلل الأداء",
+      blocks: [
+        { type: "clips", title: "اللقطات المتاحة من الماتش الأخير", rows: [
+          ["23'", "عرضية رقم 9 من اليمين — مفيش لاعب في منطقة الست ياردات"],
+          ["41'", "فقدان كورة في نص الملعب و ٣ ضد ٢ للخصم"],
+          ["55'", "مساحة ١٥ متر بين الوسط و الدفاع قبل التسديدة"],
+          ["62'", "كورة خلف الظهير الأيسر — ١٢ متر مسافة للـCB"],
+          ["74'", "أول لمسة لينا في منطقة الجزاء كانت في الدقيقة ٧٤"]
+        ]},
+        { type: "note", text: "المطلوب: كليب واحد للتمرين — هدف واضح، اللقطات المختارة بالدقايق، و جملة واحدة تقال للاعبين." }
+      ],
+      fields: [
+        { id: "goal", label: "هدف الكليب (سلوك واحد بس)", ph: "…", keys: [["سلوك","هدف","واحد"],["قفل","تغطية","تمركز"],["باص","تحول","استرد"]] },
+        { id: "clips", label: "اللقطات المختارة (بالدقايق)", ph: "…", keys: [["41","62","74"],["دقيقة","دقايق","'"],["3","2","لقطات","ثلاث"]] },
+        { id: "msg", label: "الجملة اللي هتقولها للاعبين", ph: "…", keys: [["ثانية","نص ثانية","توقيت"],["خط","مسافة","متر"],["قفل","تغطية","باص"]] }
+      ],
+      rec: { label: "التوصية", truth: "train", options: [["train", "ينزل في تمرين بكرة"], ["wait", "نستنى ماتش تاني"], ["drop", "الكليب مش واضح"]] }
+    },
+    {
+      id: "w12", kind: "wrec",
+      title: "قايمة مرشحين: ارتكاز بميزانية ٤ مليون",
+      sub: "ريكروتمنت · {club} · بيستلمها رئيس الاستكشاف",
+      blocks: [
+        { type: "stats", title: "المرشحان (أرقام لكل ٩٠ دقيقة)", rows: [
+          ["أ — عمر ٢٤ · ١٤٥٠ دقيقة", "اعتراضات ٢.٦ · تمرير ٨٩٪ · قيمة ٤ مليون"],
+          ["ب — عمر ٢٩ · ٢٤٠٠ دقيقة", "اعتراضات ٣.١ · تمرير ٨٢٪ · قيمة ٢.٥ مليون"],
+          ["ميزانية الشتاء", "٤ مليون جنيه"], ["خطة الفريق", "ضغط عالي + بناء من الخلف"]
+        ]},
+        { type: "note", text: "المطلوب: معايير، مقارنة، توصية واحدة + بديل + المخاطرة." }
+      ],
+      fields: [
+        { id: "criteria", label: "معايير الاختيار (بالأرقام)", ph: "…", keys: [["89","تمرير","ضغط"],["24","عمر","قيمة"],["اعتراض","2.6","3.1"]] },
+        { id: "compare", label: "المقارنة في سطرين", ph: "…", keys: [["أ","ب","البديل"],["ميزانية","4 مليون","سعر"],["دقايق","1450","2400"]] },
+        { id: "rec", label: "التوصية و المخاطرة", ph: "…", keys: [["بديل","خطة ب","لو فشل"],["بند","بيع","تفاوض"],["مخاطرة","خطر","سن"]] }
+      ],
+      rec: { label: "القرار النهائي", truth: "a", options: [["a", "نجيب أ"], ["b", "نجيب ب"], ["none", "نستنى الصيف"]] }
+    },
+    {
+      id: "w13", kind: "wopp",
+      title: "تقرير خصم: الكرات الثابتة و العرضيات",
+      sub: "الخصم: {opp} — الجولة القادمة",
+      blocks: [
+        { type: "note", text: "المرة دي التركيز على الثابتة و العرضيات. استخدم سجلهم الحقيقي فوق + ملاحظات الفيديو." }
+      ],
+      fields: [
+        { id: "threat", label: "خطرهم من العرضيات و الثابتة (برقم)", ph: "…", keys: [["ثابتة","ركنية","أهداف"],["عرضية","عرضيات","طول"],["سجل","ترتيب","ماتش"]] },
+        { id: "press", label: "خطة منع العرضيات من المصدر", ph: "…", keys: [["ظهير","جناح","مصدر"],["قفل","زاوية","باص"],["بيفورت","تغطية","وسط"]] },
+        { id: "set", label: "الدفاع عن الثابتة (أدوار)", ph: "…", keys: [["زون","رجل لرجل","مختلط"],["قائم","ستة","6"],["كرة ثانية","حدود","ارتداد"]] }
+      ],
+      focus: { label: "اللاعبين اللي هتركز عليهم (٢–٣)", options: [
+        ["rb", "الظهير الأيمن"], ["lb", "الظهير الأيسر"], ["cb", "قلب الدفاع"],
+        ["dm", "الارتكاز"], ["gk", "الحارس"], ["st", "المهاجم"]
+      ], truth: ["cb", "rb", "gk"] }
+    },
+    {
+      id: "w14", kind: "wmatch",
+      title: "تحليل بعد الماتش: تعادل 2-2 بعد تقدم 2-0",
+      sub: "بعد الماتش · {opp}",
+      blocks: [
+        { type: "stats", title: "أرقام الماتش", rows: [
+          ["xG لنا", "1.9"], ["xG ضدنا", "2.2 (1.6 بعد الدقيقة 70)"], ["PPDA بعد 70'", "18.4"],
+          ["التبديلات", "78' و 84'"], ["مسافة الفريق بعد 70'", "-8%"], ["كرات ثابتة ضدنا", "9"]
+        ]},
+        { type: "note", text: "اختار اللقطتين اللي تشرحوا الانهيار، و اكتب تعليق برقم." }
+      ],
+      clips: [
+        ["15'", "هدفنا الأول من ضغط عالي — استرجاع في ٥ ثواني"],
+        ["52'", "هدفنا التاني من كورة ثابتة"],
+        ["68'", "الخصم بيغير لـ٤-٢-٤ و بيضغط أعلى"],
+        ["76'", "هدفهم الأول: كورة ثانية على حدود المنطقة"],
+        ["88'", "هدفهم التاني: عرضية من الجهة اللي طلع منها الظهير"]
+      ],
+      keysClips: ["68'", "76'"],
+      fields: [
+        { id: "c1", label: "تعليقك على اللقطة الأولى", ph: "…", keys: [["68","4-2-4","ضغط"],["بلوك","انكماش","18.4"],["تبديل","دكة","60"]] },
+        { id: "c2", label: "تعليقك على اللقطة التانية", ph: "…", keys: [["76","كرة ثانية","حدود"],["قفل","ارتكاز","مساحة"],["عرضية","ظهير","88"]] }
+      ]
     }
   ],
 
@@ -1628,7 +1709,8 @@ window.DATA = {
     opponent: 'متابعة خصم الجولة الجاية', lineup: 'اختيار تشكيلة', match: 'قرارات الماتش',
     setpiece: 'خطة كرات ثابتة', gk: 'تقرير حارس', data: 'تقرير بيانات',
     wplayer: 'تقرير سكاوتنج مكتوب', wopp: 'تقرير خصم مكتوب', wmatch: 'تحليل ماتش بلقطات',
-    wgk: 'تقرير حارس مكتوب', wset: 'خطة ركنية مكتوبة', wdata: 'تقرير بيانات مكتوب'
+    wgk: 'تقرير حارس مكتوب', wset: 'خطة ركنية مكتوبة', wdata: 'تقرير بيانات مكتوب',
+    wclip: 'كليب تمرين', wrec: 'قايمة مرشحين'
   };
 
   function milestones(fx) {
@@ -1782,7 +1864,7 @@ window.DATA = {
   }
 
   /* ---------------- written work tasks ---------------- */
-  var WORK = { wplayer: 1, wopp: 1, wmatch: 1, wgk: 1, wset: 1, wdata: 1 };
+  var WORK = { wplayer: 1, wopp: 1, wmatch: 1, wgk: 1, wset: 1, wdata: 1, wclip: 1, wrec: 1 };
   function isWork(k) { return !!WORK[k]; }
   function normTxt(s) {
     return String(s || '').toLowerCase()
@@ -2258,7 +2340,9 @@ window.DATA = {
         return '<div class="kvr"><span>' + esc(d.label) + (d.note ? ' — ' + esc(d.note) : '') + '</span><b>' + d.p + '/3</b></div>';
       }).join('') + '</div>' : '') +
       (R.report ? '<div class="card"><div class="lbl">التقرير اللي هيتسلّم — ' + esc(role().reports) + '</div><pre class="report">' + esc(R.report) + '</pre>' +
-        '<button class="btn ghost" data-act="copyrep">انسخ التقرير</button></div>' : '') +
+        '<button class="btn ghost" data-act="copyrep">انسخ التقرير</button>' +
+        '<button class="btn ghost" data-act="imgrep">حمّله كصورة PNG</button>' +
+        '<button class="btn ghost" data-act="sharerep">شارك</button></div>' : '') +
       '<button class="btn primary big" data-act="hub">رجوع لغرفة التحليل</button></div>';
   }
 
@@ -2312,6 +2396,60 @@ window.DATA = {
         'النسخة: v' + VERSION + '\n'
     };
   }
+  function wrapLines(ctx, text, maxW) {
+    var out = [];
+    text.split('\n').forEach(function (para) {
+      if (!para.trim()) { out.push(''); return; }
+      var words = para.split(' '), line = '';
+      words.forEach(function (w) {
+        var test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { out.push(line); line = w; }
+        else line = test;
+      });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+
+  function reportToImage(text) {
+    var W = 900, PAD = 44, LH = 34;
+    var c = document.createElement('canvas');
+    var ctx = c.getContext('2d');
+    var font = '600 20px Cairo, system-ui, sans-serif';
+    ctx.font = font;
+    var lines = wrapLines(ctx, text, W - PAD * 2);
+    var H = PAD * 2 + 64 + lines.length * LH;
+    c.width = W; c.height = H;
+    ctx = c.getContext('2d');
+    var grd = ctx.createLinearGradient(0, 0, W, H);
+    grd.addColorStop(0, '#0b1712'); grd.addColorStop(1, '#08120d');
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#25d18b'; ctx.fillRect(W - 6, 0, 6, H);
+    ctx.fillStyle = '#f2c14e';
+    ctx.font = '900 24px Cairo, system-ui, sans-serif';
+    ctx.direction = 'rtl'; ctx.textAlign = 'right';
+    ctx.fillText('غرفة التحليل · تقرير فني', W - PAD, PAD + 18);
+    ctx.strokeStyle = '#1d3228'; ctx.beginPath(); ctx.moveTo(PAD, PAD + 34); ctx.lineTo(W - PAD, PAD + 34); ctx.stroke();
+    ctx.font = font; ctx.fillStyle = '#dcefe4';
+    lines.forEach(function (ln, i) {
+      ctx.fillText(ln, W - PAD, PAD + 76 + i * LH);
+    });
+    ctx.fillStyle = '#6f8c7d'; ctx.font = '600 15px Cairo, system-ui, sans-serif';
+    ctx.fillText('v' + VERSION + ' · tahlil-room', W - PAD, H - 18);
+    return c.toDataURL('image/png');
+  }
+
+  function downloadDataUrl(url, name) {
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.click();
+  }
+
+  function shareText(text) {
+    if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return true; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text); return false; }
+    return false;
+  }
+
   function renderReport() {
     var R = buildReport();
     app.innerHTML = '<div class="screen">' + head('تقرير المسيرة', true) +
@@ -2321,6 +2459,8 @@ window.DATA = {
       '<pre class="report">' + esc(R.text) + '</pre>' +
       '<button class="btn primary" data-act="copyreport">انسخ التقرير</button>' +
       '<button class="btn ghost" data-act="dlreport">نزّل التقرير</button>' +
+      '<button class="btn ghost" data-act="imgrep">حمّله كصورة PNG</button>' +
+      '<button class="btn ghost" data-act="sharerep">شارك</button>' +
       '<button class="btn ghost" data-act="hub">رجوع</button></div>';
   }
 
@@ -2467,6 +2607,16 @@ window.DATA = {
       if (S._last && S._last.report && navigator.clipboard) navigator.clipboard.writeText(S._last.report);
       el.textContent = 'اتنسخ ✓';
     }
+    else if (act === 'imgrep') {
+      var rtxt = (S._last && S._last.report) ? S._last.report : buildReport().text;
+      downloadDataUrl(reportToImage(rtxt), 'tahlil-report-' + (S.name || 'yousef') + '.png');
+      el.textContent = 'اتنزّلت ✓';
+    }
+    else if (act === 'sharerep') {
+      var stxt = (S._last && S._last.report) ? S._last.report : buildReport().text;
+      var okShare = shareText(stxt);
+      el.textContent = okShare ? 'اتفتح الشير ✓' : 'اتنسخ ✓';
+    }
     else if (act === 'copyreport') {
       var txt = buildReport().text;
       if (navigator.clipboard) navigator.clipboard.writeText(txt);
@@ -2512,4 +2662,4 @@ window.DATA = {
 
 </script>
 </body>
-</html>
+            </html>
