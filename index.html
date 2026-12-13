@@ -3015,10 +3015,9 @@ window.DATA = {
   S = load() || blank();
   if (S.task && S.view === 'task') { T = S.task; }
   render();
-  if (S.view === 'hub' || S.view === 'task') refreshFixtures(function () { if (S.view === 'hub') render(); });
-  else refreshFixtures(null);
+  refreshFixtures(function () { if (S.view !== 'setup' && S.view !== 'task') render(); });
 })();
 
 </script>
 </body>
-  </html>
+                                                                                                                                                                   </html>
