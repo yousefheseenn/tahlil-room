@@ -256,6 +256,8 @@ b{font-weight:700}
 .arc i{font-style:normal;font-size:10.5px;color:var(--dim)}
 .arc-b{margin-top:8px}
 
+.rep-src{font-size:10px;color:#6f8c7d;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.6}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -2326,7 +2328,15 @@ window.DATA = {
         (task.rec.options || []).forEach(function (o) { if (o[0] === (task.work || {}).rec) rl = o[1]; });
         L.push('• ' + task.rec.label + ': ' + (rl || '—'));
       }
-      if (task.focus) L.push('• ' + task.focus.label + ': ' + (((task.work || {}).focus) || []).join(' · '));
+      if (task.focus) {
+        var fsel = ((task.work || {}).focus) || [];
+        var flabels = fsel.map(function (id) {
+          var lab = id;
+          (task.focus.options || []).forEach(function (o) { if (o[0] === id) lab = o[1]; });
+          return lab;
+        });
+        L.push('• ' + task.focus.label + ': ' + (flabels.length ? flabels.join(' · ') : '—'));
+      }
       if (task.keysClips) L.push('• اللقطات: ' + (((task.work || {}).clips) || []).join(' · '));
     } else {
       task.steps.forEach(function (s, i) {
@@ -2351,7 +2361,7 @@ window.DATA = {
   function reportHTML(text) {
     var lines = String(text || '').split('\n');
     var title = lines[0] || 'تقرير';
-    var meta = [], secs = [], cur = null, rec = '', grade = '', bullets = [];
+    var meta = [], secs = [], cur = null, rec = '', grade = '', bullets = [], src = '';
     function ensureSec(name) {
       for (var i = 0; i < secs.length; i++) if (secs[i].h === name) { cur = secs[i]; return; }
       cur = { h: name, items: [] }; secs.push(cur);
@@ -2360,6 +2370,7 @@ window.DATA = {
       var t = ln.trim();
       if (!t || /^=+$/.test(t)) return;
       if (/^(من|إلى|النادي|التاريخ|الماتش):/.test(t)) { meta.push(t); return; }
+      if (/^المصدر:/.test(t)) { src = t; return; }
       if (/^التوصية:/.test(t)) { rec = t.replace(/^التوصية:\s*/, ''); return; }
       if (/^درجة التقييم:/.test(t)) { grade = t.replace(/^درجة التقييم:\s*/, ''); return; }
       if (/^(نقاط القوة|نقاط تحتاج شغل|المحتوى):/.test(t)) {
@@ -2387,6 +2398,7 @@ window.DATA = {
       return '<div class="rep-li">' + esc(b) + '</div>';
     }).join('') + '</div>';
     if (rec) h += '<div class="rep-rec"><span>التوصية</span><b>' + esc(rec) + '</b></div>';
+    if (src) h += '<div class="rep-src">' + esc(src) + '</div>';
     h += '</div>';
     return h;
   }
@@ -2761,4 +2773,4 @@ window.DATA = {
 
 </script>
 </body>
-          </html>
+  </html>
