@@ -2567,6 +2567,7 @@ window.DATA = {
     var inj = [], sus = [];
     var pool = out.slice().sort(function (a, b) { return b.p.rating - a.p.rating; });
     for (var i = 0; i < out.length && inj.length < 2; i++) {
+      if (out[i].p.pos === 'GK') continue;
       if (r() < 0.22) { out[i].status = 'مصاب'; out[i].note = ['شد عضلي — ٢ أسابيع', 'كاحل — ١٠ أيام', 'ركبة — ٣ أسابيع'][inj.length]; inj.push(out[i]); }
     }
     for (var j = 0; j < out.length && sus.length < 1; j++) {
@@ -2854,4 +2855,4 @@ window.DATA = {
 
 </script>
 </body>
-  </html>
+      </html>
