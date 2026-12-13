@@ -2352,17 +2352,24 @@ window.DATA = {
     var lines = String(text || '').split('\n');
     var title = lines[0] || 'تقرير';
     var meta = [], secs = [], cur = null, rec = '', grade = '', bullets = [];
+    function ensureSec(name) {
+      for (var i = 0; i < secs.length; i++) if (secs[i].h === name) { cur = secs[i]; return; }
+      cur = { h: name, items: [] }; secs.push(cur);
+    }
     lines.slice(1).forEach(function (ln) {
       var t = ln.trim();
       if (!t || /^=+$/.test(t)) return;
       if (/^(من|إلى|النادي|التاريخ|الماتش):/.test(t)) { meta.push(t); return; }
-      if (t.indexOf('• ') === 0) { bullets.push(t.slice(2)); return; }
       if (/^التوصية:/.test(t)) { rec = t.replace(/^التوصية:\s*/, ''); return; }
       if (/^درجة التقييم:/.test(t)) { grade = t.replace(/^درجة التقييم:\s*/, ''); return; }
       if (/^(نقاط القوة|نقاط تحتاج شغل|المحتوى):/.test(t)) {
-        cur = { h: t.replace(':', ''), items: [] }; secs.push(cur); return;
+        var nm = t.slice(0, t.indexOf(':'));
+        var rest = t.slice(t.indexOf(':') + 1).trim();
+        cur = { h: nm, items: rest ? rest.split('·').map(function (x) { return x.trim(); }).filter(Boolean) : [] };
+        secs.push(cur); return;
       }
-      if (cur) cur.items.push(t); else bullets.push(t);
+      if (t.indexOf('• ') === 0) { ensureSec('المحتوى'); cur.items.push(t.slice(2)); return; }
+      if (cur) cur.items.push(t); else { ensureSec('التفاصيل'); cur.items.push(t); }
     });
     var h = '<div class="rep">';
     h += '<div class="rep-t">' + esc(title.replace(/^تقرير فني — /, '')) + '</div>';
@@ -2754,4 +2761,4 @@ window.DATA = {
 
 </script>
 </body>
-  </html>
+          </html>
