@@ -258,6 +258,26 @@ b{font-weight:700}
 
 .rep-src{font-size:10px;color:#6f8c7d;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.6}
 
+/* team file */
+.tf-top{display:flex;align-items:center;gap:12px}
+.tf-top b{font-size:16px}
+.tf-top i{font-style:normal;font-size:11px;color:var(--dim);display:block}
+.tf-g{margin-bottom:10px}
+.tf-h{font-size:11px;color:var(--green);font-weight:800;margin-bottom:4px}
+.tf-row{display:grid;grid-template-columns:1fr auto 26px auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(29,50,40,.45);font-size:12.5px}
+.tf-row b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf-row.off b{color:#9fb3a8;text-decoration:line-through}
+.tf-m{font-size:10px;color:var(--dim)}
+.tf-row i{font-style:normal;font-weight:900;color:var(--gold);text-align:center;font-size:12px}
+.tf-st{font-size:9.5px;border-radius:999px;padding:2px 7px;font-weight:800}
+.tf-st.inj{color:#ffb3b3;background:#2a1414;border:1px solid #4a2020}
+.tf-st.sus{color:#f2c14e;background:#241f0a;border:1px solid #4a3c15}
+.tf-fx{padding:7px 0;border-bottom:1px solid rgba(29,50,40,.45);display:flex;flex-direction:column;gap:2px}
+.tf-fx:last-child{border-bottom:none}
+.tf-fx span{font-size:10.5px;color:var(--gold);font-weight:700}
+.tf-fx b{font-size:12.5px}
+.tf-fx i{font-style:normal;font-size:10.5px;color:var(--dim)}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -1850,6 +1870,10 @@ window.DATA = {
       S.pick['w:' + kind] = (idx + 1) % pool.length;
       sc = pool[idx % pool.length];
       var extraBlocks = [];
+      if (kind === 'match' && opp) {
+        var mrows = opponentRows(opp);
+        if (mrows.length) extraBlocks.push({ type: 'stats', title: 'سجل ' + opp.name + ' الحقيقي — قبل الماتش', rows: mrows });
+      }
       if (kind === 'wopp' && opp) {
         sc = { id: sc.id, kind: sc.kind, title: sc.title, sub: sc.sub, fields: sc.fields, focus: sc.focus,
           blocks: (sc.blocks || []).filter(function (b) { return b.title !== 'داتا الخصم — آخر ٦ ماتشات'; }) };
@@ -2162,6 +2186,7 @@ window.DATA = {
 
       '<div class="card"><div class="lbl">السجل</div>' + (lrLine || '<p class="fine">لسه مفيش نتايج.</p>') +
       '<button class="btn ghost" data-act="refresh">تحديث الجدول و النتايج</button>' +
+      '<button class="btn ghost" data-act="squad">ملف الفريق</button>' +
       '<button class="btn ghost" data-act="table">جدول الدوري</button>' +
       '<button class="btn ghost" data-act="archive">تقاريري (' + ((S.reports || []).length) + ')</button>' +
       '<button class="btn ghost" data-act="report">تقرير المسيرة</button>' +
@@ -2529,6 +2554,60 @@ window.DATA = {
     return false;
   }
 
+  function clubSeed() {
+    var s = 0, id = club().id;
+    for (var i = 0; i < id.length; i++) s = (s * 31 + id.charCodeAt(i)) % 99991;
+    return s + 7;
+  }
+
+  function teamFile() {
+    var sq = squad(clubSeed());
+    var r = rng(clubSeed() + 13);
+    var out = sq.map(function (p) { return { p: p, status: 'متاح' }; });
+    var inj = [], sus = [];
+    var pool = out.slice().sort(function (a, b) { return b.p.rating - a.p.rating; });
+    for (var i = 0; i < out.length && inj.length < 2; i++) {
+      if (r() < 0.22) { out[i].status = 'مصاب'; out[i].note = ['شد عضلي — ٢ أسابيع', 'كاحل — ١٠ أيام', 'ركبة — ٣ أسابيع'][inj.length]; inj.push(out[i]); }
+    }
+    for (var j = 0; j < out.length && sus.length < 1; j++) {
+      if (out[j].status === 'متاح' && r() < 0.12) { out[j].status = 'موقوف'; out[j].note = 'إنذار ثالث'; sus.push(out[j]); }
+    }
+    return { squad: out, injuries: inj, susp: sus };
+  }
+
+  function renderSquad() {
+    var tf = teamFile(), c = club();
+    var order = ['GK', 'RB', 'CB', 'LB', 'DM', 'CM', 'RW', 'LW', 'ST'];
+    var groups = {};
+    tf.squad.forEach(function (x) { (groups[x.p.pos] = groups[x.p.pos] || []).push(x); });
+    var rows = order.filter(function (k) { return groups[k]; }).map(function (k) {
+      var list = groups[k].sort(function (a, b) { return b.p.rating - a.p.rating; });
+      return '<div class="tf-g"><div class="tf-h">' + esc(POSAR[k] || k) + ' (' + list.length + ')</div>' +
+        list.map(function (x) {
+          var st = x.status === 'متاح' ? '' : '<span class="tf-st ' + (x.status === 'مصاب' ? 'inj' : 'sus') + '">' + esc(x.status) + '</span>';
+          return '<div class="tf-row' + (x.status !== 'متاح' ? ' off' : '') + '"><b>' + esc(x.p.name) + '</b>' +
+            '<span class="tf-m">' + x.p.age + ' سنة · ' + x.p.mins + ' د · ' + x.p.goals + ' هدف</span>' +
+            '<i>' + x.p.rating + '</i>' + st + '</div>';
+        }).join('') + '</div>';
+    }).join('');
+    var fx = clubFixtures().filter(function (f) { return f.ts > now() - 3 * 3600e3; }).slice(0, 3);
+    var fxRows = fx.map(function (f) {
+      var opp = opponentOf(f), home = f.home === c.api;
+      return '<div class="tf-fx"><span>' + esc(dayStr(f.ts)) + ' · ' + esc(timeStr(f.ts)) + '</span>' +
+        '<b>' + (home ? 'ضد ' : 'خارج الملعب ضد ') + esc(opp.name) + '</b>' +
+        '<i>' + esc(f.venue || '') + ' · الجولة ' + (f.round || '—') + '</i></div>';
+    }).join('');
+    app.innerHTML = '<div class="screen">' + head('ملف الفريق', true) +
+      '<div class="card tf-top">' + badge(c, 44) + '<div><b>' + esc(c.name) + '</b><i>' + esc(c.style || '') + ' · ' + esc(c.stadium || '') + '</i></div></div>' +
+      '<div class="card"><div class="lbl">حالة القايمة</div>' +
+      '<div class="kvr"><span>مصابين</span><b>' + tf.injuries.length + (tf.injuries.length ? ' — ' + esc(tf.injuries.map(function (x) { return x.p.name + ' (' + x.note + ')'; }).join(' · ')) : '') + '</b></div>' +
+      '<div class="kvr"><span>إيقاف</span><b>' + (tf.susp.length ? esc(tf.susp.map(function (x) { return x.p.name + ' (' + x.note + ')'; }).join(' · ')) : 'مفيش') + '</b></div>' +
+      '</div>' +
+      (fxRows ? '<div class="card"><div class="lbl">الماتشات الجاية — من الجدول الحقيقي</div>' + fxRows + '</div>' : '') +
+      '<div class="card"><div class="lbl">القايمة (' + tf.squad.length + ' لاعب)</div>' + rows + '</div>' +
+      '<p class="fine">أسماء اللاعبين و الأرقام تخييلية (كل نادي ليه قايمة ثابتة في اللعبة). الماتشات و المواعيد حقيقية. v' + VERSION + '</p></div>';
+  }
+
   function renderArchive() {
     var list = S.reports || [];
     var body = list.length ? list.map(function (r, i) {
@@ -2576,6 +2655,7 @@ window.DATA = {
     if (S.view === 'report') return renderReport();
     if (S.view === 'table') return renderTable();
     if (S.view === 'archive') return renderArchive();
+    if (S.view === 'squad') return renderSquad();
     if (S.view === 'onerep') return renderOneReport(S.repIdx || 0);
     return renderHub();
   }
@@ -2707,6 +2787,7 @@ window.DATA = {
       S.offer = null; S.trust = clamp(S.trust + 2, 0, 100);
       S.notice = 'اعتذرت عن العرض. الإدارة عندها علم بكده.'; save(); render();
     }
+    else if (act === 'squad') { S.view = 'squad'; save(); render(); }
     else if (act === 'table') { S.view = 'table'; save(); render(); }
     else if (act === 'archive') { S.view = 'archive'; save(); render(); }
     else if (act === 'openrep') { S.repIdx = parseInt(el.getAttribute('data-i'), 10) || 0; S.view = 'onerep'; save(); render(); }
