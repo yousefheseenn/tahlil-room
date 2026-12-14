@@ -283,6 +283,9 @@ b{font-weight:700}
 .thead span,.thead b{white-space:nowrap;font-size:9.5px}
 .trow{grid-template-columns:18px 24px 1fr 28px 56px 30px 24px}
 
+.pill.live{color:#ffb3b3;border-color:#5a2b2b;background:#1d0e0e;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2325d18b' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%2325d18b' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -1828,7 +1831,14 @@ window.DATA = {
     F = merge(cached && cached.events ? cached.events : []);
     try { BADGES = JSON.parse(localStorage.getItem('tr-badges') || '{}') || BADGES; } catch (e) {}
     if (cb) cb();
-    if (cached && cached.at && Date.now() - cached.at < 8 * 60 * 1000) {
+    var ttl = 8 * 60 * 1000;
+    if (cached && cached.events) {
+      var isLive = cached.events.some(function (e) {
+        return e.strStatus && e.strStatus !== 'FT' && e.strStatus !== 'NS';
+      });
+      if (isLive) ttl = 60 * 1000;
+    }
+    if (cached && cached.at && Date.now() - cached.at < ttl) {
       LIVE = true; FX_AT = cached.at;
       return;
     }
@@ -1860,7 +1870,10 @@ window.DATA = {
   function nextFixture() {
     var list = clubFixtures();
     var t = now() - 3 * 3600 * 1000;
-    for (var i = 0; i < list.length; i++) if (list[i].ts > t) return list[i];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].ts > t) return list[i];
+      if (list[i].status && list[i].status !== 'FT' && list[i].status !== 'NS') return list[i];
+    }
     return list[list.length - 1] || null;
   }
   function lastResult() {
@@ -2227,7 +2240,10 @@ window.DATA = {
   }
 
   /* ---------------- render: hub ---------------- */
-  function statusPill() {
+  function statusPill(fx) {
+    if (fx && fx.status && fx.status !== 'FT' && fx.status !== 'NS' && fx.hs !== null) {
+      return '<span class="pill live">● مباشر الآن</span>';
+    }
     if (LIVE) return '<span class="pill ok">● نتايج حقيقية متصلة</span>';
     return '<span class="pill warn">● لقطة محفوظة (اللايف مش متاح)</span>';
   }
@@ -2334,10 +2350,10 @@ window.DATA = {
       speedBar() +
 
       (fx ? '<div class="card fixture">' +
-        '<div class="fx-top"><span class="fx-round">الجولة ' + (fx.round || '—') + '</span>' + statusPill() + '</div>' +
+        '<div class="fx-top"><span class="fx-round">الجولة ' + (fx.round || '—') + '</span>' + statusPill(fx) + '</div>' +
         '<div class="fx-teams">' +
         '<div class="fx-t">' + badge(c, 40) + '<b>' + esc(c.name) + '</b></div>' +
-        '<div class="fx-vs">' + (fx.status === 'FT' ? esc(scoreLine(fx) || '') : 'VS') + '<i>' + esc(timeStr(fx.ts)) + '</i></div>' +
+        '<div class="fx-vs">' + ((fx.status === 'FT' || (fx.hs !== null && fx.status !== 'NS')) ? esc(scoreLine(fx) || '') : 'VS') + '<i>' + esc(timeStr(fx.ts)) + '</i></div>' +
         '<div class="fx-t">' + badge(opponentOf(fx), 40) + '<b>' + esc(opponentOf(fx).name) + '</b></div>' +
         '</div>' +
         '<div class="fx-meta">' + esc(dayStr(fx.ts)) + ' · ' + esc(fx.venue || '') + ' · ' + countdown(fx.ts) + '</div>' +
@@ -3020,4 +3036,4 @@ window.DATA = {
 
 </script>
 </body>
-                                                                                                                                                                   </html>
+  </html>
