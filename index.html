@@ -1852,10 +1852,29 @@ window.DATA = {
         .concat((res[0] && res[0].events) || [])
         .concat((res[1] && res[1].events) || []);
       if (!ev.length) throw new Error('empty');
-      done = true; clearTimeout(timer);
-      try { localStorage.setItem(LSFX, JSON.stringify({ at: Date.now(), events: ev })); } catch (e) {}
-      F = merge(ev); LIVE = true; FX_AT = Date.now();
-      if (cb) cb();
+      // live matches appear in neither past nor next lists: pull the round in play
+      var near = ev.filter(function (e) {
+        var t = Date.parse((e.strTimestamp || (e.dateEvent + 'T' + (e.strTime || '17:00:00'))) + 'Z');
+        return Math.abs(Date.now() - t) < 4 * 3600 * 1000 && e.intRound;
+      })[0];
+      if (!near && F.length) {
+        near = F.filter(function (f) { return Math.abs(Date.now() - f.ts) < 4 * 3600 * 1000; })[0];
+      }
+      var round = near && (near.intRound || near.round);
+      var finish = function () {
+        done = true; clearTimeout(timer);
+        try { localStorage.setItem(LSFX, JSON.stringify({ at: Date.now(), events: ev })); } catch (e) {}
+        F = merge(ev); LIVE = true; FX_AT = Date.now();
+        if (cb) cb();
+      };
+      if (round) {
+        fetch(API + '/eventsround.php?id=' + LEAGUE + '&r=' + round + '&s=2026-2027')
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            (d.events || []).forEach(function (e) { ev.push(e); });
+            finish();
+          }).catch(finish);
+      } else finish();
     }).catch(function () {
       done = true; clearTimeout(timer);
       LIVE = false;
@@ -3036,4 +3055,4 @@ window.DATA = {
 
 </script>
 </body>
-  </html>
+          </html>
